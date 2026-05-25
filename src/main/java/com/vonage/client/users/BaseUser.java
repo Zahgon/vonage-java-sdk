@@ -22,6 +22,7 @@ import com.vonage.client.JsonableBaseObject;
  * Represents the main attributes of a User.
  */
 public class BaseUser extends JsonableBaseObject {
+
     String id, name;
 
     protected BaseUser() {
@@ -47,7 +48,7 @@ public class BaseUser extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,6 +58,6 @@ public class BaseUser extends JsonableBaseObject {
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

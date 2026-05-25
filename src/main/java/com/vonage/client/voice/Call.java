@@ -29,14 +29,23 @@ import java.util.Collections;
  * Call encapsulates the information required to create a call using {@link VoiceClient#createCall(Call)}
  */
 public class Call extends JsonableBaseObject {
+
     private CallEndpoint[] to;
+
     private CallEndpoint from;
+
     private EventMethod answerMethod, eventMethod;
+
     private Collection<URI> answerUrl, eventUrl;
+
     private MachineDetection machineDetection;
+
     private AdvancedMachineDetection advancedMachineDetection;
+
     private Integer lengthTimer, ringingTimer;
+
     private Boolean fromRandomNumber;
+
     private Collection<? extends Action> ncco;
 
     /**
@@ -57,8 +66,7 @@ public class Call extends JsonableBaseObject {
         }
         if ((from = builder.from) == null) {
             fromRandomNumber = true;
-        }
-        else if ((fromRandomNumber = builder.fromRandomNumber) != null && fromRandomNumber) {
+        } else if ((fromRandomNumber = builder.fromRandomNumber) != null && fromRandomNumber) {
             throw new IllegalStateException("From number shouldn't be set if using random.");
         }
         answerMethod = builder.answerMethod;
@@ -72,7 +80,8 @@ public class Call extends JsonableBaseObject {
         }
     }
 
-    Call() {}
+    Call() {
+    }
 
     /**
      * Create a new Call with {@linkplain PhoneEndpoint} as the recipient and caller.
@@ -125,7 +134,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("to")
     public CallEndpoint[] getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +144,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("from")
     public CallEndpoint getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +154,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("answer_url")
     public Collection<URI> getAnswerUrl() {
-        return answerUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,9 +164,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("answer_method")
     public EventMethod getAnswerMethod() {
-        // Hide the answer method if the answer url isn't defined
-        if (answerUrl == null || answerMethod == null) return null;
-        return answerMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +174,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("event_url")
     public Collection<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +184,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("event_method")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +194,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("machine_detection")
     public MachineDetection getMachineDetection() {
-        return machineDetection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,7 +206,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("advanced_machine_detection")
     public AdvancedMachineDetection getAdvancedMachineDetection() {
-        return advancedMachineDetection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,7 +216,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("length_timer")
     public Integer getLengthTimer() {
-        return lengthTimer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,7 +226,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("ringing_timer")
     public Integer getRingingTimer() {
-        return ringingTimer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +236,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("random_from_number")
     public Boolean getFromRandomNumber() {
-        return fromRandomNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,7 +246,7 @@ public class Call extends JsonableBaseObject {
      */
     @JsonProperty("ncco")
     public Collection<? extends Action> getNcco() {
-        return ncco;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +256,7 @@ public class Call extends JsonableBaseObject {
      * @since 7.3.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,17 +265,27 @@ public class Call extends JsonableBaseObject {
      * @since 7.3.0
      */
     public static class Builder {
+
         private CallEndpoint[] to;
+
         private CallEndpoint from;
+
         private EventMethod answerMethod = EventMethod.GET, eventMethod;
+
         private String answerUrl, eventUrl;
+
         private MachineDetection machineDetection;
+
         private AdvancedMachineDetection advancedMachineDetection;
+
         private Integer lengthTimer, ringingTimer;
+
         private Boolean fromRandomNumber;
+
         private Collection<Action> ncco;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Sets the endpoints (recipients) of the call.
@@ -278,8 +295,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder to(CallEndpoint... endpoints) {
-            to = endpoints;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -290,7 +306,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder from(String caller) {
-            return from(new PhoneEndpoint(caller));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -301,8 +317,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         Builder from(CallEndpoint from) {
-            this.from = from;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -313,8 +328,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -325,8 +339,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder answerMethod(EventMethod answerMethod) {
-            this.answerMethod = answerMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -340,8 +353,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -352,8 +364,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder answerUrl(String answerUrl) {
-            this.answerUrl = answerUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -366,8 +377,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder machineDetection(MachineDetection machineDetection) {
-            this.machineDetection = machineDetection;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -381,8 +391,7 @@ public class Call extends JsonableBaseObject {
          * @since 7.4.0
          */
         public Builder advancedMachineDetection(AdvancedMachineDetection advancedMachineDetection) {
-            this.advancedMachineDetection = advancedMachineDetection;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -393,8 +402,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder lengthTimer(int lengthTimer) {
-            this.lengthTimer = lengthTimer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -405,8 +413,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder ringingTimer(int ringingTimer) {
-            this.ringingTimer = ringingTimer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -418,8 +425,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder fromRandomNumber(boolean fromRandomNumber) {
-            this.fromRandomNumber = fromRandomNumber;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -430,7 +436,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder ncco(Action... actions) {
-            return ncco(Arrays.asList(actions));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -441,8 +447,7 @@ public class Call extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder ncco(Collection<? extends Action> nccos) {
-            ncco = new ArrayList<>(nccos);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -451,7 +456,7 @@ public class Call extends JsonableBaseObject {
          * @return The constructed Call instance.
          */
         public Call build() {
-            return new Call(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

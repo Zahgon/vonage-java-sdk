@@ -16,12 +16,11 @@
 package com.vonage.client.auth.camara;
 
 public enum FraudPreventionDetectionScope {
-    CHECK_SIM_SWAP,
-    RETRIEVE_SIM_SWAP_DATE,
-    NUMBER_VERIFICATION_VERIFY_READ;
+
+    CHECK_SIM_SWAP, RETRIEVE_SIM_SWAP_DATE, NUMBER_VERIFICATION_VERIFY_READ;
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace('_', '-');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

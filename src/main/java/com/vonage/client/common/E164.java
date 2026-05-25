@@ -23,27 +23,27 @@ import java.util.regex.Pattern;
  * Utility class for validating and sanitising phone numbers to be compliant with the E164 format.
  */
 public class E164 {
-	static final Pattern PATTERN = Pattern.compile("[1-9]\\d{6,14}");
 
-	private final String number;
+    static final Pattern PATTERN = Pattern.compile("[1-9]\\d{6,14}");
 
-	public E164(String number) {
-		Objects.requireNonNull(number, "Number cannot be null");
-		String sanitized = number.replace(" ", "").replace("-","");
-		if (sanitized.startsWith("+")) {
-			sanitized = sanitized.substring(1);
-		}
-		if (PATTERN.matcher(sanitized).matches()) {
-			this.number = sanitized;
-		}
-		else {
-			throw new IllegalArgumentException("Malformed E.164 number: "+number);
-		}
-	}
+    private final String number;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return number;
-	}
+    public E164(String number) {
+        Objects.requireNonNull(number, "Number cannot be null");
+        String sanitized = number.replace(" ", "").replace("-", "");
+        if (sanitized.startsWith("+")) {
+            sanitized = sanitized.substring(1);
+        }
+        if (PATTERN.matcher(sanitized).matches()) {
+            this.number = sanitized;
+        } else {
+            throw new IllegalArgumentException("Malformed E.164 number: " + number);
+        }
+    }
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -26,37 +26,31 @@ import java.util.Objects;
  * {@link VideoClient#generateToken(String sessionId, TokenOptions tokenOptions)} method.
  */
 public class TokenOptions {
+
     private final Role role;
+
     private final Duration ttl;
+
     private final String data;
+
     private final List<String> initialLayoutClassList;
 
     private TokenOptions(Builder builder) {
         role = Objects.requireNonNull(builder.role, "Role cannot be null.");
-
         ttl = Objects.requireNonNull(builder.ttl, "Time-to-Live cannot be null.");
         if (ttl.toMillis() > Duration.ofDays(30).toMillis()) {
             throw new IllegalArgumentException("Time-to-Live cannot exceed 30 days.");
         }
-
         // default value of null means to omit the key "connection_data" from the token
         if ((data = builder.data) != null && data.length() > 1000) {
             throw new IllegalArgumentException("Connection data cannot exceed 1000 characters.");
         }
-
         // default value of null means to omit the key "initialLayoutClassList" from the token
         initialLayoutClassList = builder.initialLayoutClassList;
     }
 
     protected void addClaims(Jwt.Builder jwt) {
-        jwt.expiresAt(ZonedDateTime.now().plus(ttl));
-        jwt.addClaim("role", role.toString());
-        if (data != null) {
-            jwt.addClaim("connection_data", data);
-        }
-        if (initialLayoutClassList != null) {
-            jwt.addClaim("initial_layout_class_list", String.join(" ", initialLayoutClassList));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,39 +58,39 @@ public class TokenOptions {
      *
      * @return The role, as an enum.
      * @see Builder#role(Role)
-    */
+     */
     public Role getRole() {
-        return role;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the time-to-live for the JWT.
      *
      * @return The TTL duration.
-     * @see Builder#expiryLength(Duration) 
-    */
+     * @see Builder#expiryLength(Duration)
+     */
     public Duration getExpiryLength() {
-        return ttl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the connection metadata assigned to the token.
      *
      * @return The connection data, as a string.
-     * @see Builder#data(String) 
+     * @see Builder#data(String)
      */
     public String getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the initial layout class list for streams published by the client using this token.
      *
      * @return The initial layout classes, as a List of strings.
-     * @see Builder#initialLayoutClassList(List) 
-    */
+     * @see Builder#initialLayoutClassList(List)
+     */
     public List<String> getInitialLayoutClassList() {
-        return initialLayoutClassList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,19 +99,24 @@ public class TokenOptions {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Use this class to create a TokenOptions object.
      */
     public static class Builder {
+
         private Role role = Role.PUBLISHER;
+
         private Duration ttl = Duration.ofHours(24);
+
         private String data;
+
         private List<String> initialLayoutClassList;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Sets the role for the token. Each role defines a set of permissions granted to the token.
@@ -139,34 +138,31 @@ public class TokenOptions {
          * @return This builder.
          */
         public Builder role(Role role) {
-            this.role = role;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-         /**
-          * Sets the expiration time for the token.
-          *
-          * @param ttl The expiration length (time-to-live) The maximum duration is 30 days. Default is 24 hours.
-          *
-          * @return This builder.
+        /**
+         * Sets the expiration time for the token.
+         *
+         * @param ttl The expiration length (time-to-live) The maximum duration is 30 days. Default is 24 hours.
+         *
+         * @return This builder.
          */
-         public Builder expiryLength(Duration ttl) {
-            this.ttl = ttl;
-            return this;
+        public Builder expiryLength(Duration ttl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-         /**
-          * A string containing connection metadata describing the end-user. For example, you
-          * can pass the user ID, name, or other data describing the end-user. The length of the
-          * string is limited to 1000 characters. This data cannot be updated once it is set.
-          *
-          * @param data The connection metadata.
-          *
-          * @return This builder.
+        /**
+         * A string containing connection metadata describing the end-user. For example, you
+         * can pass the user ID, name, or other data describing the end-user. The length of the
+         * string is limited to 1000 characters. This data cannot be updated once it is set.
+         *
+         * @param data The connection metadata.
+         *
+         * @return This builder.
          */
         public Builder data(String data) throws IllegalArgumentException {
-            this.data = data;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,10 +177,9 @@ public class TokenOptions {
          * @param initialLayoutClassList The initial layout class list.
          *
          * @return This builder.
-        */
-        public Builder initialLayoutClassList (List<String> initialLayoutClassList) {
-            this.initialLayoutClassList = initialLayoutClassList;
-            return this;
+         */
+        public Builder initialLayoutClassList(List<String> initialLayoutClassList) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -193,7 +188,7 @@ public class TokenOptions {
          * @return A new TokenOptions instance with this builder's properties.
          */
         public TokenOptions build() {
-            return new TokenOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

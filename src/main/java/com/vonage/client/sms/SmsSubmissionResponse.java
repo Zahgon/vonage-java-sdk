@@ -26,13 +26,16 @@ import java.util.List;
  * {@link SmsSubmissionResponseMessage} for each corresponding message that was submitted.
  */
 public class SmsSubmissionResponse extends JsonableBaseObject {
+
     private Integer messageCount;
+
     private List<SmsSubmissionResponseMessage> messages;
 
     /**
      * Default constructor used by Jackson.
      */
-    SmsSubmissionResponse() {}
+    SmsSubmissionResponse() {
+    }
 
     /**
      * Message count.
@@ -41,7 +44,7 @@ public class SmsSubmissionResponse extends JsonableBaseObject {
      */
     @JsonProperty("message-count")
     public Integer getMessageCount() {
-        return messageCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,6 +54,6 @@ public class SmsSubmissionResponse extends JsonableBaseObject {
      */
     @JsonProperty("messages")
     public List<SmsSubmissionResponseMessage> getMessages() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,8 @@ import java.util.UUID;
 
 abstract class AudioRtcEvent extends EventWithBody<AudioRtcEvent.Body> {
 
-    AudioRtcEvent() {}
+    AudioRtcEvent() {
+    }
 
     AudioRtcEvent(Builder<?, ?> builder) {
         super(builder);
@@ -33,7 +34,9 @@ abstract class AudioRtcEvent extends EventWithBody<AudioRtcEvent.Body> {
      * Main body object for Audio events with {@code rtc_id}.
      */
     static class Body extends JsonableBaseObject {
-        @JsonProperty("rtc_id") private UUID rtcId;
+
+        @JsonProperty("rtc_id")
+        private UUID rtcId;
     }
 
     /**
@@ -43,13 +46,11 @@ abstract class AudioRtcEvent extends EventWithBody<AudioRtcEvent.Body> {
      */
     @JsonIgnore
     public UUID getRtcId() {
-        return body != null ? body.rtcId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    static abstract class Builder<E extends AudioRtcEvent,
-            B extends Builder<? extends E, ? extends  B>>
-            extends EventWithBody.Builder<E, Builder<E, B>> {
+    static abstract class Builder<E extends AudioRtcEvent, B extends Builder<? extends E, ? extends B>> extends EventWithBody.Builder<E, Builder<E, B>> {
 
         private UUID rtcId;
 
@@ -65,7 +66,7 @@ abstract class AudioRtcEvent extends EventWithBody<AudioRtcEvent.Body> {
          * @return This builder.
          */
         public B rtcId(String rtcId) {
-            return rtcId(UUID.fromString(rtcId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -76,8 +77,7 @@ abstract class AudioRtcEvent extends EventWithBody<AudioRtcEvent.Body> {
          * @return This builder.
          */
         public B rtcId(UUID rtcId) {
-            this.rtcId = rtcId;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -21,6 +21,7 @@ import java.util.Map;
  * Represents the details of a plain-text message that is to be submitted via the Vonage REST api.
  */
 public class TextMessage extends Message {
+
     private final String messageBody;
 
     /**
@@ -33,9 +34,7 @@ public class TextMessage extends Message {
      * @param to          the phone number of the handset that you wish to send the message to
      * @param messageBody The text of the message to be sent to the handset
      */
-    public TextMessage(final String from,
-                       final String to,
-                       final String messageBody) {
+    public TextMessage(final String from, final String to, final String messageBody) {
         this(from, to, messageBody, false);
     }
 
@@ -50,10 +49,7 @@ public class TextMessage extends Message {
      * @param messageBody The text of the message to be sent to the handset
      * @param unicode     set this flag to true if the message needs to be submitted as a unicode message
      */
-    public TextMessage(final String from,
-                       final String to,
-                       final String messageBody,
-                       final boolean unicode) {
+    public TextMessage(final String from, final String to, final String messageBody, final boolean unicode) {
         super(unicode ? MessageType.UNICODE : MessageType.TEXT, from, to);
         this.messageBody = messageBody;
     }
@@ -64,7 +60,7 @@ public class TextMessage extends Message {
      * @return String The message body as a string.
      */
     public String getMessageBody() {
-        return messageBody;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,13 +71,11 @@ public class TextMessage extends Message {
      * @return {@code true} if the message is to be submitted as a Unicode message, {@code false} otherwise.
      */
     public boolean isUnicode() {
-        return getType() == MessageType.UNICODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("text", getMessageBody());
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

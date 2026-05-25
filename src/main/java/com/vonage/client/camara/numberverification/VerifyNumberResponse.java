@@ -19,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 final class VerifyNumberResponse extends JsonableBaseObject {
+
     private Boolean devicePhoneNumberVerified;
 
     /**
@@ -28,6 +29,6 @@ final class VerifyNumberResponse extends JsonableBaseObject {
      */
     @JsonProperty("devicePhoneNumberVerified")
     public boolean getDevicePhoneNumberVerified() {
-        return devicePhoneNumberVerified != null ? devicePhoneNumberVerified : false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

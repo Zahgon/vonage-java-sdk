@@ -21,18 +21,21 @@ import com.vonage.client.Jsonable;
 import java.util.List;
 
 class SetStreamLayoutRequest implements Jsonable {
-	private final List<SessionStream> items;
-	@JsonIgnore final String sessionId;
 
-	SetStreamLayoutRequest(String sessionId, List<SessionStream> items) {
-		this.sessionId = sessionId;
-		if ((this.items = items) == null || items.isEmpty()) {
-			throw new IllegalArgumentException("At least one stream is required.");
-		}
-	}
+    private final List<SessionStream> items;
 
-	@JsonProperty("items")
-	public List<SessionStream> getItems() {
-		return items;
-	}
+    @JsonIgnore
+    final String sessionId;
+
+    SetStreamLayoutRequest(String sessionId, List<SessionStream> items) {
+        this.sessionId = sessionId;
+        if ((this.items = items) == null || items.isEmpty()) {
+            throw new IllegalArgumentException("At least one stream is required.");
+        }
+    }
+
+    @JsonProperty("items")
+    public List<SessionStream> getItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,10 +23,12 @@ import com.vonage.client.VonageApiResponseException;
  * {@link MessagesClient#sendMessage(MessageRequest)} to handle failures.
  */
 public final class MessageResponseException extends VonageApiResponseException {
-	MessageResponseException() {}
 
-	@Override
-	protected void setStatusCode(int statusCode) {
-		super.setStatusCode(statusCode);
-	}
+    MessageResponseException() {
+    }
+
+    @Override
+    protected void setStatusCode(int statusCode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

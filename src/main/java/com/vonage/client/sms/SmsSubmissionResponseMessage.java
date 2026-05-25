@@ -23,8 +23,11 @@ import java.math.BigDecimal;
  * Represents the API response for a single SMS submission.
  */
 public class SmsSubmissionResponseMessage extends JsonableBaseObject {
+
     private MessageStatus status;
+
     private String to, id, network, errorText, clientRef, accountRef;
+
     private BigDecimal remainingBalance, messagePrice;
 
     /**
@@ -34,7 +37,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("to")
     public String getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +47,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("message-id")
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +59,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public MessageStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +69,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("error-text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +79,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("remaining-balance")
     public BigDecimal getRemainingBalance() {
-        return remainingBalance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +89,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("message-price")
     public BigDecimal getMessagePrice() {
-        return messagePrice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +99,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("network")
     public String getNetwork() {
-        return network;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +109,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("client-ref")
     public String getClientRef() {
-        return clientRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +120,7 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      */
     @JsonProperty("account-ref")
     public String getAccountRef() {
-        return accountRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,21 +129,11 @@ public class SmsSubmissionResponseMessage extends JsonableBaseObject {
      * @return {@code true} if the status is a temporary error, {@code false} otherwise.
      */
     public boolean isTemporaryError() {
-        return status == MessageStatus.INTERNAL_ERROR || status == MessageStatus.TOO_MANY_BINDS
-                || status == MessageStatus.THROTTLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SmsSubmissionResponseMessage {" +
-                "to='" + to + '\'' +
-                ", id='" + id + '\'' +
-                ", status=" + status +
-                ", remainingBalance=" + remainingBalance +
-                ", messagePrice=" + messagePrice +
-                ", network='" + network + '\'' +
-                ", errorText='" + errorText + '\'' +
-                ", clientRef='" + clientRef + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

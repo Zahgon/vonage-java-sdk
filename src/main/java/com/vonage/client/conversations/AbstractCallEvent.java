@@ -25,13 +25,17 @@ import com.vonage.client.voice.CallDirection;
  * @since 8.19.0
  */
 abstract class AbstractCallEvent extends AbstractChannelEvent<AbstractCallEvent.Body> {
-    AbstractCallEvent() {}
+
+    AbstractCallEvent() {
+    }
 
     /**
      * The main body container for SIP answered / ringing events.
      */
     static class Body extends AbstractChannelEvent.Body {
-        @JsonProperty("direction") CallDirection direction;
+
+        @JsonProperty("direction")
+        CallDirection direction;
     }
 
     /**
@@ -41,6 +45,6 @@ abstract class AbstractCallEvent extends AbstractChannelEvent<AbstractCallEvent.
      */
     @JsonIgnore
     public CallDirection getDirection() {
-        return body != null ? body.direction : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

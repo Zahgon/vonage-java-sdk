@@ -25,7 +25,9 @@ import java.util.Objects;
  * @since 8.19.0
  */
 class UuidRequestWrapper extends JsonableBaseObject {
-    @JsonIgnore private String uuid;
+
+    @JsonIgnore
+    private String uuid;
 
     /**
      * Sets the UUID for the request.
@@ -34,7 +36,7 @@ class UuidRequestWrapper extends JsonableBaseObject {
      */
     @JsonIgnore
     public void setUuid(String uuid) {
-        this.uuid = Objects.requireNonNull(uuid, "UUID is required.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +46,6 @@ class UuidRequestWrapper extends JsonableBaseObject {
      */
     @JsonIgnore
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

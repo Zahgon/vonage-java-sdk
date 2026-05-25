@@ -20,48 +20,49 @@ import com.vonage.client.messages.TextMessageRequest;
 
 public final class ViberTextRequest extends ViberRequest implements TextMessageRequest {
 
-	ViberTextRequest(Builder builder) {
-		super(builder, MessageType.TEXT);
-	}
+    ViberTextRequest(Builder builder) {
+        super(builder, MessageType.TEXT);
+    }
 
-	@Override
-	public String getText() {
-		return super.getText();
-	}
+    @Override
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends ViberRequest.Builder<ViberTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
+    public static final class Builder extends ViberRequest.Builder<ViberTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the text field. Must be between 1 and 1000 characters, including unicode.
-		 *
-		 * @param text The text string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder text(String text) {
-			return super.text(text);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the text field. Must be between 1 and 1000 characters, including unicode.
+         *
+         * @param text The text string.
+         * @return This builder.
+         */
+        @Override
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Builder actionUrl(String actionUrl) {
-			return super.actionUrl(actionUrl);
-		}
+        @Override
+        public Builder actionUrl(String actionUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Builder actionText(String actionText) {
-			return super.actionText(actionText);
-		}
+        @Override
+        public Builder actionText(String actionText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public ViberTextRequest build() {
-			return new ViberTextRequest(this);
-		}
-	}
+        @Override
+        public ViberTextRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -19,63 +19,55 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public final class ViberService extends JsonableBaseObject {
-	private final Category category;
-	private final Integer ttl, duration, fileSize;
-	private final String type;
-	private final Action action;
 
-	private ViberService(Category category, Integer ttl, String type, Action action, Integer duration, Integer fileSize) {
-		this.category = category;
-		this.ttl = ttl;
-		this.type = type;
-		this.action = action;
-		this.duration = duration;
-		this.fileSize = fileSize;
-	}
+    private final Category category;
 
-	static ViberService construct(Category category, Integer ttl, String type, Action action,  Integer duration, Integer fileSize) {
-		if (category == null && ttl == null && type == null && action == null && duration == null && fileSize == null) {
-			return null;
-		}
-		if (ttl != null && (ttl < 30 || ttl > 259200)) {
-			throw new IllegalArgumentException("Time-to-live (ttl) must be between 30 and 259200 seconds");
-		}
-		if (duration != null && (duration < 1 || duration > 600)) {
-			throw new IllegalArgumentException("Duration must be between 1 and 600 seconds.");
-		}
-		if (fileSize != null && (fileSize < 1 || fileSize > 200)) {
-			throw new IllegalArgumentException("File size must be between 1 and 200 MB.");
-		}
-		return new ViberService(category, ttl, type, action, duration, fileSize);
-	}
+    private final Integer ttl, duration, fileSize;
 
-	@JsonProperty("category")
-	public Category getCategory() {
-		return category;
-	}
+    private final String type;
 
-	@JsonProperty("ttl")
-	public Integer getTtl() {
-		return ttl;
-	}
+    private final Action action;
 
-	@JsonProperty("type")
-	public String getType() {
-		return type;
-	}
+    private ViberService(Category category, Integer ttl, String type, Action action, Integer duration, Integer fileSize) {
+        this.category = category;
+        this.ttl = ttl;
+        this.type = type;
+        this.action = action;
+        this.duration = duration;
+        this.fileSize = fileSize;
+    }
 
-	@JsonProperty("action")
-	public Action getAction() {
-		return action;
-	}
+    static ViberService construct(Category category, Integer ttl, String type, Action action, Integer duration, Integer fileSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("duration")
-	public Integer getDuration() {
-		return duration;
-	}
+    @JsonProperty("category")
+    public Category getCategory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("file_size")
-	public Integer getFileSize() {
-		return fileSize;
-	}
+    @JsonProperty("ttl")
+    public Integer getTtl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("action")
+    public Action getAction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("duration")
+    public Integer getDuration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("file_size")
+    public Integer getFileSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -25,9 +25,9 @@ import com.vonage.client.Jsonable;
  * @since 9.0.0 Moved to its own class / file from {@linkplain RoamingDetails}.
  */
 public enum RoamingStatus {
-    @JsonEnumDefaultValue UNKNOWN,
-    ROAMING,
-    NOT_ROAMING;
+
+    @JsonEnumDefaultValue
+    UNKNOWN, ROAMING, NOT_ROAMING;
 
     /**
      * Convert a string to a RoamingStatus enum.
@@ -37,11 +37,11 @@ public enum RoamingStatus {
      */
     @JsonCreator
     public static RoamingStatus fromString(String name) {
-        return Jsonable.fromString(name, RoamingStatus.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

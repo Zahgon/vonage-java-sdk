@@ -23,36 +23,35 @@ import com.vonage.client.Jsonable;
  * Represents the state of a connection in a Vonage Video session.
  */
 public enum ConnectionState {
-	/**
-	 * The connection is in the process of connecting to the session.
-	 */
-	CONNECTING,
-	
-	/**
-	 * The connection is established and actively connected to the session.
-	 */
-	CONNECTED,
 
-	/**
-	 * The connection has been disconnected from the session, either by the client or by the server.
-	 */
-	DISCONNECTED;
+    /**
+     * The connection is in the process of connecting to the session.
+     */
+    CONNECTING,
+    /**
+     * The connection is established and actively connected to the session.
+     */
+    CONNECTED,
+    /**
+     * The connection has been disconnected from the session, either by the client or by the server.
+     */
+    DISCONNECTED;
 
-	/**
-	 * Convert a string to a ConnectionState enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The ConnectionState as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static ConnectionState fromString(String value) {
-		return Jsonable.fromString(value, ConnectionState.class);
-	}
+    /**
+     * Convert a string to a ConnectionState enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The ConnectionState as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static ConnectionState fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().charAt(0) + name().substring(1).toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -27,133 +27,122 @@ import java.util.*;
  */
 public final class WhatsappMultiProductRequest extends WhatsappRequest {
 
-	WhatsappMultiProductRequest(Builder builder) {
-		super(builder, MessageType.CUSTOM);
-		Map<String, Object> interactive = new LinkedHashMap<>(8);
-		interactive.put("type", "product_list");
+    WhatsappMultiProductRequest(Builder builder) {
+        super(builder, MessageType.CUSTOM);
+        Map<String, Object> interactive = new LinkedHashMap<>(8);
+        interactive.put("type", "product_list");
+        Map<String, Object> header = new LinkedHashMap<>(4);
+        header.put("type", "text");
+        header.put("text", Objects.requireNonNull(builder.headerText, "Header text is required."));
+        interactive.put("header", header);
+        interactive.put("body", Collections.singletonMap("text", Objects.requireNonNull(builder.bodyText, "Body text is required.")));
+        if (builder.footerText != null) {
+            interactive.put("footer", Collections.singletonMap("text", builder.footerText));
+        }
+        Map<String, Object> action = new LinkedHashMap<>(4);
+        action.put("catalog_id", Objects.requireNonNull(builder.catalogId, "Catalog ID is required."));
+        if (builder.sections.isEmpty()) {
+            throw new IllegalStateException("At least one product section should be specified.");
+        }
+        action.put("sections", builder.sections);
+        interactive.put("action", action);
+        custom.put("type", "interactive");
+        custom.put("interactive", interactive);
+    }
 
-		Map<String, Object> header = new LinkedHashMap<>(4);
-		header.put("type", "text");
-		header.put("text", Objects.requireNonNull(
-				builder.headerText, "Header text is required."
-		));
-		interactive.put("header", header);
+    @JsonProperty("custom")
+    public Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		interactive.put("body", Collections.singletonMap("text", Objects.requireNonNull(
-				builder.bodyText, "Body text is required."
-		)));
-		if (builder.footerText != null) {
-			interactive.put("footer", Collections.singletonMap("text", builder.footerText));
-		}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Map<String, Object> action = new LinkedHashMap<>(4);
-		action.put("catalog_id", Objects.requireNonNull(
-				builder.catalogId, "Catalog ID is required."
-		));
-		if (builder.sections.isEmpty()) {
-			throw new IllegalStateException("At least one product section should be specified.");
-		}
-		action.put("sections", builder.sections);
-		interactive.put("action", action);
-		custom.put("type", "interactive");
-		custom.put("interactive", interactive);
-	}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappMultiProductRequest, Builder> {
 
-	@JsonProperty("custom")
-	public Map<String, ?> getCustom() {
-		return custom;
-	}
+        String bodyText, headerText, footerText, catalogId;
 
-	public static Builder builder() {
-		return new Builder();
-	}
+        final List<ProductSection> sections = new ArrayList<>();
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappMultiProductRequest, Builder> {
-		String bodyText, headerText, footerText, catalogId;
-		final List<ProductSection> sections = new ArrayList<>();
+        Builder() {
+        }
 
-		Builder() {}
+        /**
+         * (REQUIRED)
+         * ID for the catalog you want to use for this message. Retrieve this ID via Commerce Manager.
+         *
+         * @param catalogId The catalog ID.
+         * @return This builder.
+         */
+        public Builder catalogId(String catalogId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * ID for the catalog you want to use for this message. Retrieve this ID via Commerce Manager.
-		 *
-		 * @param catalogId The catalog ID.
-		 * @return This builder.
-		 */
-		public Builder catalogId(String catalogId) {
-			this.catalogId = catalogId;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * Adds a grouping of products using their unique retail identifiers.
+         * You must specify at least one section and at least one product per section.
+         *
+         * @param title The section title.
+         * @param skus The list of product IDs in the catalog to include in the section.
+         *
+         * @return This builder.
+         */
+        public Builder addProductsSection(String title, List<String> skus) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Adds a grouping of products using their unique retail identifiers.
-		 * You must specify at least one section and at least one product per section.
-		 *
-		 * @param title The section title.
-		 * @param skus The list of product IDs in the catalog to include in the section.
-		 *
-		 * @return This builder.
-		 */
-		public Builder addProductsSection(String title, List<String> skus) {
-			sections.add(new ProductSection(title, skus));
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * Adds a grouping of products using their unique retail identifiers.
+         * You must specify at least one section and at least one product per section.
+         *
+         * @param title The section title.
+         * @param skus The list of product IDs in the catalog to include in the section.
+         *
+         * @return This builder.
+         */
+        public Builder addProductsSection(String title, String... skus) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Adds a grouping of products using their unique retail identifiers.
-		 * You must specify at least one section and at least one product per section.
-		 *
-		 * @param title The section title.
-		 * @param skus The list of product IDs in the catalog to include in the section.
-		 *
-		 * @return This builder.
-		 */
-		public Builder addProductsSection(String title, String... skus) {
-			return addProductsSection(title, Arrays.asList(skus));
-		}
+        /**
+         * (OPTIONAL)
+         * Sets the message header's text field.
+         *
+         * @param headerText The header text.
+         * @return This builder.
+         */
+        public Builder headerText(String headerText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the message header's text field.
-		 *
-		 * @param headerText The header text.
-		 * @return This builder.
-		 */
-		public Builder headerText(String headerText) {
-			this.headerText = headerText;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The main message text.
+         *
+         * @param bodyText The body text.
+         * @return This builder.
+         */
+        public Builder bodyText(String bodyText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * The main message text.
-		 *
-		 * @param bodyText The body text.
-		 * @return This builder.
-		 */
-		public Builder bodyText(String bodyText) {
-			this.bodyText = bodyText;
-			return this;
-		}
+        /**
+         * (OPTIONAL)
+         * The text which appears at the end of the message.
+         *
+         * @param footerText The footer text.
+         * @return This builder.
+         */
+        public Builder footerText(String footerText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * The text which appears at the end of the message.
-		 *
-		 * @param footerText The footer text.
-		 * @return This builder.
-		 */
-		public Builder footerText(String footerText) {
-			this.footerText = footerText;
-			return this;
-		}
-
-		@Override
-		public WhatsappMultiProductRequest build() {
-			return new WhatsappMultiProductRequest(this);
-		}
-	}
+        @Override
+        public WhatsappMultiProductRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

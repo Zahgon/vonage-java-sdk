@@ -24,6 +24,6 @@ public final class NoAuthMethod extends AbstractAuthMethod {
 
     @Override
     public int getSortKey() {
-        return 90;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

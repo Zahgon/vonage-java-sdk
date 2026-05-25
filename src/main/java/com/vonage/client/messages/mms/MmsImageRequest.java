@@ -22,51 +22,53 @@ import com.vonage.client.messages.internal.MessagePayload;
 
 public final class MmsImageRequest extends MmsRequest implements CaptionMediaMessageRequest {
 
-	MmsImageRequest(Builder builder) {
-		super(builder, MessageType.IMAGE);
-		media.validateUrlExtension("jpg", "jpeg", "png", "gif");
-	}
+    MmsImageRequest(Builder builder) {
+        super(builder, MessageType.IMAGE);
+        media.validateUrlExtension("jpg", "jpeg", "png", "gif");
+    }
 
-	@JsonProperty("image")
-	public MessagePayload getImage() {
-		return media;
-	}
+    @JsonProperty("image")
+    public MessagePayload getImage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsImageRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsImageRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the image attachment. Supports only {@code .jpg},
-		 * {@code .jpeg}, {@code .png} and {@code .gif} file extensions.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the image. Must be between 1 and 3000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the image attachment. Supports only {@code .jpg},
+         * {@code .jpeg}, {@code .png} and {@code .gif} file extensions.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MmsImageRequest build() {
-			return new MmsImageRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the image. Must be between 1 and 3000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsImageRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

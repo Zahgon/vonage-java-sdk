@@ -26,54 +26,59 @@ import java.util.Objects;
  * @since 7.2.0
  */
 public final class ProductItem extends JsonableBaseObject {
-	private String productRetailerId;
-	private Integer quantity;
-	private Double itemPrice;
-	private Currency currency;
 
-	ProductItem() {}
+    private String productRetailerId;
 
-	ProductItem(String productRetailerId) {
-		this.productRetailerId = Objects.requireNonNull(productRetailerId, "Product SKU is required.");
-	}
+    private Integer quantity;
 
-	/**
-	 * The ID of the specific product being ordered.
-	 *
-	 * @return The product ID.
-	 */
-	@JsonProperty("product_retailer_id")
-	public String getProductRetailerId() {
-		return productRetailerId;
-	}
+    private Double itemPrice;
 
-	/**
-	 * The quantity ordered for this specific item.
-	 *
-	 * @return The order quantity as an integer, or {@code null} if not applicable.
-	 */
-	@JsonProperty("quantity")
-	public Integer getQuantity() {
-		return quantity;
-	}
+    private Currency currency;
 
-	/**
-	 * The unit price for this specific item.
-	 *
-	 * @return The order item price as a double, or {@code null} if not applicable.
-	 */
-	@JsonProperty("item_price")
-	public Double getItemPrice() {
-		return itemPrice;
-	}
+    ProductItem() {
+    }
 
-	/**
-	 * The currency code representing the currency for this specific item.
-	 *
-	 * @return The currency for the order, or {@code null} if not applicable.
-	 */
-	@JsonProperty("currency")
-	public Currency getCurrency() {
-		return currency;
-	}
+    ProductItem(String productRetailerId) {
+        this.productRetailerId = Objects.requireNonNull(productRetailerId, "Product SKU is required.");
+    }
+
+    /**
+     * The ID of the specific product being ordered.
+     *
+     * @return The product ID.
+     */
+    @JsonProperty("product_retailer_id")
+    public String getProductRetailerId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The quantity ordered for this specific item.
+     *
+     * @return The order quantity as an integer, or {@code null} if not applicable.
+     */
+    @JsonProperty("quantity")
+    public Integer getQuantity() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The unit price for this specific item.
+     *
+     * @return The order item price as a double, or {@code null} if not applicable.
+     */
+    @JsonProperty("item_price")
+    public Double getItemPrice() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The currency code representing the currency for this specific item.
+     *
+     * @return The currency for the order, or {@code null} if not applicable.
+     */
+    @JsonProperty("currency")
+    public Currency getCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

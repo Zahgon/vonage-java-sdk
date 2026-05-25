@@ -25,57 +25,56 @@ import com.vonage.client.messages.internal.MessagePayload;
  */
 public final class ViberFileRequest extends ViberRequest implements MediaMessageRequest {
 
-	ViberFileRequest(Builder builder) {
-		super(builder, MessageType.FILE);
-		MessagePayload.validateExtension(media.getName() != null ? media.getName() : media.getUrl().getPath(),
-				"doc", "docx", "rtf", "dot", "dotx", "odt", "odf", "fodt", "txt", "info",
-				"pdf", "xps", "pdax", "eps", "xls", "xlsx", "ods", "fods", "csv", "xlsm", "xltx"
-		);
-	}
+    ViberFileRequest(Builder builder) {
+        super(builder, MessageType.FILE);
+        MessagePayload.validateExtension(media.getName() != null ? media.getName() : media.getUrl().getPath(), "doc", "docx", "rtf", "dot", "dotx", "odt", "odf", "fodt", "txt", "info", "pdf", "xps", "pdax", "eps", "xls", "xlsx", "ods", "fods", "csv", "xlsm", "xltx");
+    }
 
-	@JsonProperty("file")
-	public MessagePayload getFile() {
-		return media;
-	}
+    @JsonProperty("file")
+    public MessagePayload getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends ViberRequest.Builder<ViberFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends ViberRequest.Builder<ViberFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The URL for the file attachment or the path for the location of the file attachment.
-		 * If name is included, can just be the path.
-		 * If name is not included, must include the filename and extension.
-		 * <p>
-		 * Supported file types are .doc, .docx, .rtf, .dot, .dotx, .odt, .odf, .fodt, .txt, .info, .pdf, .xps,
-		 * .pdax, .eps, .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx. Maximum file size is 200MB.
-		 *
-		 * @param url The file URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * The name and extension of the file.
-		 *
-		 * @param name The filename and extension as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder name(String name) {
-			return super.name(name);
-		}
+        /**
+         * (REQUIRED)
+         * The URL for the file attachment or the path for the location of the file attachment.
+         * If name is included, can just be the path.
+         * If name is not included, must include the filename and extension.
+         * <p>
+         * Supported file types are .doc, .docx, .rtf, .dot, .dotx, .odt, .odf, .fodt, .txt, .info, .pdf, .xps,
+         * .pdax, .eps, .xls, .xlsx, .ods, .fods, .csv, .xlsm, .xltx. Maximum file size is 200MB.
+         *
+         * @param url The file URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public ViberFileRequest build() {
-			return new ViberFileRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * The name and extension of the file.
+         *
+         * @param name The filename and extension as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public ViberFileRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

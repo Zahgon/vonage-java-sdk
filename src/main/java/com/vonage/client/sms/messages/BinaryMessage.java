@@ -22,7 +22,9 @@ import java.util.Map;
  * A binary message to be submitted via the Vonage SMS API.
  */
 public class BinaryMessage extends Message {
+
     private final byte[] messageBody, udh;
+
     private int protocolId = 0;
 
     /**
@@ -46,11 +48,7 @@ public class BinaryMessage extends Message {
      *            appropriate UserDataHeader field that describes the segmentation / re-assembly fields required to
      *            successfully concatenate multiple short messages.
      */
-    public BinaryMessage(final String from,
-                         final String to,
-                         final byte[] messageBody,
-                         final byte[] udh
-    ) {
+    public BinaryMessage(final String from, final String to, final byte[] messageBody, final byte[] udh) {
         super(MessageType.BINARY, from, to);
         this.messageBody = messageBody;
         this.udh = udh;
@@ -63,7 +61,7 @@ public class BinaryMessage extends Message {
      * @return The message body as a byte array.
      */
     public byte[] getMessageBody() {
-        return messageBody.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +75,7 @@ public class BinaryMessage extends Message {
      * @return The User Data Header as a byte array.
      */
     public byte[] getUdh() {
-        return udh.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +85,7 @@ public class BinaryMessage extends Message {
      * @return The protocol ID.
      */
     public int getProtocolId() {
-        return protocolId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,16 +94,12 @@ public class BinaryMessage extends Message {
      * @param protocolId The protocol ID.
      */
     public void setProtocolId(int protocolId) {
-        this.protocolId = protocolId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("udh", toHexString(getUdh()));
-        conditionalAdd("body", toHexString(getMessageBody()));
-        conditionalAdd("protocol-id", getProtocolId());
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String toHexString(byte[] data) {

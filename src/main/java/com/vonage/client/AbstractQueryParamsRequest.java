@@ -29,26 +29,15 @@ import java.util.Map;
  * @since 9.0.0
  */
 public abstract class AbstractQueryParamsRequest implements QueryParamsRequest {
+
     private LinkedHashMap<String, String> queryParams;
 
     protected void conditionalAdd(String name, Object value) {
-        if (value != null) {
-            String valueStr;
-            if (value instanceof Instant) {
-                valueStr = DateTimeFormatter.ISO_INSTANT.format(((Instant) value).truncatedTo(ChronoUnit.SECONDS));
-            }
-            else if (value instanceof Date) {
-                valueStr = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format((Date) value);
-            }
-            else {
-                valueStr = value.toString();
-            }
-            queryParams.put(name, valueStr);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        return queryParams = new LinkedHashMap<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

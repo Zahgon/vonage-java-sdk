@@ -19,24 +19,23 @@ import com.vonage.jwt.Jwt;
 import java.util.Objects;
 
 public class JWTAuthMethod extends BearerAuthMethod {
+
     private static final int SORT_KEY = 10;
 
     private final Jwt jwt;
+
     private final String applicationId, privateKeyContents;
 
     public JWTAuthMethod(final String applicationId, final byte[] privateKey) {
-        jwt = Jwt.builder()
-                .applicationId(this.applicationId = applicationId)
-                .privateKeyContents(this.privateKeyContents = new String(privateKey))
-                .build();
+        jwt = Jwt.builder().applicationId(this.applicationId = applicationId).privateKeyContents(this.privateKeyContents = new String(privateKey)).build();
     }
 
     public String generateToken() {
-        return jwt.generate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getApplicationId() {
-        return applicationId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,28 +45,26 @@ public class JWTAuthMethod extends BearerAuthMethod {
      * @since 8.0.0-beta2
      */
     public Jwt.Builder newJwt() {
-        return Jwt.builder().applicationId(applicationId).privateKeyContents(privateKeyContents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final String getBearerToken() {
-        return generateToken();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSortKey() {
-        return SORT_KEY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof JWTAuthMethod && super.equals(obj) &&
-                Objects.equals(applicationId, ((JWTAuthMethod) obj).applicationId) &&
-                Objects.equals(privateKeyContents, ((JWTAuthMethod) obj).privateKeyContents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), applicationId, privateKeyContents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,16 +25,15 @@ import com.vonage.client.Jsonable;
  * @since 8.2.0
  */
 public enum SpeechTimeoutReason {
+
     /**
      * Input ended when user stopped speaking.
      */
     END_ON_SILENCE_TIMEOUT,
-
     /**
      * Maximum duration was reached.
      */
     MAX_DURATION,
-
     /**
      * User didn't say anything.
      */
@@ -43,7 +42,7 @@ public enum SpeechTimeoutReason {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +54,6 @@ public enum SpeechTimeoutReason {
      */
     @JsonCreator
     public static SpeechTimeoutReason fromString(String name) {
-        return Jsonable.fromString(name, SpeechTimeoutReason.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

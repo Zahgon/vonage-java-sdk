@@ -23,37 +23,39 @@ import java.time.Instant;
  * Represents the timestamps in {@link BaseConversation#getTimestamp()}.
  */
 public class ConversationTimestamp extends JsonableBaseObject {
-	private Instant created, updated, destroyed;
 
-	protected ConversationTimestamp() {}
+    private Instant created, updated, destroyed;
 
-	/**
-	 * Time that the conversation was created.
-	 * 
-	 * @return The conversation creation time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("created")
-	public Instant getCreated() {
-		return created;
-	}
+    protected ConversationTimestamp() {
+    }
 
-	/**
-	 * Time that the conversation was update.
-	 * 
-	 * @return The conversation update time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("updated")
-	public Instant getUpdated() {
-		return updated;
-	}
+    /**
+     * Time that the conversation was created.
+     *
+     * @return The conversation creation time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("created")
+    public Instant getCreated() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Time that the conversation was destroyed.
-	 * 
-	 * @return The conversation deletion time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("destroyed")
-	public Instant getDestroyed() {
-		return destroyed;
-	}
+    /**
+     * Time that the conversation was update.
+     *
+     * @return The conversation update time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("updated")
+    public Instant getUpdated() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Time that the conversation was destroyed.
+     *
+     * @return The conversation deletion time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("destroyed")
+    public Instant getDestroyed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

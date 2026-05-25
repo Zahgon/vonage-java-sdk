@@ -28,20 +28,25 @@ import java.util.*;
  * @since 8.5.0
  */
 public final class Websocket extends JsonableBaseObject {
+
     private URI uri;
+
     private Collection<String> streams;
+
     private Map<String, String> headers;
+
     private AudioRate audioRate;
+
     private Boolean bidirectional;
 
-    Websocket() {}
+    Websocket() {
+    }
 
     Websocket(ConnectRequest.Builder builder) {
         String uriStr = Objects.requireNonNull(builder.uri, "WebSocket URI is required.");
         if (uriStr.startsWith("ws://") || uriStr.startsWith("wss://")) {
             uri = URI.create(builder.uri);
-        }
-        else {
+        } else {
             throw new IllegalArgumentException("Invalid URI protocol: must start with ws:// or wss://");
         }
         if (builder.streams != null) {
@@ -59,7 +64,7 @@ public final class Websocket extends JsonableBaseObject {
      */
     @JsonProperty("uri")
     public URI getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +74,7 @@ public final class Websocket extends JsonableBaseObject {
      */
     @JsonProperty("bidirectional")
     public Boolean getBidirectional() {
-        return bidirectional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +85,7 @@ public final class Websocket extends JsonableBaseObject {
      */
     @JsonProperty("streams")
     public Collection<String> getStreams() {
-        return streams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +95,7 @@ public final class Websocket extends JsonableBaseObject {
      */
     @JsonProperty("headers")
     public Map<String, String> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,18 +105,18 @@ public final class Websocket extends JsonableBaseObject {
      */
     @JsonProperty("audioRate")
     public AudioRate getAudioRate() {
-        return audioRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Represents the possible audio sampling rate values for a WebSocket connection.
      */
     public enum AudioRate {
+
         /**
          * Linear 16-bit PCM at 8 Khz.
          */
         L16_8K,
-
         /**
          * Linear 16-bit PCM at 16 Khz.
          */
@@ -124,7 +129,7 @@ public final class Websocket extends JsonableBaseObject {
          */
         @JsonValue
         public int getAudioRate() {
-            return this == L16_8K ? 8000 : 16_000;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -136,11 +141,7 @@ public final class Websocket extends JsonableBaseObject {
          */
         @JsonCreator
         public static AudioRate fromInt(int value) {
-            switch (value) {
-                case 8: case 8000: return L16_8K;
-                case 16: case 16_000: return L16_16K;
-                default: throw new IllegalArgumentException("Unsupported sample rate: "+value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

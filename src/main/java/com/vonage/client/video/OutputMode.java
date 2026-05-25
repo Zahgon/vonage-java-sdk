@@ -9,30 +9,31 @@ import com.vonage.client.Jsonable;
  * {@link Archive#getOutputMode} method.
  */
 public enum OutputMode {
-	/**
-	 * All streams in the archive are recorded to a single (composed) file.
-	 */
-	COMPOSED,
-	/**
-	 * Each stream in the archive is recorded to its own individual file.
-	 */
-	INDIVIDUAL;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    /**
+     * All streams in the archive are recorded to a single (composed) file.
+     */
+    COMPOSED,
+    /**
+     * Each stream in the archive is recorded to its own individual file.
+     */
+    INDIVIDUAL;
 
-	/**
-	 * Parse a string to an OutputMode enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The OutputMode enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static OutputMode fromString(String value) {
-		return Jsonable.fromString(value, OutputMode.class);
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Parse a string to an OutputMode enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The OutputMode enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static OutputMode fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

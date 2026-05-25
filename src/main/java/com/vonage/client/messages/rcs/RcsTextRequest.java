@@ -28,100 +28,98 @@ import java.util.List;
  * @since 8.11.0
  */
 public final class RcsTextRequest extends RcsRequest implements TextMessageRequest {
-	private List<RcsSuggestion> suggestions;
 
-	RcsTextRequest(Builder builder) {
-		super(builder, MessageType.TEXT);
-		if (builder.suggestions != null && !builder.suggestions.isEmpty()) {
-			if (builder.suggestions.size() > 11) {
-				throw new IllegalArgumentException("A text message can have a maximum of 11 suggestions.");
-			}
-			this.suggestions = builder.suggestions;
-		}
-	}
+    private List<RcsSuggestion> suggestions;
 
-	@Override
-	protected int maxTextLength() {
-		return 3072;
-	}
+    RcsTextRequest(Builder builder) {
+        super(builder, MessageType.TEXT);
+        if (builder.suggestions != null && !builder.suggestions.isEmpty()) {
+            if (builder.suggestions.size() > 11) {
+                throw new IllegalArgumentException("A text message can have a maximum of 11 suggestions.");
+            }
+            this.suggestions = builder.suggestions;
+        }
+    }
 
-	@Override
-	public String getText() {
-		return super.getText();
-	}
+    @Override
+    protected int maxTextLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
-	 *
-	 * @return The list of suggestions, or {@code null} if none are set.
-	 */
-	@JsonProperty("suggestions")
-	public List<RcsSuggestion> getSuggestions() {
-		return suggestions;
-	}
+    @Override
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
+     *
+     * @return The list of suggestions, or {@code null} if none are set.
+     */
+    @JsonProperty("suggestions")
+    public List<RcsSuggestion> getSuggestions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
-		private List<RcsSuggestion> suggestions;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The text of the message to send. Limited to 3072 characters, including unicode.
-		 *
-		 * @param text The text string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder text(String text) {
-			return super.text(text);
-		}
+        private List<RcsSuggestion> suggestions;
 
-		/**
-		 * (OPTIONAL)
-		 * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
-		 *
-		 * @param suggestions The list of suggestions.
-		 * @return This builder.
-		 */
-		public Builder suggestions(List<RcsSuggestion> suggestions) {
-			this.suggestions = suggestions;
-			return this;
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
-		 *
-		 * @param suggestions The suggestions as varargs.
-		 * @return This builder.
-		 */
-		public Builder suggestions(RcsSuggestion... suggestions) {
-			return suggestions(Arrays.asList(suggestions));
-		}
+        /**
+         * (REQUIRED)
+         * The text of the message to send. Limited to 3072 characters, including unicode.
+         *
+         * @param text The text string.
+         * @return This builder.
+         */
+        @Override
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Add a single suggestion to the message. You can include up to 11 suggestions per message.
-		 *
-		 * @param suggestion The suggestion to add.
-		 * @return This builder.
-		 */
-		public Builder addSuggestion(RcsSuggestion suggestion) {
-			if (this.suggestions == null) {
-				this.suggestions = new ArrayList<>(11);
-			}
-			this.suggestions.add(suggestion);
-			return this;
-		}
+        /**
+         * (OPTIONAL)
+         * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
+         *
+         * @param suggestions The list of suggestions.
+         * @return This builder.
+         */
+        public Builder suggestions(List<RcsSuggestion> suggestions) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public RcsTextRequest build() {
-			return new RcsTextRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * An array of suggestion objects to include with the message. You can include up to 11 suggestions per message.
+         *
+         * @param suggestions The suggestions as varargs.
+         * @return This builder.
+         */
+        public Builder suggestions(RcsSuggestion... suggestions) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Add a single suggestion to the message. You can include up to 11 suggestions per message.
+         *
+         * @param suggestion The suggestion to add.
+         * @return This builder.
+         */
+        public Builder addSuggestion(RcsSuggestion suggestion) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsTextRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

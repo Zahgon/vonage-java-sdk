@@ -25,14 +25,18 @@ import java.util.Map;
  * Endpoint for connecting to a SIP URI.
  */
 public class SipEndpoint extends JsonableBaseObject implements CallEndpoint {
+
     private String uri;
+
     private Map<String, ?> headers;
+
     private Map<SipHeader, String> standardHeaders;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    protected SipEndpoint() {}
+    protected SipEndpoint() {
+    }
 
     /**
      * Creates a new SIP endpoint request.
@@ -88,12 +92,12 @@ public class SipEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("uri")
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EndpointType getType() {
-        return EndpointType.SIP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +109,7 @@ public class SipEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("headers")
     public Map<String, ?> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,11 +120,11 @@ public class SipEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("standard_headers")
     public Map<SipHeader, String> getStandardHeaders() {
-        return standardHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toLog() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,17 +21,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Response object when querying a user's conversations.
  */
 public class UserConversation extends Conversation {
-	private BaseMember member;
 
-	protected UserConversation() {}
+    private BaseMember member;
 
-	/**
-	 * Basic metadata about the conversation membership.
-	 * 
-	 * @return The embedded member response, or {@code null} if absent.
-	 */
-	@JsonProperty("_embedded")
-	public BaseMember getMember() {
-		return member;
-	}
+    protected UserConversation() {
+    }
+
+    /**
+     * Basic metadata about the conversation membership.
+     *
+     * @return The embedded member response, or {@code null} if absent.
+     */
+    @JsonProperty("_embedded")
+    public BaseMember getMember() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

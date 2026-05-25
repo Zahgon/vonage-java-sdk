@@ -22,6 +22,7 @@ import java.util.Objects;
  * Wrapper for call modification requests.
  */
 class ModifyCallPayload extends UuidRequestWrapper {
+
     private final ModifyCallAction action;
 
     /**
@@ -42,6 +43,6 @@ class ModifyCallPayload extends UuidRequestWrapper {
      */
     @JsonProperty("action")
     public ModifyCallAction getAction() {
-        return action;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

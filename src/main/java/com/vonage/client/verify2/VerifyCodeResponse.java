@@ -25,10 +25,13 @@ import java.util.UUID;
  * @since 8.9.2
  */
 public final class VerifyCodeResponse extends JsonableBaseObject {
+
     private UUID requestId;
+
     private VerificationStatus status;
 
-    private VerifyCodeResponse() {}
+    private VerifyCodeResponse() {
+    }
 
     /**
      * ID of the verify request.
@@ -37,7 +40,7 @@ public final class VerifyCodeResponse extends JsonableBaseObject {
      */
     @JsonProperty("request_id")
     public UUID getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +50,6 @@ public final class VerifyCodeResponse extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public VerificationStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

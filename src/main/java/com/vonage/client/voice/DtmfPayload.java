@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Request wrapper used in {@linkplain VoiceClient#sendDtmf(String, String)}.
  */
 class DtmfPayload extends UuidRequestWrapper {
+
     private final String digits;
 
     /**
@@ -43,6 +44,6 @@ class DtmfPayload extends UuidRequestWrapper {
      */
     @JsonProperty("digits")
     public String getDigits() {
-        return digits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

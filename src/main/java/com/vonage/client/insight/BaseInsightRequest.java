@@ -19,7 +19,9 @@ import com.vonage.client.AbstractQueryParamsRequest;
 import java.util.Map;
 
 public abstract class BaseInsightRequest extends AbstractQueryParamsRequest {
+
     protected final String number, country;
+
     Boolean cnam;
 
     protected BaseInsightRequest(String number, String country) {
@@ -32,19 +34,15 @@ public abstract class BaseInsightRequest extends AbstractQueryParamsRequest {
     }
 
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("number", number);
-        conditionalAdd("country", country);
-        conditionalAdd("cnam", cnam);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

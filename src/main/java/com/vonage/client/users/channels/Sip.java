@@ -25,54 +25,57 @@ import java.util.Objects;
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, visible = true)
 public class Sip extends Channel {
-	private URI uri;
-	private String username, password;
 
-	protected Sip() {}
+    private URI uri;
 
-	public Sip(String uri) {
-		Objects.requireNonNull(uri, "SIP URI is required");
-		if (!(uri.startsWith("sip:") || uri.startsWith("sips:"))) {
-			throw new IllegalArgumentException("Invalid protocol for SIP URI.");
-		}
-		this.uri = URI.create(uri);
-	}
+    private String username, password;
 
-	public Sip(String uri, String username, String password) {
-		this(uri);
-		this.username = username;
-		if ((this.password = password) != null && username == null) {
-			throw new IllegalArgumentException("Username should be provided along with password.");
-		}
-	}
+    protected Sip() {
+    }
 
-	/**
-	 * Full SIP URI, including number, domain and (optionally) whether TLS is used.
-	 *
-	 * @return The SIP URI, or {@code null} if not specified.
-	 */
-	@JsonProperty("uri")
-	public URI getUri() {
-		return uri;
-	}
+    public Sip(String uri) {
+        Objects.requireNonNull(uri, "SIP URI is required");
+        if (!(uri.startsWith("sip:") || uri.startsWith("sips:"))) {
+            throw new IllegalArgumentException("Invalid protocol for SIP URI.");
+        }
+        this.uri = URI.create(uri);
+    }
 
-	/**
-	 * SIP username.
-	 *
-	 * @return The username, or {@code null} if not specified.
-	 */
-	@JsonProperty("username")
-	public String getUsername() {
-		return username;
-	}
+    public Sip(String uri, String username, String password) {
+        this(uri);
+        this.username = username;
+        if ((this.password = password) != null && username == null) {
+            throw new IllegalArgumentException("Username should be provided along with password.");
+        }
+    }
 
-	/**
-	 * SIP user password.
-	 *
-	 * @return The password, or {@code null} if not specified.
-	 */
-	@JsonProperty("password")
-	public String getPassword() {
-		return password;
-	}
+    /**
+     * Full SIP URI, including number, domain and (optionally) whether TLS is used.
+     *
+     * @return The SIP URI, or {@code null} if not specified.
+     */
+    @JsonProperty("uri")
+    public URI getUri() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * SIP username.
+     *
+     * @return The username, or {@code null} if not specified.
+     */
+    @JsonProperty("username")
+    public String getUsername() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * SIP user password.
+     *
+     * @return The password, or {@code null} if not specified.
+     */
+    @JsonProperty("password")
+    public String getPassword() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

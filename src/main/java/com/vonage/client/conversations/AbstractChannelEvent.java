@@ -25,7 +25,9 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.19.0
  */
 abstract class AbstractChannelEvent<B extends AbstractChannelEvent.Body> extends EventWithBody<B> {
-    AbstractChannelEvent() {}
+
+    AbstractChannelEvent() {
+    }
 
     @SuppressWarnings("unchecked")
     AbstractChannelEvent(Builder<?, ?, ?> builder) {
@@ -36,9 +38,12 @@ abstract class AbstractChannelEvent<B extends AbstractChannelEvent.Body> extends
      * The main body container for events with a {@linkplain MemberChannel}.
      */
     static class Body extends JsonableBaseObject {
-        @JsonProperty("channel") MemberChannel channel;
 
-        Body() {}
+        @JsonProperty("channel")
+        MemberChannel channel;
+
+        Body() {
+        }
 
         Body(Builder<?, ?, ?> builder) {
             channel = builder.channel;
@@ -52,11 +57,12 @@ abstract class AbstractChannelEvent<B extends AbstractChannelEvent.Body> extends
      */
     @JsonIgnore
     public MemberChannel getChannel() {
-        return body != null ? body.channel : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     static abstract class Builder<E extends AbstractChannelEvent<? extends T>, T extends AbstractChannelEvent.Body, B extends Builder<? extends E, ? extends T, ? extends B>> extends EventWithBody.Builder<E, B> {
+
         private MemberChannel channel;
 
         Builder(EventType type) {
@@ -71,8 +77,7 @@ abstract class AbstractChannelEvent<B extends AbstractChannelEvent.Body> extends
          * @return This builder.
          */
         public B channel(MemberChannel channel) {
-            this.channel = channel;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -30,17 +30,13 @@ class HmacMd5Hasher extends AbstractHasher {
      *
      * @param input string which is going to be encoded into HMAC MD-5 format.
      * @param secretKey The key used for initialization of the algorithm.
-
+     *
      * @return HMAC MD-5 representation of the input string
      * @throws NoSuchAlgorithmException if the HMAC MD-5 algorithm is not available.
      */
     @Override
     String calculate(String input, String secretKey) throws NoSuchAlgorithmException, InvalidKeyException {
-        Mac sha1HMAC = Mac.getInstance("HmacMD5");
-        SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(ENCODING), "HmacMD5");
-        sha1HMAC.init(keySpec);
-        byte[] digest = sha1HMAC.doFinal(input.getBytes(ENCODING));
-        return buildHexString(digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,6 +52,6 @@ class HmacMd5Hasher extends AbstractHasher {
      */
     @Override
     String calculate(String input) throws NoSuchAlgorithmException, InvalidKeyException {
-        return calculate(input, input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

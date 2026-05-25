@@ -25,7 +25,8 @@ import java.util.UUID;
  */
 public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEvent.Body> {
 
-    private AudioRecordStopEvent() {}
+    private AudioRecordStopEvent() {
+    }
 
     private AudioRecordStopEvent(Builder builder) {
         super(builder);
@@ -33,7 +34,9 @@ public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEve
     }
 
     static class Body extends JsonableBaseObject {
-        @JsonProperty("record_id") private UUID recordId;
+
+        @JsonProperty("record_id")
+        private UUID recordId;
     }
 
     /**
@@ -43,7 +46,7 @@ public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEve
      */
     @JsonIgnore
     public UUID getRecordId() {
-        return body != null ? body.recordId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,10 +55,11 @@ public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEve
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends EventWithBody.Builder<AudioRecordStopEvent, Builder> {
+
         private UUID recordId;
 
         Builder() {
@@ -70,7 +74,7 @@ public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEve
          * @return This builder.
          */
         public Builder recordId(String recordId) {
-            return recordId(UUID.fromString(recordId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -81,13 +85,12 @@ public final class AudioRecordStopEvent extends EventWithBody<AudioRecordStopEve
          * @return This builder.
          */
         public Builder recordId(UUID recordId) {
-            this.recordId = recordId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AudioRecordStopEvent build() {
-            return new AudioRecordStopEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -25,6 +25,7 @@ import java.util.Objects;
  * Represents the request parameters for the intermediate (second) step in an OAuth2 three-legged workflow.
  */
 public final class TokenRequest implements QueryParamsRequest {
+
     private final Map<String, String> params = new LinkedHashMap<>(4);
 
     /**
@@ -51,6 +52,6 @@ public final class TokenRequest implements QueryParamsRequest {
 
     @Override
     public Map<String, String> makeParams() {
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

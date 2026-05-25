@@ -24,7 +24,8 @@ import java.util.UUID;
  */
 public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
 
-    AudioSayEvent() {}
+    AudioSayEvent() {
+    }
 
     private AudioSayEvent(Builder builder) {
         super(builder);
@@ -38,7 +39,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public UUID getSayId() {
-        return body != null ? body.sayId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +49,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public String getText() {
-        return body != null ? body.text : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +61,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public Integer getStyle() {
-        return body != null ? body.style : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +71,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public TextToSpeechLanguage getLanguage() {
-        return body != null ? body.language : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +81,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public Boolean getPremium() {
-        return body != null ? body.premium : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +91,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      */
     @JsonIgnore
     public Boolean getSsml() {
-        return body != null ? body.ssml : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,13 +100,17 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends AudioOutEvent.Builder<AudioSayEvent, Builder> {
+
         String text;
+
         Integer style;
+
         TextToSpeechLanguage language;
+
         Boolean premium, ssml;
 
         Builder() {
@@ -119,8 +124,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
          * @return This builder.
          */
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -132,8 +136,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
          * @return This builder.
          */
         public Builder style(int style) {
-            this.style = style;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -143,8 +146,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
          * @return This builder.
          */
         public Builder language(TextToSpeechLanguage language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -154,8 +156,7 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
          * @return This builder.
          */
         public Builder premium(boolean premium) {
-            this.premium = premium;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -165,13 +166,12 @@ public final class AudioSayEvent extends AudioOutEvent<AudioSayEventBody> {
          * @return This builder.
          */
         public Builder ssml(boolean ssml) {
-            this.ssml = ssml;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AudioSayEvent build() {
-            return new AudioSayEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

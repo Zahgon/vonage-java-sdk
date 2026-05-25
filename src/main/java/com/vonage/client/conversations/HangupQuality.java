@@ -9,8 +9,8 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.20.0
  */
 public class HangupQuality extends JsonableBaseObject {
-    private Integer mosScore, qualityPercentage, flawTotal, packetCnt, packetLossPerc,
-            jitterMinVar, jitterMaxVar, jitterLossRate, jitterBurstRate;
+
+    private Integer mosScore, qualityPercentage, flawTotal, packetCnt, packetLossPerc, jitterMinVar, jitterMaxVar, jitterLossRate, jitterBurstRate;
 
     HangupQuality() {
     }
@@ -22,7 +22,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("mos_score")
     public Integer getMosScore() {
-        return mosScore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,7 +32,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("quality_percentage")
     public Integer getQualityPercentage() {
-        return qualityPercentage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +42,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("jitter_min_var")
     public Integer getJitterMinVar() {
-        return jitterMinVar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +52,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("jitter_max_var")
     public Integer getJitterMaxVar() {
-        return jitterMaxVar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +62,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("jitter_loss_rate")
     public Integer getJitterLossRate() {
-        return jitterLossRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +72,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("jitter_burst_rate")
     public Integer getJitterBurstRate() {
-        return jitterBurstRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +82,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("flaw_total")
     public Integer getFlawTotal() {
-        return flawTotal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +92,7 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("packet_cnt")
     public Integer getPacketCnt() {
-        return packetCnt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,6 +102,6 @@ public class HangupQuality extends JsonableBaseObject {
      */
     @JsonProperty("packet_loss_perc")
     public Integer getPacketLossPerc() {
-        return packetLossPerc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

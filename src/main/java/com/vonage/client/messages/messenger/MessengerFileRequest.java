@@ -22,40 +22,40 @@ import com.vonage.client.common.MessageType;
 
 public final class MessengerFileRequest extends MessengerRequest implements MediaMessageRequest {
 
-	MessengerFileRequest(Builder builder) {
-		super(builder, MessageType.FILE);
-	}
+    MessengerFileRequest(Builder builder) {
+        super(builder, MessageType.FILE);
+    }
 
-	@JsonProperty("file")
-	public MessagePayload getFile() {
-		return media;
-	}
+    @JsonProperty("file")
+    public MessagePayload getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MessengerRequest.Builder<MessengerFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends MessengerRequest.Builder<MessengerFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the file attachment. Supports a wide range of attachments including
-		 * {@code .zip}, {@code .csv} and {@code .pdf.}.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the file attachment. Supports a wide range of attachments including
+         * {@code .zip}, {@code .csv} and {@code .pdf.}.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MessengerFileRequest build() {
-			return new MessengerFileRequest(this);
-		}
-	}
-
+        @Override
+        public MessengerFileRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -23,15 +23,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * documentation</a> for details on what these mean.
  */
 public enum Tag {
-	CONFIRMED_EVENT_UPDATE,
-	POST_PURCHASE_UPDATE,
-	ACCOUNT_UPDATE,
-	HUMAN_AGENT,
-	CUSTOMER_FEEDBACK;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name();
-	}
+    CONFIRMED_EVENT_UPDATE, POST_PURCHASE_UPDATE, ACCOUNT_UPDATE, HUMAN_AGENT, CUSTOMER_FEEDBACK;
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

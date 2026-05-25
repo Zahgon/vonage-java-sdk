@@ -24,13 +24,6 @@ class VerifyStatusDeserializer extends JsonDeserializer<VerifyStatus> {
 
     @Override
     public VerifyStatus deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        // Perform the conversion using parseInt so that potential number format exceptions can be converted into a default
-        // VerifyStatus.INTERNAL_ERROR
-        // Jackson's getValueAsInt defaults results to 0 and throws no exceptions.
-        try {
-            return VerifyStatus.fromInt(Integer.parseInt(p.getText()));
-        } catch (NumberFormatException nfe) {
-            return VerifyStatus.INTERNAL_ERROR;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

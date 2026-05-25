@@ -23,131 +23,128 @@ import java.util.Map;
  * and {@link VideoClient#listBroadcasts(ListStreamCompositionsRequest)}.
  */
 public class ListStreamCompositionsRequest extends AbstractQueryParamsRequest {
-	private final Integer offset, count;
-	private final String sessionId;
 
-	public ListStreamCompositionsRequest(Builder builder) {
-		sessionId = builder.sessionId;
-		if ((offset = builder.offset) != null && offset < 0) {
-			throw new IllegalArgumentException("Offset cannot be negative.");
-		}
-		if ((count = builder.count) != null && (count < 0 || count > 1000)) {
-			throw new IllegalArgumentException("Count must be between 0 and 1000.");
-		}
-	}
+    private final Integer offset, count;
 
-	@Override
-	public Map<String, String> makeParams() {
-		Map<String, String> params = super.makeParams();
-		conditionalAdd("offset", offset);
-		conditionalAdd("count", count);
-		conditionalAdd("sessionId", sessionId);
-		return params;
-	}
+    private final String sessionId;
 
-	/**
-	 * The start offset in the list of existing compositions.
-	 *
-	 * @return The results offset index.
-	 */
-	public Integer getOffset() {
-		return offset;
-	}
+    public ListStreamCompositionsRequest(Builder builder) {
+        sessionId = builder.sessionId;
+        if ((offset = builder.offset) != null && offset < 0) {
+            throw new IllegalArgumentException("Offset cannot be negative.");
+        }
+        if ((count = builder.count) != null && (count < 0 || count > 1000)) {
+            throw new IllegalArgumentException("Count must be between 0 and 1000.");
+        }
+    }
 
-	/**
-	 * The number of compositions to retrieve starting at offset.
-	 *
-	 * @return The maximum number of results.
-	 */
-	public Integer getCount() {
-		return count;
-	}
+    @Override
+    public Map<String, String> makeParams() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Retrieve only compositions for a given session ID.
-	 *
-	 * @return The session ID to filter by.
-	 */
-	public String getSessionId() {
-		return sessionId;
-	}
+    /**
+     * The start offset in the list of existing compositions.
+     *
+     * @return The results offset index.
+     */
+    public Integer getOffset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Used in {@linkplain VideoClient} for default retrieval (no-args).
-	 *
-	 * @return A new filter for returning the maximum number of results.
-	 *
-	 * @since 8.6.0
-	 */
-	static ListStreamCompositionsRequest maxResults() {
-		return builder().count(1000).build();
-	}
+    /**
+     * The number of compositions to retrieve starting at offset.
+     *
+     * @return The maximum number of results.
+     */
+    public Integer getCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Instantiates a Builder, used to construct this object.
-	 *
-	 * @return A new {@linkplain ListStreamCompositionsRequest.Builder}.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * Retrieve only compositions for a given session ID.
+     *
+     * @return The session ID to filter by.
+     */
+    public String getSessionId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
-		private Integer offset, count;
-		private String sessionId;
+    /**
+     * Used in {@linkplain VideoClient} for default retrieval (no-args).
+     *
+     * @return A new filter for returning the maximum number of results.
+     *
+     * @since 8.6.0
+     */
+    static ListStreamCompositionsRequest maxResults() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    /**
+     * Instantiates a Builder, used to construct this object.
+     *
+     * @return A new {@linkplain ListStreamCompositionsRequest.Builder}.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Set an offset query parameters to specify the index offset of the first composition.
-		 * 0 is offset of the most recently started composition (excluding deleted compositions).
-		 * 1 is the offset of the composition that started prior to the most recent composition.
-		 * The default value is 0.
-		 *
-		 * @param offset The offset index.
-		 *
-		 * @return This builder with the offset setting.
-		 */
-		public Builder offset(int offset) {
-			this.offset = offset;
-			return this;
-		}
+    public static class Builder {
 
+        private Integer offset, count;
 
-		/**
-		 * Set a count query parameter to limit the number of composition to be returned. The default number of
-		 * composition returned is 50 (or fewer, if there are fewer than 50 compositions). The maximum number of
-		 * composition the call will return is 1000.
-		 *
-		 * @param count The number of results to return, between 0 and 1000.
-		 *
-		 * @return This builder with the count setting.
-		 */
-		public Builder count(int count) {
-			this.count = count;
-			return this;
-		}
+        private String sessionId;
 
-		/**
-		 * Set a sessionId query parameter to list compositions for a specific session ID. This is useful
-		 * when listing multiple compositions for sessions with {@link StreamMode#AUTO}.
-		 *
-		 * @param sessionId The session ID to filter by.
-		 *
-		 * @return This builder with the sessionId setting.
-		 */
-		public Builder sessionId(String sessionId) {
-			this.sessionId = sessionId;
-			return this;
-		}
+        Builder() {
+        }
 
-		/**
-		 * Builds the {@linkplain ListStreamCompositionsRequest} with this builder's settings.
-		 *
-		 * @return A new {@link ListStreamCompositionsRequest} instance.
-		 */
-		public ListStreamCompositionsRequest build() {
-			return new ListStreamCompositionsRequest(this);
-		}
-	}
+        /**
+         * Set an offset query parameters to specify the index offset of the first composition.
+         * 0 is offset of the most recently started composition (excluding deleted compositions).
+         * 1 is the offset of the composition that started prior to the most recent composition.
+         * The default value is 0.
+         *
+         * @param offset The offset index.
+         *
+         * @return This builder with the offset setting.
+         */
+        public Builder offset(int offset) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Set a count query parameter to limit the number of composition to be returned. The default number of
+         * composition returned is 50 (or fewer, if there are fewer than 50 compositions). The maximum number of
+         * composition the call will return is 1000.
+         *
+         * @param count The number of results to return, between 0 and 1000.
+         *
+         * @return This builder with the count setting.
+         */
+        public Builder count(int count) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Set a sessionId query parameter to list compositions for a specific session ID. This is useful
+         * when listing multiple compositions for sessions with {@link StreamMode#AUTO}.
+         *
+         * @param sessionId The session ID to filter by.
+         *
+         * @return This builder with the sessionId setting.
+         */
+        public Builder sessionId(String sessionId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain ListStreamCompositionsRequest} with this builder's settings.
+         *
+         * @return A new {@link ListStreamCompositionsRequest} instance.
+         */
+        public ListStreamCompositionsRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

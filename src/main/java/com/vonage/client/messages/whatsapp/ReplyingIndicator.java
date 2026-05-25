@@ -27,86 +27,89 @@ import com.vonage.client.JsonableBaseObject;
  * @since 9.8.0
  */
 public final class ReplyingIndicator extends JsonableBaseObject {
-	private final Boolean show;
-	private final String type;
 
-	ReplyingIndicator() {
-		this.show = null;
-		this.type = null;
-	}
+    private final Boolean show;
 
-	private ReplyingIndicator(Builder builder) {
-		this.show = builder.show;
-		this.type = builder.type;
-	}
+    private final String type;
 
-	/**
-	 * Whether to show the typing indicator.
-	 *
-	 * @return {@code true} if the indicator should be shown, {@code false} otherwise, or {@code null} if not set.
-	 */
-	@JsonProperty("show")
-	public Boolean getShow() {
-		return show;
-	}
+    ReplyingIndicator() {
+        this.show = null;
+        this.type = null;
+    }
 
-	/**
-	 * The type of indicator to display.
-	 *
-	 * @return The indicator type (currently only "text" is supported), or {@code null} if not set.
-	 */
-	@JsonProperty("type")
-	public String getType() {
-		return type;
-	}
+    private ReplyingIndicator(Builder builder) {
+        this.show = builder.show;
+        this.type = builder.type;
+    }
 
-	/**
-	 * Creates a new builder for constructing a ReplyingIndicator.
-	 *
-	 * @return A new Builder instance.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * Whether to show the typing indicator.
+     *
+     * @return {@code true} if the indicator should be shown, {@code false} otherwise, or {@code null} if not set.
+     */
+    @JsonProperty("show")
+    public Boolean getShow() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder for constructing ReplyingIndicator instances.
-	 */
-	public static final class Builder {
-		private Boolean show;
-		private String type;
+    /**
+     * The type of indicator to display.
+     *
+     * @return The indicator type (currently only "text" is supported), or {@code null} if not set.
+     */
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private Builder() {}
+    /**
+     * Creates a new builder for constructing a ReplyingIndicator.
+     *
+     * @return A new Builder instance.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Sets whether to show the typing indicator.
-		 *
-		 * @param show {@code true} to show the indicator, {@code false} to hide it.
-		 * @return This builder instance for chaining.
-		 */
-		public Builder show(boolean show) {
-			this.show = show;
-			return this;
-		}
+    /**
+     * Builder for constructing ReplyingIndicator instances.
+     */
+    public static final class Builder {
 
-		/**
-		 * Sets the type of typing indicator to display.
-		 *
-		 * @param type The indicator type. Currently only "text" is supported.
-		 * @return This builder instance for chaining.
-		 */
-		public Builder type(String type) {
-			this.type = type;
-			return this;
-		}
+        private Boolean show;
 
-		/**
-		 * Builds the ReplyingIndicator instance.
-		 *
-		 * @return A new ReplyingIndicator instance.
-		 */
-		public ReplyingIndicator build() {
-			return new ReplyingIndicator(this);
-		}
-	}
+        private String type;
+
+        private Builder() {
+        }
+
+        /**
+         * Sets whether to show the typing indicator.
+         *
+         * @param show {@code true} to show the indicator, {@code false} to hide it.
+         * @return This builder instance for chaining.
+         */
+        public Builder show(boolean show) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Sets the type of typing indicator to display.
+         *
+         * @param type The indicator type. Currently only "text" is supported.
+         * @return This builder instance for chaining.
+         */
+        public Builder type(String type) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the ReplyingIndicator instance.
+         *
+         * @return A new ReplyingIndicator instance.
+         */
+        public ReplyingIndicator build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

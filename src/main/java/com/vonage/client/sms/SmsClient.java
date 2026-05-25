@@ -21,12 +21,12 @@ import com.vonage.client.auth.SignatureAuthMethod;
 import com.vonage.client.common.HttpMethod;
 import com.vonage.client.sms.messages.Message;
 
-
 /**
  * A client for talking to the Vonage Voice API. The standard way to obtain an instance of this class
  * is to use {@link VonageClient#getSmsClient()}.
  */
 public class SmsClient {
+
     final RestEndpoint<Message, SmsSubmissionResponse> sendMessage;
 
     /**
@@ -37,14 +37,9 @@ public class SmsClient {
     public SmsClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         class Endpoint extends DynamicEndpoint<Message, SmsSubmissionResponse> {
+
             Endpoint() {
-                super(DynamicEndpoint.<Message, SmsSubmissionResponse> builder(SmsSubmissionResponse.class)
-                        .wrapper(wrapper).requestMethod(HttpMethod.POST)
-                        .authMethod(SignatureAuthMethod.class, ApiKeyHeaderAuthMethod.class)
-                        .urlFormEncodedContentType(true).pathGetter((de, req) ->
-                                de.getHttpWrapper().getHttpConfig().getRestBaseUri() + "/sms/json"
-                        )
-                );
+                super(DynamicEndpoint.<Message, SmsSubmissionResponse>builder(SmsSubmissionResponse.class).wrapper(wrapper).requestMethod(HttpMethod.POST).authMethod(SignatureAuthMethod.class, ApiKeyHeaderAuthMethod.class).urlFormEncodedContentType(true).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getRestBaseUri() + "/sms/json"));
             }
         }
         sendMessage = new Endpoint();
@@ -72,6 +67,6 @@ public class SmsClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public SmsSubmissionResponse submitMessage(Message message) throws VonageResponseParseException, VonageClientException {
-        return sendMessage.execute(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

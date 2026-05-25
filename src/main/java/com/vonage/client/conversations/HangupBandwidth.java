@@ -9,6 +9,7 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.20.0
  */
 public class HangupBandwidth extends JsonableBaseObject {
+
     private Integer byteIn, byteOut;
 
     /**
@@ -18,7 +19,7 @@ public class HangupBandwidth extends JsonableBaseObject {
      */
     @JsonProperty("byte_in")
     public Integer getByteIn() {
-        return byteIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,6 +29,6 @@ public class HangupBandwidth extends JsonableBaseObject {
      */
     @JsonProperty("byte_out")
     public Integer getByteOut() {
-        return byteOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

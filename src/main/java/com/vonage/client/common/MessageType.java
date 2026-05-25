@@ -25,24 +25,43 @@ import com.vonage.client.Jsonable;
  * @since 8.4.0
  */
 public enum MessageType {
-	TEXT, IMAGE, AUDIO, VIDEO, FILE, VCARD, TEMPLATE, CUSTOM, LOCATION, STICKER,
-	UNSUPPORTED, REPLY, ORDER, RANDOM, BUTTON, REACTION, CONTACT, CONTENT, CARD, CAROUSEL;
 
-	/**
-	 * Parse a message type from a string.
-	 *
-	 * @param value The message type as a string.
-	 *
-	 * @return The message type as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static MessageType fromString(String value) {
-		return Jsonable.fromString(value, MessageType.class);
-	}
+    TEXT,
+    IMAGE,
+    AUDIO,
+    VIDEO,
+    FILE,
+    VCARD,
+    TEMPLATE,
+    CUSTOM,
+    LOCATION,
+    STICKER,
+    UNSUPPORTED,
+    REPLY,
+    ORDER,
+    RANDOM,
+    BUTTON,
+    REACTION,
+    CONTACT,
+    CONTENT,
+    CARD,
+    CAROUSEL;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    /**
+     * Parse a message type from a string.
+     *
+     * @param value The message type as a string.
+     *
+     * @return The message type as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static MessageType fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

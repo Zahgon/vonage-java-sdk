@@ -22,42 +22,42 @@ import com.vonage.client.common.MessageType;
 
 public final class WhatsappAudioRequest extends WhatsappRequest implements MediaMessageRequest {
 
-	WhatsappAudioRequest(Builder builder) {
-		super(builder, MessageType.AUDIO);
-		media.validateUrlExtension("aac", "m4a", "amr", "mp3", "opus");
-		media.validateUrlLength(10, 2000);
-	}
+    WhatsappAudioRequest(Builder builder) {
+        super(builder, MessageType.AUDIO);
+        media.validateUrlExtension("aac", "m4a", "amr", "mp3", "opus");
+        media.validateUrlLength(10, 2000);
+    }
 
-	@JsonProperty("audio")
-	public MessagePayload getAudio() {
-		return media;
-	}
+    @JsonProperty("audio")
+    public MessagePayload getAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappAudioRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappAudioRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the audio attachment. Supports only {@code .aac}, {@code .m4a}
-		 * {@code .amr}, {@code .mp3} and {@code .opus} file extensions.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the audio attachment. Supports only {@code .aac}, {@code .m4a}
+         * {@code .amr}, {@code .mp3} and {@code .opus} file extensions.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappAudioRequest build() {
-			return new WhatsappAudioRequest(this);
-		}
-	}
-
+        @Override
+        public WhatsappAudioRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

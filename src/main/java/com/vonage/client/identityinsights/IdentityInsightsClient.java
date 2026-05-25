@@ -25,7 +25,7 @@ import com.vonage.client.common.HttpMethod;
 
 /**
  * A client for communicating with the Vonage Identity Insights API.
- * The standard way to obtain an instance of this class is to use 
+ * The standard way to obtain an instance of this class is to use
  * {@link VonageClient#getIdentityInsightsClient()}.
  * <p>
  * The Identity Insights API allows clients to request real-time information related to a phone number.
@@ -40,8 +40,9 @@ import com.vonage.client.common.HttpMethod;
  * @since 9.1.0
  */
 public class IdentityInsightsClient {
+
     final RestEndpoint<IdentityInsightsRequest, IdentityInsightsResponse> getInsights;
-    
+
     /**
      * Create a new IdentityInsightsClient.
      *
@@ -50,22 +51,14 @@ public class IdentityInsightsClient {
     public IdentityInsightsClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         class Endpoint extends DynamicEndpoint<IdentityInsightsRequest, IdentityInsightsResponse> {
+
             Endpoint(IdentityInsightsResponse... type) {
-                super(DynamicEndpoint.<IdentityInsightsRequest, IdentityInsightsResponse>builder(type)
-                        .authMethod(JWTAuthMethod.class)
-                        .responseExceptionType(CamaraResponseException.class)
-                        .requestMethod(HttpMethod.POST)
-                        .wrapper(wrapper)
-                        .pathGetter((de, req) -> 
-                            wrapper.getHttpConfig().getApiEuBaseUri() + "/identity-insights/v1/requests"
-                        )
-                );
+                super(DynamicEndpoint.<IdentityInsightsRequest, IdentityInsightsResponse>builder(type).authMethod(JWTAuthMethod.class).responseExceptionType(CamaraResponseException.class).requestMethod(HttpMethod.POST).wrapper(wrapper).pathGetter((de, req) -> wrapper.getHttpConfig().getApiEuBaseUri() + "/identity-insights/v1/requests"));
             }
         }
-        
         getInsights = new Endpoint();
     }
-    
+
     /**
      * Retrieve multiple insights for a phone number in a single request.
      * <p>
@@ -91,9 +84,9 @@ public class IdentityInsightsClient {
      *     .format()
      *     .simSwap(240)
      *     .currentCarrier();
-     * 
+     *
      * IdentityInsightsResponse response = client.getInsights(request);
-     * 
+     *
      * if (response.getInsights().getFormat() != null) {
      *     FormatInsightResponse format = response.getInsights().getFormat();
      *     if (format.getStatus().getCode() == InsightStatusCode.OK) {
@@ -105,7 +98,7 @@ public class IdentityInsightsClient {
      *
      * @param request The insights request specifying the phone number and desired insights.
      * @return The insights response containing results for each requested insight.
-     * 
+     *
      * @throws CamaraResponseException If the request was unsuccessful. This could be for the following reasons:
      * <ul>
      *     <li><b>400</b> - Bad Request: Invalid request arguments or malformed JSON.</li>
@@ -119,6 +112,6 @@ public class IdentityInsightsClient {
      * </ul>
      */
     public IdentityInsightsResponse getInsights(IdentityInsightsRequest request) {
-        return getInsights.execute(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

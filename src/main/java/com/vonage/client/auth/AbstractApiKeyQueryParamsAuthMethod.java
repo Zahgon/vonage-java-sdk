@@ -22,6 +22,7 @@ import java.util.Map;
  * Intermediate class for auth methods that use query params and have an API key.
  */
 abstract class AbstractApiKeyQueryParamsAuthMethod extends AbstractAuthMethod implements QueryParamsAuthMethod, ApiKeyAuthMethod {
+
     final String apiKey;
 
     AbstractApiKeyQueryParamsAuthMethod(String apiKey) {
@@ -30,13 +31,11 @@ abstract class AbstractApiKeyQueryParamsAuthMethod extends AbstractAuthMethod im
 
     @Override
     public String getApiKey() {
-        return apiKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getAuthParams(RequestQueryParams requestParams) {
-        Map<String, String> params = new LinkedHashMap<>(4);
-        params.put("api_key", apiKey);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

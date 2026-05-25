@@ -23,12 +23,14 @@ import com.vonage.client.JsonableBaseObject;
  * returned by {@link VoiceClient#sendDtmf(String, String)}.
  */
 public class DtmfResponse extends JsonableBaseObject {
+
     private String uuid, message;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    DtmfResponse() {}
+    DtmfResponse() {
+    }
 
     /**
      * Unique identifier for the call leg DTMF was sent to.
@@ -37,7 +39,7 @@ public class DtmfResponse extends JsonableBaseObject {
      */
     @JsonProperty("uuid")
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +49,6 @@ public class DtmfResponse extends JsonableBaseObject {
      */
     @JsonProperty("message")
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

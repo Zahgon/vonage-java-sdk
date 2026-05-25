@@ -20,29 +20,31 @@ package com.vonage.client.conversations;
  */
 public final class ListMembersRequest extends AbstractConversationsFilterRequest {
 
-	ListMembersRequest(Builder builder) {
-		super(builder);
-	}
+    ListMembersRequest(Builder builder) {
+        super(builder);
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListMembersRequest, Builder> {
-		Builder() {}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Builds the {@linkplain ListMembersRequest}.
-		 *
-		 * @return An instance of ListMembersRequest, populated with all fields from this builder.
-		 */
-		public ListMembersRequest build() {
-			return new ListMembersRequest(this);
-		}
-	}
+    public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListMembersRequest, Builder> {
+
+        Builder() {
+        }
+
+        /**
+         * Builds the {@linkplain ListMembersRequest}.
+         *
+         * @return An instance of ListMembersRequest, populated with all fields from this builder.
+         */
+        public ListMembersRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

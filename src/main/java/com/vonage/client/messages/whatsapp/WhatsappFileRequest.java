@@ -22,66 +22,67 @@ import com.vonage.client.common.MessageType;
 
 public final class WhatsappFileRequest extends WhatsappRequest implements CaptionMediaMessageRequest {
 
-	WhatsappFileRequest(Builder builder) {
-		super(builder, MessageType.FILE);
-	}
+    WhatsappFileRequest(Builder builder) {
+        super(builder, MessageType.FILE);
+    }
 
-	@JsonProperty("file")
-	public MessagePayload getFile() {
-		return media;
-	}
+    @JsonProperty("file")
+    public MessagePayload getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappFileRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappFileRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the file attachment. Supports a wide range of attachments including
-		 * {@code .zip}, {@code .csv} and {@code .pdf.}.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the file attachment. Supports a wide range of attachments including
+         * {@code .zip}, {@code .csv} and {@code .pdf.}.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the file.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the file.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Specifies the name of the file being sent. If not included, the value for caption will be used as
-		 * the file name. If neither name nor caption are included, the file name will be parsed from the url.
-		 *
-		 * @param name The file name.
-		 * @return This builder.
-		 *
-		 * @since 8.1.0
-		 */
-		@Override
-		public Builder name(String name) {
-			return super.name(name);
-		}
+        /**
+         * (OPTIONAL)
+         * Specifies the name of the file being sent. If not included, the value for caption will be used as
+         * the file name. If neither name nor caption are included, the file name will be parsed from the url.
+         *
+         * @param name The file name.
+         * @return This builder.
+         *
+         * @since 8.1.0
+         */
+        @Override
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappFileRequest build() {
-			return new WhatsappFileRequest(this);
-		}
-	}
+        @Override
+        public WhatsappFileRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

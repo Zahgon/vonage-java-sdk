@@ -29,14 +29,13 @@ import com.vonage.client.Jsonable;
  * @since 8.1.0
  */
 public enum ContextStatus {
-    NONE,
-    AVAILABLE,
-    UNAVAILABLE;
+
+    NONE, AVAILABLE, UNAVAILABLE;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,6 +47,6 @@ public enum ContextStatus {
      */
     @JsonCreator
     public static ContextStatus fromString(String value) {
-        return Jsonable.fromString(value, ContextStatus.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

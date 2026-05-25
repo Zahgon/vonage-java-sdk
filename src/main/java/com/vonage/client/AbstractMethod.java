@@ -45,7 +45,9 @@ import java.util.stream.Collectors;
  * @see DynamicEndpoint for a flexible implementation which handles the most common use cases.
  */
 public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES> {
+
     private static final Logger LOGGER = Logger.getLogger(AbstractMethod.class.getName());
+
     private static final Level LOG_LEVEL = Level.FINE;
 
     private static boolean shouldLog() {
@@ -72,7 +74,7 @@ public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES>
      * @return The {@link HttpWrapper} used by this endpoint.
      */
     public HttpWrapper getHttpWrapper() {
-        return httpWrapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,14 +85,11 @@ public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES>
      * @return The final result object to return; usually the same object that was passed in.
      */
     protected RES postProcessParsedResponse(RES response) {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     HttpUriRequest createFullHttpRequest(REQ request) throws VonageClientException {
-        RequestBuilder rqb = applyAuth(makeRequest(request));
-        httpWrapper.getHttpConfig().getCustomHeaders().forEach(rqb::setHeader);
-        return rqb.setHeader(HttpHeaders.USER_AGENT, httpWrapper.getUserAgent())
-                .setCharset(StandardCharsets.UTF_8).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,50 +104,7 @@ public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES>
      */
     @Override
     public RES execute(REQ request) throws VonageApiResponseException, VonageResponseParseException {
-        final HttpUriRequest httpRequest = createFullHttpRequest(request);
-
-        if (shouldLog()) {
-            LOGGER.log(LOG_LEVEL, "Request " + httpRequest.getMethod() + " " + httpRequest.getURI());
-
-            StringBuilder headersStr = new StringBuilder("--- REQUEST HEADERS ---");
-            for (Header header : httpRequest.getAllHeaders()) {
-                headersStr.append('\n').append(header.getName()).append(": ").append(header.getValue());
-            }
-            LOGGER.log(LOG_LEVEL, headersStr.toString());
-
-            LOGGER.log(LOG_LEVEL, "--- REQUEST BODY ---\n" + request);
-        }
-
-        try (final CloseableHttpResponse response = httpWrapper.getHttpClient().execute(httpRequest)) {
-            try {
-                if (shouldLog()) {
-                    LOGGER.log(LOG_LEVEL, "Response " + response.getStatusLine());
-                    Header[] headers = response.getAllHeaders();
-                    if (headers != null && headers.length > 0) {
-                        StringBuilder headersStr = new StringBuilder("--- RESPONSE HEADERS ---");
-                        for (Header header : headers) {
-                            headersStr.append('\n').append(header.getName()).append(": ").append(header.getValue());
-                        }
-                        LOGGER.log(LOG_LEVEL, headersStr.toString());
-                    }
-                }
-
-                final RES responseBody = parseResponse(response);
-                if (responseBody != null && shouldLog()) {
-                    LOGGER.log(LOG_LEVEL, "--- RESPONSE BODY ---\n" + responseBody);
-                }
-
-                return postProcessParsedResponse(responseBody);
-            }
-            catch (IOException iox) {
-                LOGGER.log(Level.WARNING, "Failed to parse response", iox);
-                throw new VonageResponseParseException(iox);
-            }
-        }
-        catch (IOException iox) {
-            LOGGER.log(Level.WARNING, "Failed to execute HTTP request", iox);
-            throw new VonageMethodFailedException("Something went wrong while executing the HTTP request.", iox);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,21 +119,11 @@ public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES>
      * @throws VonageClientException If no appropriate {@link AuthMethod} is available.
      */
     final RequestBuilder applyAuth(RequestBuilder request) throws VonageClientException {
-        AuthMethod am = getAuthMethod();
-        if (am instanceof HeaderAuthMethod) {
-            request.setHeader("Authorization", ((HeaderAuthMethod) am).getHeaderValue());
-        }
-        if (am instanceof QueryParamsAuthMethod) {
-            RequestQueryParams qp = am instanceof ApiKeyQueryParamsAuthMethod ? null : normalRequestParams(request);
-            ((QueryParamsAuthMethod) am).getAuthParams(qp).forEach(request::addParameter);
-        }
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RequestQueryParams normalRequestParams(RequestBuilder request) {
-        return request.getParameters().stream()
-                .map(nvp -> new AbstractMap.SimpleEntry<>(nvp.getName(), nvp.getValue()))
-                .collect(Collectors.toCollection(RequestQueryParams::new));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +133,7 @@ public abstract class AbstractMethod<REQ, RES> implements RestEndpoint<REQ, RES>
      * @throws VonageUnexpectedException If no AuthMethod is available.
      */
     protected AuthMethod getAuthMethod() throws VonageUnexpectedException {
-        return httpWrapper.getAuthCollection().getAcceptableAuthMethod(getAcceptableAuthMethods());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

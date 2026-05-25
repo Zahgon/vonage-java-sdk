@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Rtc capability configuration settings.
  */
 public final class Rtc extends Capability {
+
     private Boolean signedCallbacks;
 
     private Rtc() {
@@ -33,7 +34,7 @@ public final class Rtc extends Capability {
 
     @Override
     public Type getType() {
-        return Type.RTC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +46,7 @@ public final class Rtc extends Capability {
      */
     @JsonProperty("signed_callbacks")
     public Boolean getSignedCallbacks() {
-        return signedCallbacks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,16 +55,18 @@ public final class Rtc extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends Capability.Builder<Rtc, Builder> {
+
         private Boolean signedCallbacks;
 
         /**
          * Constructs a new Builder.
          */
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Set whether to use signed webhooks. This is a way of verifying that the request is coming from Vonage.
@@ -73,8 +76,7 @@ public final class Rtc extends Capability {
          * @since 8.12.0
          */
         public Builder signedCallbacks(boolean signedCallbacks) {
-            this.signedCallbacks = signedCallbacks;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -86,7 +88,7 @@ public final class Rtc extends Capability {
          * @since 9.0.0
          */
         public Builder event(Webhook webhook) {
-            return webhook(Webhook.Type.EVENT, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -96,7 +98,7 @@ public final class Rtc extends Capability {
          */
         @Override
         public Rtc build() {
-            return new Rtc(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

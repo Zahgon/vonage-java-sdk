@@ -25,12 +25,17 @@ import java.util.List;
  * Paginated HAL response for {@link UsersClient#listUsers(ListUsersRequest)}.
  */
 public class ListUsersResponse extends HalPageResponse {
-    @JsonProperty("_embedded") private Embedded embedded;
 
-    ListUsersResponse() {}
+    @JsonProperty("_embedded")
+    private Embedded embedded;
+
+    ListUsersResponse() {
+    }
 
     private static class Embedded extends JsonableBaseObject {
-        @JsonProperty("users") List<BaseUser> users;
+
+        @JsonProperty("users")
+        List<BaseUser> users;
     }
 
     /**
@@ -41,6 +46,6 @@ public class ListUsersResponse extends HalPageResponse {
      */
     @JsonIgnore
     public List<BaseUser> getUsers() {
-        return embedded != null ? embedded.users : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

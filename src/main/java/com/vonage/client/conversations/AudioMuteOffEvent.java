@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class AudioMuteOffEvent extends AudioRtcEvent {
 
-    AudioMuteOffEvent() {}
+    AudioMuteOffEvent() {
+    }
 
     private AudioMuteOffEvent(Builder builder) {
         super(builder);
@@ -32,17 +33,18 @@ public final class AudioMuteOffEvent extends AudioRtcEvent {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends AudioRtcEvent.Builder<AudioMuteOffEvent, Builder> {
+
         Builder() {
             super(EventType.AUDIO_MUTE_OFF);
         }
 
         @Override
         public AudioMuteOffEvent build() {
-            return new AudioMuteOffEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

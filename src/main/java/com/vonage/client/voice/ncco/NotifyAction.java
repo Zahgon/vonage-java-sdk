@@ -26,14 +26,18 @@ import java.util.Map;
  * An NCCO notify action which allows for custom events to be sent to a configured webhook.
  */
 public class NotifyAction extends JsonableBaseObject implements Action {
+
     private Map<String, ?> payload;
+
     private Collection<URI> eventUrl;
+
     private EventMethod eventMethod;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    NotifyAction() {}
+    NotifyAction() {
+    }
 
     private NotifyAction(Builder builder) {
         payload = builder.payload;
@@ -43,7 +47,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "notify";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +57,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("payload")
     public Map<String, ?> getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +67,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventUrl")
     public Collection<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +77,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventMethod")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +89,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder(Map<String, ?> payload, String eventUrl) {
-        return builder().payload(payload).eventUrl(eventUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,15 +100,18 @@ public class NotifyAction extends JsonableBaseObject implements Action {
      * @since 8.17.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder to create a NotifyAction. The payload and eventUrl fields are mandatory.
      */
     public static class Builder {
+
         private Map<String, ?> payload;
+
         private String eventUrl;
+
         private EventMethod eventMethod;
 
         private Builder() {
@@ -118,8 +125,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder payload(Map<String, ?> payload) {
-            this.payload = payload;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -130,8 +136,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,8 +147,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -152,7 +156,7 @@ public class NotifyAction extends JsonableBaseObject implements Action {
          * @return A new NotifyAction object from the stored builder options.
          */
         public NotifyAction build() {
-            return new NotifyAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

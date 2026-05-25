@@ -28,85 +28,101 @@ import java.time.Instant;
  * @since 8.19.0
  */
 public final class AudioRecordDoneEvent extends EventWithBody<AudioRecordDoneEvent.Body> {
-	AudioRecordDoneEvent() {}
 
-	static class Body extends JsonableBaseObject {
-		@JsonProperty("event_id") Integer eventId;
-		@JsonProperty("recording_id") String recordingId;
-		@JsonProperty("destination_url") URI destinationUrl;
-		@JsonProperty("format") RecordingFormat format;
-		@JsonProperty("start_time") Instant startTime;
-		@JsonProperty("end_time") Instant endTime;
-		@JsonProperty("size") Integer size;
-	}
+    AudioRecordDoneEvent() {
+    }
 
-	/**
-	 * Returns the event ID.
-	 *
-	 * @return the event ID, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Integer getEventId() {
-		return body != null ? body.eventId : null;
-	}
+    static class Body extends JsonableBaseObject {
 
-	/**
-	 * Returns the recording ID.
-	 *
-	 * @return the recording ID, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public String getRecordingId() {
-	    return body != null ? body.recordingId : null;
-	}
+        @JsonProperty("event_id")
+        Integer eventId;
 
-	/**
-	 * Returns the destination URL.
-	 *
-	 * @return the destination URL, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public URI getDestinationUrl() {
-	    return body != null ? body.destinationUrl : null;
-	}
+        @JsonProperty("recording_id")
+        String recordingId;
 
-	/**
-	 * Returns the recording format.
-	 *
-	 * @return the recording format, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public RecordingFormat getFormat() {
-	    return body != null ? body.format : null;
-	}
+        @JsonProperty("destination_url")
+        URI destinationUrl;
 
-	/**
-	 * Returns the start time.
-	 *
-	 * @return the start time, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Instant getStartTime() {
-	    return body != null ? body.startTime : null;
-	}
+        @JsonProperty("format")
+        RecordingFormat format;
 
-	/**
-	 * Returns the end time.
-	 *
-	 * @return the end time, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Instant getEndTime() {
-	    return body != null ? body.endTime : null;
-	}
+        @JsonProperty("start_time")
+        Instant startTime;
 
-	/**
-	 * Returns the size.
-	 *
-	 * @return the size, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Integer getSize() {
-	    return body != null ? body.size : null;
-	}
+        @JsonProperty("end_time")
+        Instant endTime;
+
+        @JsonProperty("size")
+        Integer size;
+    }
+
+    /**
+     * Returns the event ID.
+     *
+     * @return the event ID, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Integer getEventId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the recording ID.
+     *
+     * @return the recording ID, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public String getRecordingId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the destination URL.
+     *
+     * @return the destination URL, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public URI getDestinationUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the recording format.
+     *
+     * @return the recording format, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public RecordingFormat getFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the start time.
+     *
+     * @return the start time, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Instant getStartTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the end time.
+     *
+     * @return the end time, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Instant getEndTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the size.
+     *
+     * @return the size, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Integer getSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

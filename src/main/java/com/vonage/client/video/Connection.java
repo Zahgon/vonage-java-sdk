@@ -23,35 +23,38 @@ import java.util.UUID;
  * Represents a connection in a Vonage Video session.
  */
 public class Connection extends JsonableBaseObject {
-	private UUID connectionId;
-	private ConnectionState connectionState;
-	private Long createdAt;
 
-	protected Connection() {
-	}
+    private UUID connectionId;
 
-	/**
-	 * @return The connection ID.
-	 */
-	@JsonProperty("connectionId")
-	public UUID getConnectionId() {
-		return connectionId;
-	}
+    private ConnectionState connectionState;
 
-	/**
-	 * @return The state of the connection.
-	 */
-	@JsonProperty("connectionState")
-	public ConnectionState getConnectionState() {
-		return connectionState;
-	}
+    private Long createdAt;
 
-	/**
-	 * @return The timestamp for when the connection was created, expressed in milliseconds
-	 * since the Unix epoch (January 1, 1970, 00:00:00 UTC).
-	 */
-	@JsonProperty("createdAt")
-	public Long getCreatedAt() {
-		return createdAt;
-	}
+    protected Connection() {
+    }
+
+    /**
+     * @return The connection ID.
+     */
+    @JsonProperty("connectionId")
+    public UUID getConnectionId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The state of the connection.
+     */
+    @JsonProperty("connectionState")
+    public ConnectionState getConnectionState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The timestamp for when the connection was created, expressed in milliseconds
+     * since the Unix epoch (January 1, 1970, 00:00:00 UTC).
+     */
+    @JsonProperty("createdAt")
+    public Long getCreatedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

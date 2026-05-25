@@ -25,44 +25,44 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public final class EmailWorkflow extends Workflow {
 
-	/**
-	 * Constructs a new e-mail verification workflow.
-	 *
-	 * @param to The email address to send the verification request to.
-	 */
-	public EmailWorkflow(String to) {
-		this(to, null);
-	}
+    /**
+     * Constructs a new e-mail verification workflow.
+     *
+     * @param to The email address to send the verification request to.
+     */
+    public EmailWorkflow(String to) {
+        this(to, null);
+    }
 
-	/**
-	 * Constructs a new e-mail verification workflow with a custom sender address.
-	 *
-	 * @param to The email address to send the verification request to.
-	 *
-	 * @param from The e-mail address to send the verification request from.
-	 * Note that you will need to get in touch with the Vonage sales team to enable use of the field.
-	 */
-	public EmailWorkflow(String to, String from) {
-		super(Channel.EMAIL, to, from);
-	}
+    /**
+     * Constructs a new e-mail verification workflow with a custom sender address.
+     *
+     * @param to The email address to send the verification request to.
+     *
+     * @param from The e-mail address to send the verification request from.
+     * Note that you will need to get in touch with the Vonage sales team to enable use of the field.
+     */
+    public EmailWorkflow(String to, String from) {
+        super(Channel.EMAIL, to, from);
+    }
 
-	/**
-	 * The e-mail address to send the verification request from, if configured.
-	 *
-	 * @return The sender e-mail address, or {@code null} if unset.
-	 */
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    /**
+     * The e-mail address to send the verification request from, if configured.
+     *
+     * @return The sender e-mail address, or {@code null} if unset.
+     */
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The email address to send the verification request to.
-	 *
-	 * @return The recipient's e-mail address.
-	 */
-	@Override
-	public String getTo() {
-		return super.getTo();
-	}
+    /**
+     * The email address to send the verification request to.
+     *
+     * @return The recipient's e-mail address.
+     */
+    @Override
+    public String getTo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

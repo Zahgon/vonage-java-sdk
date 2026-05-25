@@ -40,432 +40,502 @@ import java.util.UUID;
  */
 public class InboundMessage extends JsonableBaseObject {
 
-	protected static class UrlWrapper extends JsonableBaseObject {
-		@JsonProperty("url") protected URI url;
-		@JsonProperty("name") protected String name;
-		@JsonProperty("caption") protected String caption;
-	}
+    protected static class UrlWrapper extends JsonableBaseObject {
 
-	protected static class Whatsapp extends JsonableBaseObject {
-		@JsonProperty("referral") protected Referral referral;
-		@JsonProperty("whatsapp_referred_product") protected ReferredProduct referredProduct;
-	}
+        @JsonProperty("url")
+        protected URI url;
 
-	protected static class Origin extends JsonableBaseObject {
-		@JsonProperty("network_code") protected String networkCode;
-	}
+        @JsonProperty("name")
+        protected String name;
 
-	protected InboundMessage() {}
+        @JsonProperty("caption")
+        protected String caption;
+    }
 
-	@JsonAnySetter protected Map<String, Object> unknownProperties;
+    protected static class Whatsapp extends JsonableBaseObject {
 
-	@JsonProperty("timestamp") protected Instant timestamp;
-	@JsonProperty("channel") protected Channel channel;
-	@JsonProperty("message_type") protected MessageType messageType;
-	@JsonProperty("message_uuid") protected UUID messageUuid;
-	@JsonProperty("to") protected String to;
-	@JsonProperty("from") protected String from;
-	@JsonProperty("client_ref") protected String clientRef;
-	@JsonProperty("provider_message") String providerMessage;
-	@JsonProperty("_self") UrlContainer self;
+        @JsonProperty("referral")
+        protected Referral referral;
 
-	@JsonProperty("text") protected String text;
-	@JsonProperty("image") protected UrlWrapper image;
-	@JsonProperty("audio") protected UrlWrapper audio;
-	@JsonProperty("video") protected UrlWrapper video;
-	@JsonProperty("file") protected UrlWrapper file;
-	@JsonProperty("vcard") protected UrlWrapper vcard;
-	@JsonProperty("sticker") protected UrlWrapper sticker;
-	@JsonProperty("reaction") protected Reaction reaction;
-	@JsonProperty("button") protected Button button;
-	@JsonProperty("profile") protected Profile whatsappProfile;
-	@JsonProperty("context_status") protected ContextStatus whatsappContextStatus;
-	@JsonProperty("context") protected Context whatsappContext;
-	@JsonProperty("location") protected Location whatsappLocation;
-	@JsonProperty("reply") protected Reply whatsappReply;
-	@JsonProperty("order") protected Order whatsappOrder;
-	@JsonProperty("usage") protected MessageStatus.Usage usage;
-	@JsonProperty("sms") protected SmsInboundMetadata smsMetadata;
-	@JsonProperty("origin") protected Origin origin;
-	@JsonProperty("whatsapp") private Whatsapp whatsapp;
-	@JsonProperty("content") protected List<Content> content;
+        @JsonProperty("whatsapp_referred_product")
+        protected ReferredProduct referredProduct;
+    }
 
-	/**
-	 * This is a catch-all method which encapsulates all fields in the response JSON
-	 * that are not already a field in this class.
-	 *
-	 * @return The Map of unknown properties to their values.
-	 */
-	@JsonAnyGetter
-	public Map<String, ?> getUnmappedProperties() {
-		return unknownProperties;
-	}
+    protected static class Origin extends JsonableBaseObject {
 
-	/**
-	 * The media type of the message.
-	 *
-	 * @return The message type, as an enum.
-	 */
-	public MessageType getMessageType() {
-		return messageType;
-	}
+        @JsonProperty("network_code")
+        protected String networkCode;
+    }
 
-	/**
-	 * The service used to send the message.
-	 *
-	 * @return The channel, as an enum.
-	 */
-	public Channel getChannel() {
-		return channel;
-	}
+    protected InboundMessage() {
+    }
 
-	/**
-	 * Unique identifier of the message that was sent.
-	 *
-	 * @return The UUID of the message.
-	 */
-	public UUID getMessageUuid() {
-		return messageUuid;
-	}
+    @JsonAnySetter
+    protected Map<String, Object> unknownProperties;
 
-	/**
-	 * The number this message was sent to.
-	 *
-	 * @return The recipient number or ID.
-	 */
-	public String getTo() {
-		return to;
-	}
+    @JsonProperty("timestamp")
+    protected Instant timestamp;
 
-	/**
-	 * The number this message was sent from.
-	 *
-	 * @return The sender number or ID.
-	 */
-	public String getFrom() {
-		return from;
-	}
+    @JsonProperty("channel")
+    protected Channel channel;
 
-	/**
-	 * The datetime of when the event occurred.
-	 *
-	 * @return The timestamp as an Instant.
-	 */
-	public Instant getTimestamp() {
-		return timestamp;
-	}
+    @JsonProperty("message_type")
+    protected MessageType messageType;
 
-	/**
-	 * The client reference will be present if set in the original outbound message.
-	 *
-	 * @return The client reference, or {@code null} if unset.
-	 */
-	public String getClientRef() {
-		return clientRef;
-	}
+    @JsonProperty("message_uuid")
+    protected UUID messageUuid;
 
-	/**
-	 * The URL for the message resource, including the geo-specific base URI.
-	 *
-	 * @return The {@code _self.href} property as a URI, or {@code null} if absent.
-	 * @since 8.11.0
-	 */
-	@JsonIgnore
-	public URI getSelfUrl() {
-		return self != null ? self.getHref() : null;
-	}
+    @JsonProperty("to")
+    protected String to;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#TEXT}, returns the message text.
-	 *
-	 * @return The message text, or {@code null} if not applicable.
-	 */
-	public String getText() {
-		return text;
-	}
+    @JsonProperty("from")
+    protected String from;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#IMAGE}, returns the URL of the image.
-	 *
-	 * @return The image URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getImageUrl() {
-		return image != null ? image.url : null;
-	}
+    @JsonProperty("client_ref")
+    protected String clientRef;
 
-	/**
-	 * Additional text accompanying the image. Applicable to MMS image messages only.
-	 *
-	 * @return The image caption if present, or {@code null} if not applicable.
-	 * @since 8.1.0
-	 */
-	@JsonIgnore
-	public String getImageCaption() {
-		return image != null ? image.caption : null;
-	}
+    @JsonProperty("provider_message")
+    String providerMessage;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#AUDIO}, returns the URL of the audio.
-	 *
-	 * @return The audio URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getAudioUrl() {
-		return audio != null ? audio.url : null;
-	}
+    @JsonProperty("_self")
+    UrlContainer self;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#VIDEO}, returns the URL of the video.
-	 *
-	 * @return The video URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getVideoUrl() {
-		return video != null ? video.url : null;
-	}
+    @JsonProperty("text")
+    protected String text;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the URL of the file.
-	 *
-	 * @return The file URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getFileUrl() {
-		return file != null ? file.url : null;
-	}
+    @JsonProperty("image")
+    protected UrlWrapper image;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the name of the file if available.
-	 *
-	 * @return The file name, or {@code null} if not applicable.
-	 * @since 8.18.0
-	 */
-	@JsonIgnore
-	public String getFileName() {
-		return file != null ? file.name : null;
-	}
+    @JsonProperty("audio")
+    protected UrlWrapper audio;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the caption of the file if available.
-	 *
-	 * @return The file caption, or {@code null} if not applicable.
-	 * @since 8.18.0
-	 */
-	@JsonIgnore
-	public String getFileCaption() {
-		return file != null ? file.caption : null;
-	}
+    @JsonProperty("video")
+    protected UrlWrapper video;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#VCARD}, returns the URL of the vCard.
-	 *
-	 * @return The vCard URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getVcardUrl() {
-		return vcard != null ? vcard.url : null;
-	}
+    @JsonProperty("file")
+    protected UrlWrapper file;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#VCARD} and {@linkplain #getChannel()} is
-	 * {@linkplain Channel#RCS}, returns the name of the vCard.
-	 *
-	 * @return The vCard attachment file name, or {@code null} if absent / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonIgnore
-	public String getVcardName() {
-		return vcard != null ? vcard.name : null;
-	}
+    @JsonProperty("vcard")
+    protected UrlWrapper vcard;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#STICKER}, returns the URL of the sticker.
-	 *
-	 * @return The sticker URL, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getStickerUrl() {
-		return sticker != null ? sticker.url : null;
-	}
+    @JsonProperty("sticker")
+    protected UrlWrapper sticker;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#REACTION}, returns the reaction.
-	 *
-	 * @return The reaction details, or {@code null} if not applicable.
-	 * @since 8.11.0
-	 */
-	public Reaction getReaction() {
-		return reaction;
-	}
+    @JsonProperty("reaction")
+    protected Reaction reaction;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#BUTTON}, returns the button.
-	 *
-	 * @return The button details, or {@code null} if not applicable.
-	 * @since 8.11.0
-	 */
-	public Button getButton() {
-		return button;
-	}
+    @JsonProperty("button")
+    protected Button button;
 
-	/**
-	 * If {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns the {@code provider_message} field.
-	 * This is a message from the channel provider, which may contain a description, error codes or other information.
-	 *
-	 * @return The provider message or {@code null} if not applicable.
-	 */
-	public String getProviderMessage() {
-		return providerMessage;
-	}
+    @JsonProperty("profile")
+    protected Profile whatsappProfile;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#LOCATION} and {@linkplain #getChannel()} is
-	 * {@linkplain Channel#WHATSAPP}, returns the location.
-	 *
-	 * @return The deserialized WhatsApp location, or {@code null} if not applicable.
-	 */
-	public Location getWhatsappLocation() {
-		return whatsappLocation;
-	}
+    @JsonProperty("context_status")
+    protected ContextStatus whatsappContextStatus;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#REPLY} and {@linkplain #getChannel()} is
-	 * {@linkplain Channel#WHATSAPP}, returns the reply.
-	 *
-	 * @return The deserialized WhatsApp reply, or {@code null} if not applicable.
-	 */
-	public Reply getWhatsappReply() {
-		return whatsappReply;
-	}
+    @JsonProperty("context")
+    protected Context whatsappContext;
 
-	/**
-	 * If {@linkplain #getMessageType()} is {@linkplain MessageType#ORDER} and {@linkplain #getChannel()} is
-	 * {@linkplain Channel#WHATSAPP}, returns the order.
-	 *
-	 * @return The deserialized WhatsApp order, or {@code null} if not applicable.
-	 */
-	public Order getWhatsappOrder() {
-		return whatsappOrder;
-	}
+    @JsonProperty("location")
+    protected Location whatsappLocation;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns information
-	 * about the sender's WhatsApp profile.
-	 *
-	 * @return The deserialized WhatsApp profile, or {@code null} if not applicable.
-	 */
-	public Profile getWhatsappProfile() {
-		return whatsappProfile;
-	}
+    @JsonProperty("reply")
+    protected Reply whatsappReply;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns the WhatsApp message context.
-	 * This is only present where the user is quoting another message. It provides information about the quoted
-	 * message and/or the product message being responded to.
-	 *
-	 * @return The deserialized WhatsApp context, or {@code null} if not applicable.
-	 */
-	public Context getWhatsappContext() {
-		return whatsappContext;
-	}
+    @JsonProperty("order")
+    protected Order whatsappOrder;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns an enum indicating whether there
-	 * is a context for this inbound message. If there is a context, and it is available, the context details will be
-	 * contained in a context object. If there is a context, but it is unavailable,or if there is no context for
-	 * message ({@linkplain ContextStatus#NONE}), then there will be no context object included in the body.
-	 *
-	 * @return The deserialized WhatsApp context status, or {@code null} if not applicable.
-	 *
-	 * @since 8.1.0
-	 */
-	public ContextStatus getWhatsappContextStatus() {
-		return whatsappContextStatus;
-	}
+    @JsonProperty("usage")
+    protected MessageStatus.Usage usage;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS}, returns the usage
-	 * information (charged incurred for the message).
-	 *
-	 * @return The deserialized usage object, or {@code null} if not applicable.
-	 */
-	public MessageStatus.Usage getUsage() {
-		return usage;
-	}
+    @JsonProperty("sms")
+    protected SmsInboundMetadata smsMetadata;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS},
-	 * returns additional information about the message.
-	 *
-	 * @return The SMS metadata, or {@code null} if not applicable.
-	 */
-	public SmsInboundMetadata getSmsMetadata() {
-		return smsMetadata;
-	}
+    @JsonProperty("origin")
+    protected Origin origin;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS} or {@linkplain Channel#MMS},
-	 * return the network code from which the message originated (if available).
-	 *
-	 * @return The origin network code if applicable, or {@code null} if unknown.
-	 *
-	 * @since 8.7.0
-	 */
-	@JsonIgnore
-	public String getNetworkCode() {
-		return origin != null ? origin.networkCode : null;
-	}
+    @JsonProperty("whatsapp")
+    private Whatsapp whatsapp;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP} and a content referral is present in
-	 * the message, returns the metadata related to the post or advertisement that the user clicked on.
-	 *
-	 * @return The Whatsapp referral object, or {@code null} if not present or applicable.
-	 *
-	 * @since 8.1.0
-	 */
-	@JsonIgnore
-	public Referral getWhatsappReferral() {
-		return whatsapp != null ? whatsapp.referral : null;
-	}
+    @JsonProperty("content")
+    protected List<Content> content;
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP} and {@linkplain #getMessageType()} is
-	 * {@linkplain MessageType#ORDER}, returns the product details from the product message being quoted or replied to.
-	 *
-	 * @return The referred product object, or {@code null} if not applicable.
-	 * @since 9.0.0
-	 */
-	@JsonIgnore
-	public ReferredProduct getWhatsappReferredProduct() {
-		return whatsapp != null ? whatsapp.referredProduct : null;
-	}
+    /**
+     * This is a catch-all method which encapsulates all fields in the response JSON
+     * that are not already a field in this class.
+     *
+     * @return The Map of unknown properties to their values.
+     */
+    @JsonAnyGetter
+    public Map<String, ?> getUnmappedProperties() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * If the {@linkplain #getChannel()} is {@linkplain Channel#MMS}, returns a list of one or more objects
-	 * representing image, audio, video, vCard, or file attachments. Only present for messages that have
-	 * more than one attachment.
-	 *
-	 * @return The list of MMS attachments, or {@code null} if not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("content")
-	public List<Content> getContent() {
-		return content;
-	}
+    /**
+     * The media type of the message.
+     *
+     * @return The message type, as an enum.
+     */
+    public MessageType getMessageType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Constructs an instance of this class from a JSON payload. Known fields will be mapped, whilst
-	 * unknown fields can be manually obtained through the {@linkplain #getUnmappedProperties()} method.
-	 *
-	 * @param json The webhook response JSON string.
-	 *
-	 * @return The deserialized webhook response object.
-	 * @throws com.vonage.client.VonageResponseParseException If the response could not be deserialized.
-	 */
-	@JsonCreator
-	public static InboundMessage fromJson(String json) {
-		return Jsonable.fromJson(json);
-	}
+    /**
+     * The service used to send the message.
+     *
+     * @return The channel, as an enum.
+     */
+    public Channel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Unique identifier of the message that was sent.
+     *
+     * @return The UUID of the message.
+     */
+    public UUID getMessageUuid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The number this message was sent to.
+     *
+     * @return The recipient number or ID.
+     */
+    public String getTo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The number this message was sent from.
+     *
+     * @return The sender number or ID.
+     */
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The datetime of when the event occurred.
+     *
+     * @return The timestamp as an Instant.
+     */
+    public Instant getTimestamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The client reference will be present if set in the original outbound message.
+     *
+     * @return The client reference, or {@code null} if unset.
+     */
+    public String getClientRef() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The URL for the message resource, including the geo-specific base URI.
+     *
+     * @return The {@code _self.href} property as a URI, or {@code null} if absent.
+     * @since 8.11.0
+     */
+    @JsonIgnore
+    public URI getSelfUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#TEXT}, returns the message text.
+     *
+     * @return The message text, or {@code null} if not applicable.
+     */
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#IMAGE}, returns the URL of the image.
+     *
+     * @return The image URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getImageUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Additional text accompanying the image. Applicable to MMS image messages only.
+     *
+     * @return The image caption if present, or {@code null} if not applicable.
+     * @since 8.1.0
+     */
+    @JsonIgnore
+    public String getImageCaption() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#AUDIO}, returns the URL of the audio.
+     *
+     * @return The audio URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getAudioUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#VIDEO}, returns the URL of the video.
+     *
+     * @return The video URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getVideoUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the URL of the file.
+     *
+     * @return The file URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getFileUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the name of the file if available.
+     *
+     * @return The file name, or {@code null} if not applicable.
+     * @since 8.18.0
+     */
+    @JsonIgnore
+    public String getFileName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#FILE}, returns the caption of the file if available.
+     *
+     * @return The file caption, or {@code null} if not applicable.
+     * @since 8.18.0
+     */
+    @JsonIgnore
+    public String getFileCaption() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#VCARD}, returns the URL of the vCard.
+     *
+     * @return The vCard URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getVcardUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#VCARD} and {@linkplain #getChannel()} is
+     * {@linkplain Channel#RCS}, returns the name of the vCard.
+     *
+     * @return The vCard attachment file name, or {@code null} if absent / not applicable.
+     * @since 8.11.0
+     */
+    @JsonIgnore
+    public String getVcardName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#STICKER}, returns the URL of the sticker.
+     *
+     * @return The sticker URL, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getStickerUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#REACTION}, returns the reaction.
+     *
+     * @return The reaction details, or {@code null} if not applicable.
+     * @since 8.11.0
+     */
+    public Reaction getReaction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#BUTTON}, returns the button.
+     *
+     * @return The button details, or {@code null} if not applicable.
+     * @since 8.11.0
+     */
+    public Button getButton() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns the {@code provider_message} field.
+     * This is a message from the channel provider, which may contain a description, error codes or other information.
+     *
+     * @return The provider message or {@code null} if not applicable.
+     */
+    public String getProviderMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#LOCATION} and {@linkplain #getChannel()} is
+     * {@linkplain Channel#WHATSAPP}, returns the location.
+     *
+     * @return The deserialized WhatsApp location, or {@code null} if not applicable.
+     */
+    public Location getWhatsappLocation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#REPLY} and {@linkplain #getChannel()} is
+     * {@linkplain Channel#WHATSAPP}, returns the reply.
+     *
+     * @return The deserialized WhatsApp reply, or {@code null} if not applicable.
+     */
+    public Reply getWhatsappReply() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getMessageType()} is {@linkplain MessageType#ORDER} and {@linkplain #getChannel()} is
+     * {@linkplain Channel#WHATSAPP}, returns the order.
+     *
+     * @return The deserialized WhatsApp order, or {@code null} if not applicable.
+     */
+    public Order getWhatsappOrder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns information
+     * about the sender's WhatsApp profile.
+     *
+     * @return The deserialized WhatsApp profile, or {@code null} if not applicable.
+     */
+    public Profile getWhatsappProfile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns the WhatsApp message context.
+     * This is only present where the user is quoting another message. It provides information about the quoted
+     * message and/or the product message being responded to.
+     *
+     * @return The deserialized WhatsApp context, or {@code null} if not applicable.
+     */
+    public Context getWhatsappContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP}, returns an enum indicating whether there
+     * is a context for this inbound message. If there is a context, and it is available, the context details will be
+     * contained in a context object. If there is a context, but it is unavailable,or if there is no context for
+     * message ({@linkplain ContextStatus#NONE}), then there will be no context object included in the body.
+     *
+     * @return The deserialized WhatsApp context status, or {@code null} if not applicable.
+     *
+     * @since 8.1.0
+     */
+    public ContextStatus getWhatsappContextStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS}, returns the usage
+     * information (charged incurred for the message).
+     *
+     * @return The deserialized usage object, or {@code null} if not applicable.
+     */
+    public MessageStatus.Usage getUsage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS},
+     * returns additional information about the message.
+     *
+     * @return The SMS metadata, or {@code null} if not applicable.
+     */
+    public SmsInboundMetadata getSmsMetadata() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#SMS} or {@linkplain Channel#MMS},
+     * return the network code from which the message originated (if available).
+     *
+     * @return The origin network code if applicable, or {@code null} if unknown.
+     *
+     * @since 8.7.0
+     */
+    @JsonIgnore
+    public String getNetworkCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP} and a content referral is present in
+     * the message, returns the metadata related to the post or advertisement that the user clicked on.
+     *
+     * @return The Whatsapp referral object, or {@code null} if not present or applicable.
+     *
+     * @since 8.1.0
+     */
+    @JsonIgnore
+    public Referral getWhatsappReferral() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#WHATSAPP} and {@linkplain #getMessageType()} is
+     * {@linkplain MessageType#ORDER}, returns the product details from the product message being quoted or replied to.
+     *
+     * @return The referred product object, or {@code null} if not applicable.
+     * @since 9.0.0
+     */
+    @JsonIgnore
+    public ReferredProduct getWhatsappReferredProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If the {@linkplain #getChannel()} is {@linkplain Channel#MMS}, returns a list of one or more objects
+     * representing image, audio, video, vCard, or file attachments. Only present for messages that have
+     * more than one attachment.
+     *
+     * @return The list of MMS attachments, or {@code null} if not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("content")
+    public List<Content> getContent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Constructs an instance of this class from a JSON payload. Known fields will be mapped, whilst
+     * unknown fields can be manually obtained through the {@linkplain #getUnmappedProperties()} method.
+     *
+     * @param json The webhook response JSON string.
+     *
+     * @return The deserialized webhook response object.
+     * @throws com.vonage.client.VonageResponseParseException If the response could not be deserialized.
+     */
+    @JsonCreator
+    public static InboundMessage fromJson(String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

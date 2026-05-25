@@ -23,135 +23,138 @@ import java.util.Map;
  * Additional properties for a {@linkplain Conversation}.
  */
 public class ConversationProperties extends JsonableBaseObject {
-	private Integer ttl;
-	private String type, customSortKey;
-	private Map<String, Object> customData;
 
-	ConversationProperties() {}
+    private Integer ttl;
 
-	ConversationProperties(Builder builder) {
-		ttl = builder.ttl;
-		if ((type = builder.type) != null && (type.length() > 200 || type.trim().isEmpty())) {
-			throw new IllegalArgumentException("Type must be between 1 and 200 characters.");
-		}
-		if ((customSortKey = builder.customSortKey) != null && (customSortKey.length() > 200 || customSortKey.trim().isEmpty())) {
-			throw new IllegalArgumentException("Custom sort key must be between 1 and 200 characters.");
-		}
-		customData = builder.customData;
-	}
+    private String type, customSortKey;
 
-	/**
-	 * Number of seconds after which an empty conversation is deleted.
-	 * 
-	 * @return The empty time-to-live in seconds, or {@code null} if unspecified.
-	 */
-	@JsonProperty("ttl")
-	public Integer getTtl() {
-		return ttl;
-	}
+    private Map<String, Object> customData;
 
-	/**
-	 * Conversation type.
-	 * 
-	 * @return The conversation type as a string, or {@code null} if unknown.
-	 */
-	@JsonProperty("type")
-	public String getType() {
-		return type;
-	}
+    ConversationProperties() {
+    }
 
-	/**
-	 * Custom sort key.
-	 * 
-	 * @return The custom sort key as a string, or {@code null} if unspecified.
-	 */
-	@JsonProperty("custom_sort_key")
-	public String getCustomSortKey() {
-		return customSortKey;
-	}
+    ConversationProperties(Builder builder) {
+        ttl = builder.ttl;
+        if ((type = builder.type) != null && (type.length() > 200 || type.trim().isEmpty())) {
+            throw new IllegalArgumentException("Type must be between 1 and 200 characters.");
+        }
+        if ((customSortKey = builder.customSortKey) != null && (customSortKey.length() > 200 || customSortKey.trim().isEmpty())) {
+            throw new IllegalArgumentException("Custom sort key must be between 1 and 200 characters.");
+        }
+        customData = builder.customData;
+    }
 
-	/**
-	 * Custom key-value pairs to be included with conversation data.
-	 * 
-	 * @return The custom properties as a Map, or {@code null} if unspecified.
-	 */
-	@JsonProperty("custom_data")
-	public Map<String, Object> getCustomData() {
-		return customData;
-	}
+    /**
+     * Number of seconds after which an empty conversation is deleted.
+     *
+     * @return The empty time-to-live in seconds, or {@code null} if unspecified.
+     */
+    @JsonProperty("ttl")
+    public Integer getTtl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static class Builder {
-		private Integer ttl;
-		private String type, customSortKey;
-		private Map<String, Object> customData;
-	
-		Builder() {}
-	
-		/**
-		 * Number of seconds after which an empty conversation is deleted.
-		 *
-		 * @param ttl The empty time-to-live in seconds, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder ttl(Integer ttl) {
-			this.ttl = ttl;
-			return this;
-		}
+    /**
+     * Conversation type.
+     *
+     * @return The conversation type as a string, or {@code null} if unknown.
+     */
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Conversation type.
-		 *
-		 * @param type The conversation type as a string, or {@code null} if unknown.
-		 *
-		 * @return This builder.
-		 */
-		public Builder type(String type) {
-			this.type = type;
-			return this;
-		}
+    /**
+     * Custom sort key.
+     *
+     * @return The custom sort key as a string, or {@code null} if unspecified.
+     */
+    @JsonProperty("custom_sort_key")
+    public String getCustomSortKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Custom sort key.
-		 *
-		 * @param customSortKey The custom sort key as a string, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder customSortKey(String customSortKey) {
-			this.customSortKey = customSortKey;
-			return this;
-		}
+    /**
+     * Custom key-value pairs to be included with conversation data.
+     *
+     * @return The custom properties as a Map, or {@code null} if unspecified.
+     */
+    @JsonProperty("custom_data")
+    public Map<String, Object> getCustomData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Custom key-value pairs to be included with conversation data.
-		 *
-		 * @param customData The custom properties as a Map, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder customData(Map<String, Object> customData) {
-			this.customData = customData;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	
-		/**
-		 * Builds the {@linkplain ConversationProperties}.
-		 *
-		 * @return An instance of ConversationProperties, populated with all fields from this builder.
-		 */
-		public ConversationProperties build() {
-			return new ConversationProperties(this);
-		}
-	}
+    public static class Builder {
+
+        private Integer ttl;
+
+        private String type, customSortKey;
+
+        private Map<String, Object> customData;
+
+        Builder() {
+        }
+
+        /**
+         * Number of seconds after which an empty conversation is deleted.
+         *
+         * @param ttl The empty time-to-live in seconds, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder ttl(Integer ttl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Conversation type.
+         *
+         * @param type The conversation type as a string, or {@code null} if unknown.
+         *
+         * @return This builder.
+         */
+        public Builder type(String type) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Custom sort key.
+         *
+         * @param customSortKey The custom sort key as a string, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder customSortKey(String customSortKey) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Custom key-value pairs to be included with conversation data.
+         *
+         * @param customData The custom properties as a Map, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder customData(Map<String, Object> customData) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain ConversationProperties}.
+         *
+         * @return An instance of ConversationProperties, populated with all fields from this builder.
+         */
+        public ConversationProperties build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

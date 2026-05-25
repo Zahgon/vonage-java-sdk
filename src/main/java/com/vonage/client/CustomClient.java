@@ -47,13 +47,17 @@ import java.util.Map;
  */
 @SuppressWarnings("unchecked")
 public class CustomClient {
+
     private final HttpWrapper httpWrapper;
 
     /**
      * Wrapper for converting Map to JSON and vice versa.
      */
     static final class JsonableMap extends JsonableBaseObject {
-        @JsonAnyGetter @JsonAnySetter Map<String, Object> body;
+
+        @JsonAnyGetter
+        @JsonAnySetter
+        Map<String, Object> body;
 
         JsonableMap(Map<String, ?> body) {
             this.body = (Map<String, Object>) body;
@@ -85,11 +89,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <T, R> R makeRequest(HttpMethod requestMethod, String url, T requestBody, R... responseType) {
-        return DynamicEndpoint.<T, R> builder(fixResponseType(responseType))
-                .wrapper(httpWrapper).requestMethod(requestMethod)
-                .authMethod(AuthMethod.class)   // All available methods are acceptable
-                .pathGetter((de, req) -> url)
-                .build().execute(requestBody);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,16 +102,9 @@ public class CustomClient {
      */
     private <R> R[] fixResponseType(R... responseType) {
         Class<R> componentType = (Class<R>) responseType.getClass().getComponentType();
-        if (
-            String.class.equals(componentType) ||
-            byte[].class.equals(componentType) ||
-            Jsonable.class.isAssignableFrom(componentType) ||
-            Map.class.isAssignableFrom(componentType) ||
-            Collection.class.isAssignableFrom(componentType)
-        ) {
+        if (String.class.equals(componentType) || byte[].class.equals(componentType) || Jsonable.class.isAssignableFrom(componentType) || Map.class.isAssignableFrom(componentType) || Collection.class.isAssignableFrom(componentType)) {
             return responseType;
-        }
-        else {
+        } else {
             return (R[]) new Void[0];
         }
     }
@@ -129,7 +122,7 @@ public class CustomClient {
      * @param <R> The response body type, most likely {@linkplain Void}.
      */
     public <R> R delete(String url, R... responseType) {
-        return makeRequest(HttpMethod.DELETE, url, null, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +137,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R get(String url, R... responseType) {
-        return makeRequest(HttpMethod.GET, url, null, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +153,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R post(String url, Jsonable requestBody, R... responseType) {
-        return makeRequest(HttpMethod.POST, url, requestBody, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +169,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R post(String url, Map<String, ?> requestBody, R... responseType) {
-        return post(url, new JsonableMap(requestBody), responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +185,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R put(String url, Jsonable requestBody, R... responseType) {
-        return makeRequest(HttpMethod.PUT, url, requestBody, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +201,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R put(String url, Map<String, ?> requestBody, R... responseType) {
-        return put(url, new JsonableMap(requestBody), responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +217,7 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R patch(String url, Jsonable requestBody, R... responseType) {
-        return makeRequest(HttpMethod.PATCH, url, requestBody, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,6 +233,6 @@ public class CustomClient {
      * @param <R> The response body type.
      */
     public <R> R patch(String url, Map<String, ?> requestBody, R... responseType) {
-        return patch(url, new JsonableMap(requestBody), responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

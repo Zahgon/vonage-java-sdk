@@ -25,16 +25,13 @@ import com.vonage.client.Jsonable;
  * @since 8.12.0
  */
 public enum EndpointType {
-    PHONE,
-    SIP,
-    WEBSOCKET,
-    APP,
-    VBC;
+
+    PHONE, SIP, WEBSOCKET, APP, VBC;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,6 +43,6 @@ public enum EndpointType {
      */
     @JsonCreator
     public static EndpointType fromString(String name) {
-        return Jsonable.fromString(name, EndpointType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

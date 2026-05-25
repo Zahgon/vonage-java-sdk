@@ -25,81 +25,70 @@ import com.vonage.client.Jsonable;
  * @since 8.5.0
  */
 public enum Language {
-	/**
-	 * American English
-	 */
-	EN_US,
 
-	/**
-	 * Australian English
-	 */
-	EN_AU,
+    /**
+     * American English
+     */
+    EN_US,
+    /**
+     * Australian English
+     */
+    EN_AU,
+    /**
+     * British English
+     */
+    EN_GB,
+    /**
+     * Simplified Chinese
+     */
+    ZH_CN,
+    /**
+     * French
+     */
+    FR_FR,
+    /**
+     * German
+     */
+    DE_DE,
+    /**
+     * Hindi
+     */
+    HI_IN,
+    /**
+     * Italian
+     */
+    IT_IT,
+    /**
+     * Japanese
+     */
+    JA_JP,
+    /**
+     * Korean
+     */
+    KO_KR,
+    /**
+     * Brazilian Portuguese
+     */
+    PT_BR,
+    /**
+     * Thai
+     */
+    TH_TH;
 
-	/**
-	 * British English
-	 */
-	EN_GB,
+    /**
+     * Converts a string representation of a language to the corresponding enum value.
+     *
+     * @param name The language as a string.
+     * @return The language enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static Language fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Simplified Chinese
-	 */
-	ZH_CN,
-
-	/**
-	 * French
-	 */
-	FR_FR,
-
-	/**
-	 * German
-	 */
-	DE_DE,
-
-	/**
-	 * Hindi
-	 */
-	HI_IN,
-
-	/**
-	 * Italian
-	 */
-	IT_IT,
-
-	/**
-	 * Japanese
-	 */
-	JA_JP,
-
-	/**
-	 * Korean
-	 */
-	KO_KR,
-
-	/**
-	 * Brazilian Portuguese
-	 */
-	PT_BR,
-
-	/**
-	 * Thai
-	 */
-	TH_TH;
-
-	/**
-	 * Converts a string representation of a language to the corresponding enum value.
-	 *
-	 * @param name The language as a string.
-	 * @return The language enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static Language fromString(String name) {
-		return Jsonable.fromString(name, Language.class);
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		String[] split = name().split("_");
-		return split[0].toLowerCase() + '-' + split[1];
-	}	
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

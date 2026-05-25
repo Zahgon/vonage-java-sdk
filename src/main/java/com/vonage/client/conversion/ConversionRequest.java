@@ -20,9 +20,13 @@ import java.util.Date;
 import java.util.Map;
 
 class ConversionRequest extends AbstractQueryParamsRequest {
+
     private final Type type;
+
     private final String messageId;
+
     private final boolean delivered;
+
     private final Date timestamp;
 
     public ConversionRequest(Type type, String messageId, Boolean delivered, Date timestamp) {
@@ -33,27 +37,23 @@ class ConversionRequest extends AbstractQueryParamsRequest {
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageId() {
-        return messageId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDelivered() {
-        return delivered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("message-id", messageId);
-        conditionalAdd("delivered", delivered);
-        conditionalAdd("timestamp", timestamp);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,42 +20,43 @@ import com.vonage.client.messages.TextMessageRequest;
 
 public final class MessengerTextRequest extends MessengerRequest implements TextMessageRequest {
 
-	MessengerTextRequest(Builder builder) {
-		super(builder, MessageType.TEXT);
-	}
+    MessengerTextRequest(Builder builder) {
+        super(builder, MessageType.TEXT);
+    }
 
-	@Override
-	protected int maxTextLength() {
-		return 640;
-	}
+    @Override
+    protected int maxTextLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getText() {
-		return super.getText();
-	}
+    @Override
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MessengerRequest.Builder<MessengerTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
+    public static final class Builder extends MessengerRequest.Builder<MessengerTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the text field. Must be between 1 and 640 characters, including unicode.
-		 *
-		 * @param text The text string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder text(String text) {
-			return super.text(text);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the text field. Must be between 1 and 640 characters, including unicode.
+         *
+         * @param text The text string.
+         * @return This builder.
+         */
+        @Override
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public MessengerTextRequest build() {
-			return new MessengerTextRequest(this);
-		}
-	}
+        public MessengerTextRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -24,8 +24,11 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.1.0
  */
 public final class OutboundSettings extends JsonableBaseObject {
+
     final EncodingType encodingType;
+
     final String contentId, entityId, poolId;
+
     final Boolean trustedRecipient;
 
     private OutboundSettings(EncodingType encodingType, String contentId, String entityId, Boolean trustedRecipient) {
@@ -41,51 +44,39 @@ public final class OutboundSettings extends JsonableBaseObject {
     }
 
     static OutboundSettings construct(EncodingType encodingType, String contentId, String entityId) {
-        return construct(encodingType, contentId, entityId, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static OutboundSettings construct(EncodingType encodingType, String contentId, String entityId, Boolean trustedRecipient) {
-        return construct(encodingType, contentId, entityId, null, trustedRecipient);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static OutboundSettings construct(EncodingType encodingType, String contentId, String entityId, String poolId, Boolean trustedRecipient) {
-        if (encodingType == null && contentId == null && entityId == null && poolId == null && trustedRecipient == null) {
-            return null;
-        }
-        if (contentId != null && contentId.trim().isEmpty()) {
-            throw new IllegalArgumentException("Content ID cannot be blank.");
-        }
-        if (entityId != null && entityId.trim().isEmpty()) {
-            throw new IllegalArgumentException("Entity ID cannot be blank.");
-        }
-        if (poolId != null && poolId.trim().isEmpty()) {
-            throw new IllegalArgumentException("Pool ID cannot be blank.");
-        }
-        return new OutboundSettings(encodingType, contentId, entityId, poolId, trustedRecipient);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("encoding_type")
     public EncodingType getEncodingType() {
-        return encodingType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("content_id")
     public String getContentId() {
-        return contentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("entity_id")
     public String getEntityId() {
-        return entityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("pool_id")
     public String getPoolId() {
-        return poolId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("trusted_recipient")
     public Boolean getTrustedRecipient() {
-        return trustedRecipient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

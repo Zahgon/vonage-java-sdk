@@ -23,10 +23,16 @@ import java.util.Map;
 import java.util.Objects;
 
 public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoint {
+
     private URI uri;
+
     private Websocket.ContentType contentType;
-    @JsonProperty("headers") private Map<String, Object> headers;
-    @JsonProperty("authorization") private Authorization authorization;
+
+    @JsonProperty("headers")
+    private Map<String, Object> headers;
+
+    @JsonProperty("authorization")
+    private Authorization authorization;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
@@ -42,12 +48,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      * @param headers Additional headers to be sent with the request.
      */
     public WebSocketEndpoint(String uri, String contentType, Map<String, Object> headers) {
-        this(
-            URI.create(uri),
-            contentType != null ? Websocket.ContentType.fromString(contentType) : null,
-            headers,
-            null
-        );
+        this(URI.create(uri), contentType != null ? Websocket.ContentType.fromString(contentType) : null, headers, null);
     }
 
     /**
@@ -73,14 +74,8 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      *
      * @since 9.1.0
      */
-    public WebSocketEndpoint(String uri, String contentType, 
-                           Map<String, Object> headers, Authorization authorization) {
-        this(
-            URI.create(uri),
-            contentType != null ? Websocket.ContentType.fromString(contentType) : null,
-            headers,
-            authorization
-        );
+    public WebSocketEndpoint(String uri, String contentType, Map<String, Object> headers, Authorization authorization) {
+        this(URI.create(uri), contentType != null ? Websocket.ContentType.fromString(contentType) : null, headers, authorization);
     }
 
     /**
@@ -93,8 +88,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      *
      * @since 9.1.0
      */
-    public WebSocketEndpoint(URI uri, Websocket.ContentType contentType, 
-                           Map<String, Object> headers, Authorization authorization) {
+    public WebSocketEndpoint(URI uri, Websocket.ContentType contentType, Map<String, Object> headers, Authorization authorization) {
         this.uri = Objects.requireNonNull(uri, "URI is required.");
         this.contentType = contentType;
         this.headers = headers;
@@ -103,12 +97,12 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
 
     @Override
     public EndpointType getType() {
-        return EndpointType.WEBSOCKET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toLog() {
-        return "uri=" + uri + " content-type=" + contentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +112,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      */
     @JsonProperty("uri")
     public URI getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +122,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      */
     @JsonProperty("content-type")
     public Websocket.ContentType getContentType() {
-        return contentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +132,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      */
     @JsonProperty("headers")
     public Map<String, Object> getHeadersMap() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,6 +144,6 @@ public class WebSocketEndpoint extends JsonableBaseObject implements CallEndpoin
      */
     @JsonProperty("authorization")
     public Authorization getAuthorization() {
-        return authorization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

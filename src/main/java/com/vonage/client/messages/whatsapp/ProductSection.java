@@ -24,24 +24,28 @@ import java.util.stream.Collectors;
  * @since 7.2.0
  */
 final class ProductSection extends JsonableBaseObject {
-	@JsonProperty("title") final String title;
-	@JsonProperty("product_items") final List<ProductItem> products;
 
-	public ProductSection(String title, List<String> products) {
-		this.title = Objects.requireNonNull(title, "Section title is required.");
-		if (products == null || products.isEmpty()) {
-			throw new IllegalArgumentException("At least one product is required for each section.");
-		}
-		this.products = products.stream().map(ProductItem::new).collect(Collectors.toList());
-	}
+    @JsonProperty("title")
+    final String title;
 
-	@JsonProperty("title")
-	public String getTitle() {
-		return title;
-	}
+    @JsonProperty("product_items")
+    final List<ProductItem> products;
 
-	@JsonProperty("product_items")
-	public List<ProductItem> getProducts() {
-		return products;
-	}
+    public ProductSection(String title, List<String> products) {
+        this.title = Objects.requireNonNull(title, "Section title is required.");
+        if (products == null || products.isEmpty()) {
+            throw new IllegalArgumentException("At least one product is required for each section.");
+        }
+        this.products = products.stream().map(ProductItem::new).collect(Collectors.toList());
+    }
+
+    @JsonProperty("title")
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("product_items")
+    public List<ProductItem> getProducts() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

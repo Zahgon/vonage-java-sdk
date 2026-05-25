@@ -22,19 +22,19 @@ package com.vonage.client;
  */
 public interface BinaryRequest {
 
-	/**
-	 * Serialises this request to a byte array.
-	 *
-	 * @return The binary data for this request.
-	 */
-	byte[] toByteArray();
+    /**
+     * Serialises this request to a byte array.
+     *
+     * @return The binary data for this request.
+     */
+    byte[] toByteArray();
 
-	/**
-	 * The MIME type header for this request to use as the {@code Content-Type}.
-	 *
-	 * @return The request MIME type as a string.
-	 */
-	default String getContentType() {
-		return "multipart/form-data";
-	}
+    /**
+     * The MIME type header for this request to use as the {@code Content-Type}.
+     *
+     * @return The request MIME type as a string.
+     */
+    default String getContentType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

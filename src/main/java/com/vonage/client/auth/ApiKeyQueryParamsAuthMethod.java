@@ -23,6 +23,7 @@ import java.util.Map;
  * @since 8.8.0
  */
 public class ApiKeyQueryParamsAuthMethod extends AbstractApiKeyQueryParamsAuthMethod {
+
     private static final int SORT_KEY = 30;
 
     private final String apiSecret;
@@ -38,18 +39,16 @@ public class ApiKeyQueryParamsAuthMethod extends AbstractApiKeyQueryParamsAuthMe
      * @return A new {@linkplain ApiKeyHeaderAuthMethod} with this object's API key and secret.
      */
     public BasicAuthMethod asBasicHeader() {
-        return new ApiKeyHeaderAuthMethod(apiKey, apiSecret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getAuthParams(RequestQueryParams requestParams) {
-        Map<String, String> params = super.getAuthParams(requestParams);
-        params.put("api_secret", apiSecret);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSortKey() {
-        return SORT_KEY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

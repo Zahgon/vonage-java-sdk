@@ -24,33 +24,39 @@ import java.util.List;
  * Response container for {@link SubaccountsClient#listSubaccounts()}.
  */
 public class ListSubaccountsResponse extends JsonableBaseObject {
-	@JsonProperty("_embedded") private Embedded embedded;
 
-	private static final class Embedded extends JsonableBaseObject {
-		@JsonProperty("primary_account") private Account primaryAccount;
-		@JsonProperty("subaccounts") private List<Account> subaccounts;
-	}
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
-	protected ListSubaccountsResponse() {
-	}
+    private static final class Embedded extends JsonableBaseObject {
 
-	/**
-	 * Parent account.
-	 * 
-	 * @return The primary account details.
-	 */
-	@JsonIgnore
-	public Account getPrimaryAccount() {
-		return embedded != null ? embedded.primaryAccount : null;
-	}
+        @JsonProperty("primary_account")
+        private Account primaryAccount;
 
-	/**
-	 * The subaccounts associated with the primary account.
-	 * 
-	 * @return List of subaccount details.
-	 */
-	@JsonIgnore
-	public List<Account> getSubaccounts() {
-		return embedded != null ? embedded.subaccounts : null;
-	}
+        @JsonProperty("subaccounts")
+        private List<Account> subaccounts;
+    }
+
+    protected ListSubaccountsResponse() {
+    }
+
+    /**
+     * Parent account.
+     *
+     * @return The primary account details.
+     */
+    @JsonIgnore
+    public Account getPrimaryAccount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The subaccounts associated with the primary account.
+     *
+     * @return List of subaccount details.
+     */
+    @JsonIgnore
+    public List<Account> getSubaccounts() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

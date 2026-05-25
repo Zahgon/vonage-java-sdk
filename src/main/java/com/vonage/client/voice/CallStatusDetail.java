@@ -29,47 +29,38 @@ public enum CallStatusDetail {
      * No detail field present.
      */
     NO_DETAIL,
-
     /**
      * Detail present, but has not been mapped to an enum yet.
      */
     UNMAPPED_DETAIL,
-
     /**
      * Number invalid.
      */
     INVALID_NUMBER,
-
     /**
      * Rejected by carrier.
      */
     RESTRICTED,
-
     /**
      * Call rejected by callee.
      */
     DECLINED,
-
     /**
      * Cannot route to the number.
      */
     CANNOT_ROUTE,
-
     /**
      * Number is no longer available.
      */
     NUMBER_OUT_OF_SERVICE,
-
     /**
      * Server error or failure.
      */
     INTERNAL_ERROR,
-
     /**
      * Carrier timed out.
      */
     CARRIER_TIMEOUT,
-
     /**
      * Callee is temporarily unavailable.
      */
@@ -78,7 +69,7 @@ public enum CallStatusDetail {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,14 +81,6 @@ public enum CallStatusDetail {
      */
     @JsonCreator
     public static CallStatusDetail fromString(String detail) {
-        if (detail == null) {
-            return NO_DETAIL;
-        }
-        try {
-            return CallStatusDetail.valueOf(detail.toUpperCase());
-        }
-        catch (IllegalArgumentException ex) {
-            return UNMAPPED_DETAIL;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,4 +1,3 @@
-
 /*
  *   Copyright 2025 Vonage
  *
@@ -25,81 +24,81 @@ import java.util.Map;
  * @since 7.2.0
  */
 public final class WhatsappLocationRequest extends WhatsappRequest {
-	final Map<String, Object> custom;
 
-	WhatsappLocationRequest(Builder builder) {
-		super(builder, MessageType.CUSTOM);
-		custom = new LinkedHashMap<>(4);
-		custom.put("type", "location");
-		custom.put("location", new Location(builder));
-	}
+    final Map<String, Object> custom;
 
-	@JsonProperty("custom")
-	public Map<String, ?> getCustom() {
-		return custom;
-	}
+    WhatsappLocationRequest(Builder builder) {
+        super(builder, MessageType.CUSTOM);
+        custom = new LinkedHashMap<>(4);
+        custom.put("type", "location");
+        custom.put("location", new Location(builder));
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    @JsonProperty("custom")
+    public Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappLocationRequest, Builder> {
-		String name, address;
-		Double latitude, longitude;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappLocationRequest, Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Latitude of the location.
-		 *
-		 * @param latitude The latitude as a double.
-		 * @return This builder.
-		 */
-		public Builder latitude(double latitude) {
-			this.latitude = latitude;
-			return this;
-		}
+        String name, address;
 
-		/**
-		 * (REQUIRED)
-		 * Longitude of the location.
-		 *
-		 * @param longitude The longitude as a double.
-		 * @return This builder.
-		 */
-		public Builder longitude(double longitude) {
-			this.longitude = longitude;
-			return this;
-		}
+        Double latitude, longitude;
 
-		/**
-		 * (OPTIONAL)
-		 * Name of the location.
-		 *
-		 * @param name The location name.
-		 * @return This builder.
-		 */
-		public Builder name(String name) {
-			this.name = name;
-			return this;
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Address of the location. Only displayed if name is present.
-		 *
-		 * @param address The location address as a string.
-		 * @return This builder.
-		 */
-		public Builder address(String address) {
-			this.address = address;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * Latitude of the location.
+         *
+         * @param latitude The latitude as a double.
+         * @return This builder.
+         */
+        public Builder latitude(double latitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappLocationRequest build() {
-			return new WhatsappLocationRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * Longitude of the location.
+         *
+         * @param longitude The longitude as a double.
+         * @return This builder.
+         */
+        public Builder longitude(double longitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Name of the location.
+         *
+         * @param name The location name.
+         * @return This builder.
+         */
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Address of the location. Only displayed if name is present.
+         *
+         * @param address The location address as a string.
+         * @return This builder.
+         */
+        public Builder address(String address) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappLocationRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

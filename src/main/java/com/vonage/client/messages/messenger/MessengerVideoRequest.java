@@ -22,41 +22,41 @@ import com.vonage.client.common.MessageType;
 
 public final class MessengerVideoRequest extends MessengerRequest implements MediaMessageRequest {
 
-	MessengerVideoRequest(Builder builder) {
-		super(builder, MessageType.VIDEO);
-		media.validateUrlExtension("mp4");
-	}
+    MessengerVideoRequest(Builder builder) {
+        super(builder, MessageType.VIDEO);
+        media.validateUrlExtension("mp4");
+    }
 
-	@JsonProperty("video")
-	public MessagePayload getVideo() {
-		return media;
-	}
+    @JsonProperty("video")
+    public MessagePayload getVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MessengerRequest.Builder<MessengerVideoRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends MessengerRequest.Builder<MessengerVideoRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the video attachment. Supports only {@code .mp4}
-		 * file extension. Only H.264 video codec and AAC audio codec is supported.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the video attachment. Supports only {@code .mp4}
+         * file extension. Only H.264 video codec and AAC audio codec is supported.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MessengerVideoRequest build() {
-			return new MessengerVideoRequest(this);
-		}
-	}
-
+        @Override
+        public MessengerVideoRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

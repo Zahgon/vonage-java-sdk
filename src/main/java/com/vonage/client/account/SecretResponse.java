@@ -23,7 +23,9 @@ import java.time.Instant;
  * Represents metadata about an API account secret.
  */
 public class SecretResponse extends JsonableBaseObject {
+
     private String id;
+
     private Instant created;
 
     /**
@@ -33,7 +35,7 @@ public class SecretResponse extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,6 +45,6 @@ public class SecretResponse extends JsonableBaseObject {
      */
     @JsonProperty("created_at")
     public Instant getCreated() {
-        return created;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

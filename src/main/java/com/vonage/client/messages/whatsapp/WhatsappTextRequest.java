@@ -20,42 +20,43 @@ import com.vonage.client.messages.TextMessageRequest;
 
 public final class WhatsappTextRequest extends WhatsappRequest implements TextMessageRequest {
 
-	WhatsappTextRequest(Builder builder) {
-		super(builder, MessageType.TEXT);
-	}
+    WhatsappTextRequest(Builder builder) {
+        super(builder, MessageType.TEXT);
+    }
 
-	@Override
-	protected int maxTextLength() {
-		return 4096;
-	}
+    @Override
+    protected int maxTextLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getText() {
-		return super.getText();
-	}
+    @Override
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the text field. Must be between 1 and 4096 characters, including unicode.
-		 *
-		 * @param text The text string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder text(String text) {
-			return super.text(text);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the text field. Must be between 1 and 4096 characters, including unicode.
+         *
+         * @param text The text string.
+         * @return This builder.
+         */
+        @Override
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public WhatsappTextRequest build() {
-			return new WhatsappTextRequest(this);
-		}
-	}
+        public WhatsappTextRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

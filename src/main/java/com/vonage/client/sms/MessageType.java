@@ -25,6 +25,7 @@ import com.vonage.client.Jsonable;
  * @since 8.3.0
  */
 public enum MessageType {
+
     TEXT, UNICODE, BINARY;
 
     /**
@@ -36,12 +37,12 @@ public enum MessageType {
      */
     @JsonCreator
     public static MessageType fromString(String name) {
-        return Jsonable.fromString(name, MessageType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

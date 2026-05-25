@@ -38,11 +38,7 @@ public class HmacSha1Hasher extends AbstractHasher {
      */
     @Override
     public String calculate(String input, String secretKey) throws NoSuchAlgorithmException, InvalidKeyException {
-        Mac sha1HMAC = Mac.getInstance("HmacSHA1");
-        SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(ENCODING), "HmacSHA1");
-        sha1HMAC.init(keySpec);
-        byte[] digest = sha1HMAC.doFinal(input.getBytes(ENCODING));
-        return buildHexString(digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +54,6 @@ public class HmacSha1Hasher extends AbstractHasher {
      */
     @Override
     public String calculate(String input) throws NoSuchAlgorithmException, InvalidKeyException {
-        return calculate(input, input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

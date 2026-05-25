@@ -20,7 +20,9 @@ import com.vonage.client.JsonableBaseObject;
 import com.vonage.client.common.E164;
 
 class SimSwapRequest extends JsonableBaseObject {
+
     private final String phoneNumber;
+
     private final Integer maxAge;
 
     SimSwapRequest(String phoneNumber) {
@@ -41,7 +43,7 @@ class SimSwapRequest extends JsonableBaseObject {
      */
     @JsonProperty("phoneNumber")
     public String getPhoneNumber() {
-        return phoneNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,6 +53,6 @@ class SimSwapRequest extends JsonableBaseObject {
      */
     @JsonProperty("maxAge")
     public Integer getMaxAge() {
-        return maxAge;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

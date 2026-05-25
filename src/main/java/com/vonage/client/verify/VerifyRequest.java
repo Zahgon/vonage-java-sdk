@@ -23,13 +23,15 @@ import java.util.Objects;
  * Describes a Verify request.
  */
 public class VerifyRequest extends BaseRequest {
+
     private final String brand, from, pinCode;
+
     private final Workflow workflow;
 
     public VerifyRequest(Builder builder) {
         super(builder.number, builder.length, builder.locale, builder.country, builder.pinExpiry, builder.nextEventWait);
         if ((brand = Objects.requireNonNull(builder.brand, "Brand is required.")).length() > 18) {
-            throw new IllegalArgumentException("Brand '"+brand+"' is longer than 18 characters.");
+            throw new IllegalArgumentException("Brand '" + brand + "' is longer than 18 characters.");
         }
         if ((pinCode = builder.pinCode) != null && (pinCode.length() < 4 || pinCode.length() > 10)) {
             throw new IllegalArgumentException("Pin code must be between 4 and 10 characters.");
@@ -42,7 +44,7 @@ public class VerifyRequest extends BaseRequest {
      * @return The name of the company or app to be verified for.
      */
     public String getBrand() {
-        return this.brand;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +54,7 @@ public class VerifyRequest extends BaseRequest {
      * If this value is {@code null</tt>, the sender_id used will be <tt>VERIFY}.
      */
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +62,7 @@ public class VerifyRequest extends BaseRequest {
      * user.
      */
     public Workflow getWorkflow() {
-        return workflow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,28 +74,17 @@ public class VerifyRequest extends BaseRequest {
      * @since 7.5.0
      */
     public String getPinCode() {
-        return pinCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("brand", brand);
-        conditionalAdd("sender_id", from);
-        conditionalAdd("pin_code", pinCode);
-        if (workflow != null) {
-            conditionalAdd("workflow_id", workflow.getId());
-        }
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "VerifyRequest{" +
-                super.toString() +
-                ", brand='" + brand + '\'' +
-                ", workflow=" + workflow +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +95,7 @@ public class VerifyRequest extends BaseRequest {
      * @return A new Builder to start building.
      */
     public static Builder builder(String number, String brand) {
-        return new Builder(number, brand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,10 +103,15 @@ public class VerifyRequest extends BaseRequest {
      * @since 5.5.0
      */
     public static class Builder {
+
         private final String brand, number;
+
         private String senderId, country, pinCode;
+
         private Integer length, pinExpiry, nextEventWait;
+
         private Workflow workflow;
+
         private Locale locale;
 
         /**
@@ -135,8 +131,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder senderId(String senderId) {
-            this.senderId = senderId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,8 +142,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder workflow(Workflow workflow) {
-            this.workflow = workflow;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -157,8 +151,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder locale(Locale locale) {
-            this.locale = locale;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -167,8 +160,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder length(Integer length) {
-            this.length = length;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -176,8 +168,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder pinExpiry(Integer pinExpiry) {
-            this.pinExpiry = pinExpiry;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -185,8 +176,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder nextEventWait(Integer nextEventWait) {
-            this.nextEventWait = nextEventWait;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -200,8 +190,7 @@ public class VerifyRequest extends BaseRequest {
          * @return This builder.
          */
         public Builder country(String country) {
-            this.country = country;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -214,8 +203,7 @@ public class VerifyRequest extends BaseRequest {
          * @since 7.5.0
          */
         public Builder pinCode(String pinCode) {
-            this.pinCode = pinCode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -224,7 +212,7 @@ public class VerifyRequest extends BaseRequest {
          * @return A new VerifyRequest with this builder's properties.
          */
         public VerifyRequest build() {
-            return new VerifyRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

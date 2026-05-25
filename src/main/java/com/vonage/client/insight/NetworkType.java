@@ -25,12 +25,14 @@ import com.vonage.client.Jsonable;
  * @since 9.0.0 Moved to its own class / file from {@linkplain CarrierDetails}.
  */
 public enum NetworkType {
+
     MOBILE,
     LANDLINE,
     LANDLINE_PREMIUM,
     LANDLINE_TOLLFREE,
     VIRTUAL,
-    @JsonEnumDefaultValue UNKNOWN,
+    @JsonEnumDefaultValue
+    UNKNOWN,
     PAGER;
 
     /**
@@ -41,11 +43,11 @@ public enum NetworkType {
      */
     @JsonCreator
     public static NetworkType fromString(String name) {
-        return Jsonable.fromString(name, NetworkType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

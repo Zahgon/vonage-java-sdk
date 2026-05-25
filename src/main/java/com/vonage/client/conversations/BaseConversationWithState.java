@@ -23,17 +23,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @since 8.19.0
  */
 public class BaseConversationWithState extends BaseConversation {
-	private ConversationStatus state;
 
-	protected BaseConversationWithState() {}
+    private ConversationStatus state;
 
-	/**
-	 * The state the conversation is in.
-	 *
-	 * @return The conversation state as an enum, or {@code null} if unknown.
-	 */
-	@JsonProperty("state")
-	public ConversationStatus getState() {
-		return state;
-	}
+    protected BaseConversationWithState() {
+    }
+
+    /**
+     * The state the conversation is in.
+     *
+     * @return The conversation state as an enum, or {@code null} if unknown.
+     */
+    @JsonProperty("state")
+    public ConversationStatus getState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

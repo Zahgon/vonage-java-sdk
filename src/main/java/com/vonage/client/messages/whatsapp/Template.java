@@ -21,23 +21,26 @@ import java.util.List;
 import java.util.Objects;
 
 public class Template extends JsonableBaseObject {
-	private String name;
-	private List<String> parameters;
 
-	protected Template() {}
+    private String name;
 
-	protected Template(String name, List<String> parameters) {
-		this.name = Objects.requireNonNull(name, "Name cannot be null");
-		this.parameters = parameters;
-	}
+    private List<String> parameters;
 
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    protected Template() {
+    }
 
-	@JsonProperty("parameters")
-	public List<String> getParameters() {
-		return parameters;
-	}
+    protected Template(String name, List<String> parameters) {
+        this.name = Objects.requireNonNull(name, "Name cannot be null");
+        this.parameters = parameters;
+    }
+
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("parameters")
+    public List<String> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -25,27 +25,30 @@ import java.util.List;
  * HAL response for {@link ConversationsClient#listConversations(ListConversationsRequest)}.
  */
 public final class ListConversationsResponse extends HalPageResponse {
-	@JsonProperty("_embedded") private Embedded _embedded;
 
-	ListConversationsResponse() {
-	}
+    @JsonProperty("_embedded")
+    private Embedded _embedded;
 
-	static final class Embedded extends JsonableBaseObject {
-		private List<BaseConversation> conversations;
+    ListConversationsResponse() {
+    }
 
-		@JsonProperty("conversations")
-		public List<BaseConversation> getConversations() {
-			return conversations;
-		}
-	}
+    static final class Embedded extends JsonableBaseObject {
 
-	/**
-	 * Gets the conversations contained in the {@code _embedded} response.
-	 *
-	 * @return The conversations for this page.
-	 */
-	@JsonIgnore
-	public List<BaseConversation> getConversations() {
-		return _embedded != null ? _embedded.getConversations() : null;
-	}
+        private List<BaseConversation> conversations;
+
+        @JsonProperty("conversations")
+        public List<BaseConversation> getConversations() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    /**
+     * Gets the conversations contained in the {@code _embedded} response.
+     *
+     * @return The conversations for this page.
+     */
+    @JsonIgnore
+    public List<BaseConversation> getConversations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

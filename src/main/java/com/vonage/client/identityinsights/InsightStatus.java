@@ -20,35 +20,38 @@ import com.vonage.client.JsonableBaseObject;
 
 /**
  * Base status class for insight responses.
- * 
+ *
  * @since 9.1.0
  */
 public class InsightStatus extends JsonableBaseObject {
+
     private InsightStatusCode code;
+
     private String message;
-    
+
     /**
      * Default constructor for JSON deserialization.
      */
-    protected InsightStatus() {}
-    
+    protected InsightStatus() {
+    }
+
     /**
      * Gets the status code.
-     * 
+     *
      * @return The status code.
      */
     @JsonProperty("code")
     public InsightStatusCode getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the status message.
-     * 
+     *
      * @return The status message.
      */
     @JsonProperty("message")
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

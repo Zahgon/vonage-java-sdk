@@ -27,10 +27,13 @@ import java.util.regex.Pattern;
  * @since 9.1.0
  */
 public class Authorization extends JsonableBaseObject {
+
     private static final int MAX_VALUE_LENGTH = 8191;
+
     private static final Pattern VALUE_PATTERN = Pattern.compile("^[\\x20-\\x7E]+$");
 
     private final Type type;
+
     private final String value;
 
     /**
@@ -43,19 +46,13 @@ public class Authorization extends JsonableBaseObject {
 
     private Authorization(Builder builder) {
         this.type = Objects.requireNonNull(builder.type, "Authorization type is required.");
-        
         if (type == Type.CUSTOM) {
-            this.value = Objects.requireNonNull(builder.value, 
-                "Authorization value is required when type is 'custom'.");
-            
+            this.value = Objects.requireNonNull(builder.value, "Authorization value is required when type is 'custom'.");
             if (value.length() > MAX_VALUE_LENGTH) {
-                throw new IllegalArgumentException(
-                    "Authorization value must not exceed " + MAX_VALUE_LENGTH + " characters.");
+                throw new IllegalArgumentException("Authorization value must not exceed " + MAX_VALUE_LENGTH + " characters.");
             }
-            
             if (!VALUE_PATTERN.matcher(value).matches()) {
-                throw new IllegalArgumentException(
-                    "Authorization value must contain only printable ASCII characters (\\x20-\\x7E).");
+                throw new IllegalArgumentException("Authorization value must contain only printable ASCII characters (\\x20-\\x7E).");
             }
         } else {
             // For type 'vonage', ignore any provided value
@@ -70,7 +67,7 @@ public class Authorization extends JsonableBaseObject {
      */
     @JsonProperty("type")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +78,7 @@ public class Authorization extends JsonableBaseObject {
      */
     @JsonProperty("value")
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +88,7 @@ public class Authorization extends JsonableBaseObject {
      * @return A new Authorization instance with type 'vonage'.
      */
     public static Authorization vonage() {
-        return builder(Type.VONAGE).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +101,7 @@ public class Authorization extends JsonableBaseObject {
      * @return A new Authorization instance with type 'custom'.
      */
     public static Authorization custom(String value) {
-        return builder(Type.CUSTOM).value(value).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,27 +112,29 @@ public class Authorization extends JsonableBaseObject {
      * @return A new Builder.
      */
     public static Builder builder(Type type) {
-        return new Builder(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Authorization type enum.
      */
     public enum Type {
+
         /**
          * The Voice API includes the same JWT used for signed webhooks in the Authorization header
          * ("Bearer &lt;JWT&gt;").
          */
-        @JsonProperty("vonage") VONAGE,
-
+        @JsonProperty("vonage")
+        VONAGE,
         /**
          * A developer-supplied Authorization header value is sent verbatim.
          */
-        @JsonProperty("custom") CUSTOM;
+        @JsonProperty("custom")
+        CUSTOM;
 
         @Override
         public String toString() {
-            return name().toLowerCase();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -143,7 +142,9 @@ public class Authorization extends JsonableBaseObject {
      * Builder for constructing an Authorization instance.
      */
     public static class Builder {
+
         private final Type type;
+
         private String value;
 
         Builder(Type type) {
@@ -159,8 +160,7 @@ public class Authorization extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder value(String value) {
-            this.value = value;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -169,7 +169,7 @@ public class Authorization extends JsonableBaseObject {
          * @return A new Authorization instance.
          */
         public Authorization build() {
-            return new Authorization(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

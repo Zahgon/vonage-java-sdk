@@ -26,19 +26,23 @@ import java.util.List;
  * @since 8.13.0
  */
 public final class ListTemplatesResponse extends HalPageResponse {
-	@JsonProperty("_embedded") private Embedded embedded;
 
-	private static final class Embedded {
-		@JsonProperty("templates") List<Template> templates;
-	}
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
-	/**
-	 * Gets the embedded collection of templates.
-	 *
-	 * @return The list of {@linkplain Template} objects in this response, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public List<Template> getTemplates() {
-		return embedded != null ? embedded.templates : null;
-	}
+    private static final class Embedded {
+
+        @JsonProperty("templates")
+        List<Template> templates;
+    }
+
+    /**
+     * Gets the embedded collection of templates.
+     *
+     * @return The list of {@linkplain Template} objects in this response, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public List<Template> getTemplates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,9 +23,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @since 8.20.0
  */
 public class MemberInvitedEventBody extends Member {
+
     private String cname, sdp;
 
-    MemberInvitedEventBody() {}
+    MemberInvitedEventBody() {
+    }
 
     /**
      * Gets the {@code cname} field.
@@ -34,7 +36,7 @@ public class MemberInvitedEventBody extends Member {
      */
     @JsonProperty("cname")
     public String getCname() {
-        return cname;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +46,6 @@ public class MemberInvitedEventBody extends Member {
      */
     @JsonProperty("sdp")
     public String getSdp() {
-        return sdp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

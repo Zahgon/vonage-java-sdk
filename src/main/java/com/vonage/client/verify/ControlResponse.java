@@ -22,8 +22,11 @@ import com.vonage.client.JsonableBaseObject;
  * Response returned from {@linkplain VerifyClient#advanceVerification(String)}.
  */
 public class ControlResponse extends JsonableBaseObject {
+
     private VerifyStatus status;
+
     private VerifyControlCommand command;
+
     private String errorText;
 
     private ControlResponse() {
@@ -41,7 +44,7 @@ public class ControlResponse extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public VerifyStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +54,7 @@ public class ControlResponse extends JsonableBaseObject {
      */
     @JsonProperty("command")
     public VerifyControlCommand getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,6 +64,6 @@ public class ControlResponse extends JsonableBaseObject {
      */
     @JsonProperty("error_text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,6 +24,7 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.3.0
  */
 public class VbcEndpoint extends JsonableBaseObject implements CallEndpoint {
+
     private String extension;
 
     /**
@@ -48,16 +49,16 @@ public class VbcEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("extension")
     public String getExtension() {
-        return extension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toLog() {
-        return extension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EndpointType getType() {
-        return EndpointType.VBC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

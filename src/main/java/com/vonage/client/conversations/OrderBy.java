@@ -21,12 +21,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * Result ordering options for {@link ListUserConversationsRequest}.
  */
 public enum OrderBy {
-	CREATED,
-	CUSTOM_SORT_KEY;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    CREATED, CUSTOM_SORT_KEY;
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

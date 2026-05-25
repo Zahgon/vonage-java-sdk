@@ -28,21 +28,32 @@ import java.util.Objects;
  * An NCCO connect action that allows for the establishment of a connection to various {@link ConnectEndpoint}.
  */
 public class ConnectAction extends JsonableBaseObject implements Action {
+
     private Collection<ConnectEndpoint> endpoint;
+
     private String from;
+
     private EventType eventType;
+
     private Integer limit, timeOut;
+
     private MachineDetection machineDetection;
+
     private AdvancedMachineDetection advancedMachineDetection;
+
     private Collection<URI> eventUrl;
+
     private EventMethod eventMethod;
+
     private Boolean randomFromNumber;
+
     private URI ringbackTone;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    ConnectAction() {}
+    ConnectAction() {
+    }
 
     private ConnectAction(Builder builder) {
         endpoint = Collections.singleton(Objects.requireNonNull(builder.endpoint, "An endpoint must be specified."));
@@ -66,7 +77,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "connect";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +87,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("endpoint")
     public Collection<ConnectEndpoint> getEndpoint() {
-        return endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +97,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("from")
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +107,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventType")
     public EventType getEventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +117,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("timeout")
     public Integer getTimeOut() {
-        return timeOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +127,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("limit")
     public Integer getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +137,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("machineDetection")
     public MachineDetection getMachineDetection() {
-        return machineDetection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +147,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("advancedMachineDetection")
     public AdvancedMachineDetection getAdvancedMachineDetection() {
-        return advancedMachineDetection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +157,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventUrl")
     public Collection<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,7 +167,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventMethod")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +177,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("randomFromNumber")
     public Boolean getRandomFromNumber() {
-        return randomFromNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +187,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("ringbackTone")
     public URI getRingbackTone() {
-        return ringbackTone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +198,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder(ConnectEndpoint endpoint) {
-        return builder().endpoint(endpoint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,23 +207,32 @@ public class ConnectAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder to create a ConnectAction. The endpoint to connect to is mandatory.
      */
     public static class Builder {
+
         private ConnectEndpoint endpoint;
+
         private String from, eventUrl, ringbackTone;
+
         private EventType eventType;
+
         private Integer timeOut, limit;
+
         private MachineDetection machineDetection;
+
         private AdvancedMachineDetection advancedMachineDetection;
+
         private EventMethod eventMethod;
+
         private Boolean randomFromNumber;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Connect the call to a specific {@linkplain ConnectEndpoint}.
@@ -222,8 +242,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder endpoint(ConnectEndpoint endpoint) {
-            this.endpoint = endpoint;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -235,8 +254,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder from(String from) {
-            this.from = from;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,8 +273,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventType(EventType eventType) {
-            this.eventType = eventType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -268,8 +285,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder timeOut(int timeOut) {
-            this.timeOut = timeOut;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -280,8 +296,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder limit(int limit) {
-            this.limit = limit;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -292,8 +307,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder machineDetection(MachineDetection machineDetection) {
-            this.machineDetection = machineDetection;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -307,8 +321,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @since 7.4.0
          */
         public Builder advancedMachineDetection(AdvancedMachineDetection advancedMachineDetection) {
-            this.advancedMachineDetection = advancedMachineDetection;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -322,8 +335,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -335,8 +347,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -351,8 +362,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @since 8.2.0
          */
         public Builder randomFromNumber(boolean randomFromNumber) {
-            this.randomFromNumber = randomFromNumber;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -367,8 +377,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @since 8.2.0
          */
         public Builder ringbackTone(String ringbackTone) {
-            this.ringbackTone = ringbackTone;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -377,7 +386,7 @@ public class ConnectAction extends JsonableBaseObject implements Action {
          * @return A new {@link ConnectAction} object from the stored builder options.
          */
         public ConnectAction build() {
-            return new ConnectAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

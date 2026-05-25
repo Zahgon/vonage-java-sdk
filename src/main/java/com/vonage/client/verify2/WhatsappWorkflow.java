@@ -15,7 +15,6 @@
  */
 package com.vonage.client.verify2;
 
-
 /**
  * Defines properties for sending a verification code to a user over a WhatsApp message.
  * <p>
@@ -24,33 +23,33 @@ package com.vonage.client.verify2;
  */
 public final class WhatsappWorkflow extends AbstractWhatsappWorkflow {
 
-	WhatsappWorkflow(Builder builder) {
-		super(builder);
-	}
+    WhatsappWorkflow(Builder builder) {
+        super(builder);
+    }
 
-	/**
-	 * Constructs a new WhatsApp verification workflow with a custom sender number.
-	 *
-	 * @param to The number to send the message to, in E.164 format.
-	 * @param from The WhatsApp Business Account number to send the message from, in E.164 format.
-	 */
-	public WhatsappWorkflow(String to, String from) {
-		this(builder(to, from));
-	}
+    /**
+     * Constructs a new WhatsApp verification workflow with a custom sender number.
+     *
+     * @param to The number to send the message to, in E.164 format.
+     * @param from The WhatsApp Business Account number to send the message from, in E.164 format.
+     */
+    public WhatsappWorkflow(String to, String from) {
+        this(builder(to, from));
+    }
 
-	static Builder builder(String to, String from) {
-		return new Builder(to, from);
-	}
+    static Builder builder(String to, String from) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static class Builder extends AbstractWhatsappWorkflow.Builder<WhatsappWorkflow, Builder> {
+    static class Builder extends AbstractWhatsappWorkflow.Builder<WhatsappWorkflow, Builder> {
 
-		Builder(String to, String from) {
-			super(Channel.WHATSAPP, to, from);
-		}
+        Builder(String to, String from) {
+            super(Channel.WHATSAPP, to, from);
+        }
 
-		@Override
-		public WhatsappWorkflow build() {
-			return new WhatsappWorkflow(this);
-		}
-	}
+        @Override
+        public WhatsappWorkflow build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

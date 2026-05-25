@@ -23,21 +23,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.0.0 Moved from {@linkplain Message} to its own file.
  */
 public enum MessageClass {
+
     /**
      * Message Class 0
      */
     CLASS_0(0),
-
     /**
      * Message Class 1
      */
     CLASS_1(1),
-
     /**
      * Message Class 2
      */
     CLASS_2(2),
-
     /**
      * Message Class 3
      */
@@ -56,6 +54,6 @@ public enum MessageClass {
      */
     @JsonValue
     public int getMessageClass() {
-        return messageClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

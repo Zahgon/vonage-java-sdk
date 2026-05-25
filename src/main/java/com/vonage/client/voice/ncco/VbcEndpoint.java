@@ -27,6 +27,7 @@ import com.vonage.client.voice.EndpointType;
  * @since 7.3.0
  */
 public class VbcEndpoint extends JsonableBaseObject implements ConnectEndpoint {
+
     private final String extension;
 
     private VbcEndpoint(Builder builder) {
@@ -40,12 +41,12 @@ public class VbcEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("extension")
     public String getExtension() {
-        return extension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EndpointType getType() {
-        return EndpointType.VBC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,13 +57,14 @@ public class VbcEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      * @return A new Builder.
      */
     public static Builder builder(String extension) {
-        return new Builder(extension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying properties of a VBC endpoint.
      */
     public static class Builder {
+
         private String extension;
 
         Builder(String extension) {
@@ -77,8 +79,7 @@ public class VbcEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return This builder.
          */
         public Builder extension(String extension) {
-            this.extension = extension;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -87,7 +88,7 @@ public class VbcEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return A new VbcEndpoint instance.
          */
         public VbcEndpoint build() {
-            return new VbcEndpoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

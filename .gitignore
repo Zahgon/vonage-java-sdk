@@ -22,3 +22,8 @@ out/
 pom.xml.releaseBackup
 pom.xml.versionsBackup
 src/test/java/BugRepro.java
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

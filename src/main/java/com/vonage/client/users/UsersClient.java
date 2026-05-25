@@ -32,31 +32,32 @@ import java.util.stream.Collectors;
  * this class is to use {@link VonageClient#getUsersClient()}.
  */
 public class UsersClient {
+
     final RestEndpoint<ListUsersRequest, ListUsersResponse> listUsers;
+
     final RestEndpoint<User, User> createUser;
+
     final RestEndpoint<String, User> getUser;
+
     final RestEndpoint<User, User> updateUser;
+
     final RestEndpoint<String, Void> deleteUser;
 
     public UsersClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         final class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(Function<T, String> pathGetter, HttpMethod method, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .responseExceptionType(UsersResponseException.class)
-                        .wrapper(wrapper).requestMethod(method).authMethod(JWTAuthMethod.class)
-                        .pathGetter((de, req) -> {
-                            String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/v1";
-                            String path = base + "/users";
-                            if (pathGetter != null) {
-                                path += "/" + pathGetter.apply(req);
-                            }
-                            return path;
-                        })
-                );
+                super(DynamicEndpoint.<T, R>builder(type).responseExceptionType(UsersResponseException.class).wrapper(wrapper).requestMethod(method).authMethod(JWTAuthMethod.class).pathGetter((de, req) -> {
+                    String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/v1";
+                    String path = base + "/users";
+                    if (pathGetter != null) {
+                        path += "/" + pathGetter.apply(req);
+                    }
+                    return path;
+                }));
             }
         }
-
         listUsers = new Endpoint<>(null, HttpMethod.GET);
         createUser = new Endpoint<>(null, HttpMethod.POST);
         getUser = new Endpoint<>(Function.identity(), HttpMethod.GET);
@@ -87,7 +88,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public User createUser(User user) throws UsersResponseException {
-        return createUser.execute(validateUser(user));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,8 +102,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public User updateUser(String userId, User user) throws UsersResponseException {
-        validateUser(user).id = validateUserId(userId);
-        return updateUser.execute(user);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +115,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public User getUser(String userId) throws UsersResponseException {
-        return getUser.execute(validateUserId(userId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +126,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public void deleteUser(String userId) throws UsersResponseException {
-        deleteUser.execute(validateUserId(userId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +139,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public ListUsersResponse listUsers(ListUsersRequest request) throws UsersResponseException {
-        return listUsers.execute(request != null ? request : ListUsersRequest.builder().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +153,7 @@ public class UsersClient {
      * @see #listUsers(ListUsersRequest)
      */
     public List<BaseUser> listUsers() throws UsersResponseException {
-        return listUsers(ListUsersRequest.builder().pageSize(100).build()).getUsers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +166,7 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public User getUserDetails(BaseUser minimalUser) {
-        return getUser(validateUser(minimalUser).getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +181,6 @@ public class UsersClient {
      * @throws UsersResponseException If there was an error processing the request.
      */
     public List<User> getUserDetails(List<BaseUser> minimalUsers) {
-        return Objects.requireNonNull(minimalUsers, "Users list is required")
-                .stream().map(this::getUserDetails).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

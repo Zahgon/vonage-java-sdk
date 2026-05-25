@@ -21,10 +21,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Defines the text-to-speech properties.
  */
 public final class TalkPayload extends UuidRequestWrapper {
+
     private final String text;
+
     private final Integer loop, style;
+
     private final Double level;
+
     private final Boolean premium;
+
     private final TextToSpeechLanguage language;
 
     private TalkPayload(Builder builder) {
@@ -51,7 +56,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("loop")
     public Integer getLoop() {
-        return loop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +67,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("text")
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +77,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("language")
     public TextToSpeechLanguage getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +87,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("style")
     public Integer getStyle() {
-        return style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +97,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("level")
     public Double getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +107,7 @@ public final class TalkPayload extends UuidRequestWrapper {
      */
     @JsonProperty("premium")
     public Boolean getPremium() {
-        return premium;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,17 +118,22 @@ public final class TalkPayload extends UuidRequestWrapper {
      * @return A new Builder.
      */
     public static Builder builder(String text) {
-        return new Builder(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for configuring properties of TalkPayload.
      */
     public static final class Builder {
+
         private final String text;
+
         private Integer loop, style;
+
         private Double level;
+
         private Boolean premium;
+
         private TextToSpeechLanguage language;
 
         Builder(String text) {
@@ -139,8 +149,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder loop(int loop) {
-            this.loop = loop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -154,8 +163,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder style(int style) {
-            this.style = style;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -167,8 +175,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder level(double level) {
-            this.level = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -182,8 +189,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder premium(boolean premium) {
-            this.premium = premium;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -194,8 +200,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder language(TextToSpeechLanguage language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -204,7 +209,7 @@ public final class TalkPayload extends UuidRequestWrapper {
          * @return A new {@linkplain TalkPayload} instance with this builder's properties.
          */
         public TalkPayload build() {
-            return new TalkPayload(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

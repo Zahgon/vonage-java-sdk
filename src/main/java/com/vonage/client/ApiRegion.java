@@ -24,16 +24,15 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 8.11.0
  */
 public enum ApiRegion {
+
     /**
      * The region for the Vonage API in Europe.
      */
     API_EU,
-
     /**
      * The region for the Vonage API in the US.
      */
     API_US,
-
     /**
      * The region for the Vonage API in Asia Pacific.
      */
@@ -42,7 +41,7 @@ public enum ApiRegion {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase().replace("_", "-");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,6 +52,6 @@ public enum ApiRegion {
      */
     @JsonCreator
     public static ApiRegion fromString(String region) {
-        return Jsonable.fromString(region, ApiRegion.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

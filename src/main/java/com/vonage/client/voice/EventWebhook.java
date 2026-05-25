@@ -32,21 +32,33 @@ import java.time.Instant;
  * @since 8.2.0
  */
 public class EventWebhook extends JsonableBaseObject {
-    private CallStatus status;
-    private CallDirection direction;
-    private CallStatusDetail detail;
-    private DisconnectedBy disconnectedBy;
-    private MachineDetectionStatus machineDetectionSubstate;
-    private DtmfResult dtmf;
-    private SpeechResults speech;
-    private Instant timestamp, startTime, endTime;
-    private Integer duration, size, sipCode;
-    private Double rate, price;
-    private URI recordingUrl;
-    private String to, from, network, reason,
-            callUuid, recordingUuid, conversationUuid, conversationUuidFrom, conversationUuidTo;
 
-    protected EventWebhook() {}
+    private CallStatus status;
+
+    private CallDirection direction;
+
+    private CallStatusDetail detail;
+
+    private DisconnectedBy disconnectedBy;
+
+    private MachineDetectionStatus machineDetectionSubstate;
+
+    private DtmfResult dtmf;
+
+    private SpeechResults speech;
+
+    private Instant timestamp, startTime, endTime;
+
+    private Integer duration, size, sipCode;
+
+    private Double rate, price;
+
+    private URI recordingUrl;
+
+    private String to, from, network, reason, callUuid, recordingUuid, conversationUuid, conversationUuidFrom, conversationUuidTo;
+
+    protected EventWebhook() {
+    }
 
     /**
      * Event type.
@@ -55,7 +67,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public CallStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +77,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("direction")
     public CallDirection getDirection() {
-        return direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +87,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("detail")
     public CallStatusDetail getDetail() {
-        return detail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +98,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("disconnected_by")
     public DisconnectedBy getDisconnectedBy() {
-        return disconnectedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +109,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("sub_state")
     public MachineDetectionStatus getMachineDetectionSubstate() {
-        return machineDetectionSubstate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +120,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("dtmf")
     public DtmfResult getDtmf() {
-        return dtmf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +131,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("speech")
     public SpeechResults getSpeech() {
-        return speech;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +141,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("timestamp")
     public Instant getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +151,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("start_time")
     public Instant getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +161,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("end_time")
     public Instant getEndTime() {
-        return endTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +171,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("duration")
     public Integer getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +181,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("size")
     public Integer getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +192,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("rate")
     public Double getRate() {
-        return rate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,7 +203,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("price")
     public Double getPrice() {
-        return price;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +213,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("recording_url")
     public URI getRecordingUrl() {
-        return recordingUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,9 +222,9 @@ public class EventWebhook extends JsonableBaseObject {
      * @return The call ID as a string, or {@code null} not applicable.
      */
     @JsonProperty("uuid")
-    @JsonAlias({"uuid", "call_uuid"})
+    @JsonAlias({ "uuid", "call_uuid" })
     public String getCallUuid() {
-        return callUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +234,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("recording_uuid")
     public String getRecordingUuid() {
-        return recordingUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +244,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("to")
     public String getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +254,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("from")
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +264,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("conversation_uuid")
     public String getConversationUuid() {
-        return conversationUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +275,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("conversation_uuid_from")
     public String getConversationUuidFrom() {
-        return conversationUuidFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +286,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("conversation_uuid_to")
     public String getConversationUuidTo() {
-        return conversationUuidTo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,7 +296,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("network")
     public String getNetwork() {
-        return network;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +306,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("reason")
     public String getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,7 +319,7 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonProperty("sip_code")
     public Integer getSipCode() {
-        return sipCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,6 +331,6 @@ public class EventWebhook extends JsonableBaseObject {
      */
     @JsonCreator
     public static EventWebhook fromJson(String json) {
-        return Jsonable.fromJson(json);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

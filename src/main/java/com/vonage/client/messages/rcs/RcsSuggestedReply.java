@@ -25,81 +25,81 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public class RcsSuggestedReply extends JsonableBaseObject implements RcsSuggestion {
-	private String text, postbackData;
 
-	protected RcsSuggestedReply() {
-	}
+    private String text, postbackData;
 
-	private RcsSuggestedReply(Builder builder) {
-		this.text = Objects.requireNonNull(builder.text, "Text is required.");
-		if (text.length() > 25) {
-			throw new IllegalArgumentException("Text must be 25 characters or less.");
-		}
-		this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
-	}
+    protected RcsSuggestedReply() {
+    }
 
-	@Override
-	@JsonProperty("type")
-	public String getType() {
-		return "reply";
-	}
+    private RcsSuggestedReply(Builder builder) {
+        this.text = Objects.requireNonNull(builder.text, "Text is required.");
+        if (text.length() > 25) {
+            throw new IllegalArgumentException("Text must be 25 characters or less.");
+        }
+        this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
+    }
 
-	@Override
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    @Override
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@JsonProperty("postback_data")
-	public String getPostbackData() {
-		return postbackData;
-	}
+    @Override
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    @Override
+    @JsonProperty("postback_data")
+    public String getPostbackData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
-		private String text, postbackData;
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The text to display on the suggestion chip.
-		 *
-		 * @param text The suggestion text (max 25 characters).
-		 * @return This builder.
-		 */
-		public Builder text(String text) {
-			this.text = text;
-			return this;
-		}
+    public static class Builder {
 
-		/**
-		 * (REQUIRED)
-		 * The data that will be sent back in the {@code reply.id} property of a {@code reply} message
-		 * via the inbound message webhook when the user taps the suggestion chip.
-		 *
-		 * @param postbackData The postback data string.
-		 * @return This builder.
-		 */
-		public Builder postbackData(String postbackData) {
-			this.postbackData = postbackData;
-			return this;
-		}
+        private String text, postbackData;
 
-		/**
-		 * Builds the RcsSuggestedReply object.
-		 *
-		 * @return A new {@linkplain RcsSuggestedReply}.
-		 */
-		public RcsSuggestedReply build() {
-			return new RcsSuggestedReply(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The text to display on the suggestion chip.
+         *
+         * @param text The suggestion text (max 25 characters).
+         * @return This builder.
+         */
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The data that will be sent back in the {@code reply.id} property of a {@code reply} message
+         * via the inbound message webhook when the user taps the suggestion chip.
+         *
+         * @param postbackData The postback data string.
+         * @return This builder.
+         */
+        public Builder postbackData(String postbackData) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the RcsSuggestedReply object.
+         *
+         * @return A new {@linkplain RcsSuggestedReply}.
+         */
+        public RcsSuggestedReply build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

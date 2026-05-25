@@ -19,31 +19,27 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public final class Messenger extends JsonableBaseObject {
-	private final Category category;
-	private final Tag tag;
 
-	private Messenger(Category category, Tag tag) {
-		this.category = category;
-		this.tag = tag;
-	}
+    private final Category category;
 
-	static Messenger construct(Category category, Tag tag) {
-		if (category == null && tag == null) {
-			return null;
-		}
-		if (category == Category.MESSAGE_TAG && tag == null) {
-			throw new IllegalArgumentException("Tag is mandatory for category "+category);
-		}
-		return new Messenger(category, tag);
-	}
+    private final Tag tag;
 
-	@JsonProperty("category")
-	public Category getCategory() {
-		return category;
-	}
+    private Messenger(Category category, Tag tag) {
+        this.category = category;
+        this.tag = tag;
+    }
 
-	@JsonProperty("tag")
-	public Tag getTag() {
-		return tag;
-	}
+    static Messenger construct(Category category, Tag tag) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("category")
+    public Category getCategory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("tag")
+    public Tag getTag() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

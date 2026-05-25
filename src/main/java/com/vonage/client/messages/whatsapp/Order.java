@@ -25,24 +25,27 @@ import java.util.List;
  * @since 7.2.0
  */
 public final class Order extends JsonableBaseObject {
-	private String catalogId;
-	private List<ProductItem> productItems;
 
-	Order() {}
+    private String catalogId;
 
-	/**
-	 * The ID of the catalog associated with the product from the product message being quoted or replied to
-	 * using the 'Message Business' option.
-	 *
-	 * @return The product catalog ID.
-	 */
-	@JsonProperty("catalog_id")
-	public String getCatalogId() {
-		return catalogId;
-	}
+    private List<ProductItem> productItems;
 
-	@JsonProperty("product_items")
-	public List<ProductItem> getProductItems() {
-		return productItems;
-	}
+    Order() {
+    }
+
+    /**
+     * The ID of the catalog associated with the product from the product message being quoted or replied to
+     * using the 'Message Business' option.
+     *
+     * @return The product catalog ID.
+     */
+    @JsonProperty("catalog_id")
+    public String getCatalogId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("product_items")
+    public List<ProductItem> getProductItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -30,7 +30,7 @@ public class HmacSha256Hasher extends AbstractHasher {
      *
      * @param input string which is going to be encoded into HMAC SHA-256 format
      * @param secretKey The key used for initialization of the algorithm.
-
+     *
      * @return  HMAC SHA-256 representation of the input string.
      *
      * @throws NoSuchAlgorithmException if the HMAC SHA-256 algorithm is not available.
@@ -38,11 +38,7 @@ public class HmacSha256Hasher extends AbstractHasher {
      */
     @Override
     String calculate(String input, String secretKey) throws NoSuchAlgorithmException, InvalidKeyException {
-        Mac sha256HMAC = Mac.getInstance("HmacSHA256");
-        SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(ENCODING), "HmacSHA256");
-        sha256HMAC.init(keySpec);
-        byte[] digest = sha256HMAC.doFinal(input.getBytes(ENCODING));
-        return buildHexString(digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +46,7 @@ public class HmacSha256Hasher extends AbstractHasher {
      * Secret key that is supplied here is the input itself.
      *
      * @param input string which is going to be encoded into HMAC SHA-256 format.
-
+     *
      * @return  HMAC SHA-256 representation of the input string.
      *
      * @throws NoSuchAlgorithmException if the HMAC SHA-256 algorithm is not available.
@@ -58,6 +54,6 @@ public class HmacSha256Hasher extends AbstractHasher {
      */
     @Override
     String calculate(String input) throws NoSuchAlgorithmException, InvalidKeyException {
-        return calculate(input, input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

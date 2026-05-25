@@ -29,6 +29,6 @@ import java.util.stream.Collectors;
 public class RequestQueryParams extends ArrayList<AbstractMap.SimpleEntry<String, String>> {
 
     public Map<String, String> toMap() {
-        return stream().collect(Collectors.toMap(Entry::getKey, Entry::getValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

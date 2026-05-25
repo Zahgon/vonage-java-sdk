@@ -19,6 +19,7 @@ import com.vonage.client.AbstractQueryParamsRequest;
 import java.util.Map;
 
 class TopUpRequest extends AbstractQueryParamsRequest {
+
     final String trx;
 
     TopUpRequest(String trx) {
@@ -29,8 +30,6 @@ class TopUpRequest extends AbstractQueryParamsRequest {
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("trx", trx);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

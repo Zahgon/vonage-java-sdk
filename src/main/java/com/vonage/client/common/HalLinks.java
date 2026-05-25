@@ -24,62 +24,72 @@ import java.net.URI;
  * Represents the {@code _links} section of a HAL response.
  */
 public class HalLinks extends JsonableBaseObject {
-	@JsonProperty("first") UrlContainer first;
-	@JsonProperty("self") UrlContainer self;
-	@JsonProperty("prev") UrlContainer prev;
-	@JsonProperty("next") UrlContainer next;
-	@JsonProperty("last") UrlContainer last;
 
-	protected HalLinks() {
-	}
+    @JsonProperty("first")
+    UrlContainer first;
 
-	/**
-	 * The {@code href} property of {@code first}.
-	 *
-	 * @return URL of the first page, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public URI getFirstUrl() {
-		return first != null ? first.getHref() : null;
-	}
+    @JsonProperty("self")
+    UrlContainer self;
 
-	/**
-	 * The {@code href} property of {@code self}.
-	 *
-	 * @return URL of the current page, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public URI getSelfUrl() {
-		return self != null ? self.getHref() : null;
-	}
+    @JsonProperty("prev")
+    UrlContainer prev;
 
-	/**
-	 * The {@code href} property of {@code prev}.
-	 *
-	 * @return URL of the previous page, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public URI getPrevUrl() {
-		return prev != null ? prev.getHref() : null;
-	}
+    @JsonProperty("next")
+    UrlContainer next;
 
-	/**
-	 * The {@code href} property of {@code next}.
-	 *
-	 * @return URL of the next page, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public URI getNextUrl() {
-		return next != null ? next.getHref() : null;
-	}
+    @JsonProperty("last")
+    UrlContainer last;
 
-	/**
-	 * The {@code href} property of {@code last}.
-	 *
-	 * @return URL of the last page, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public URI getLastUrl() {
-		return last != null ? last.getHref() : null;
-	}
+    protected HalLinks() {
+    }
+
+    /**
+     * The {@code href} property of {@code first}.
+     *
+     * @return URL of the first page, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public URI getFirstUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code href} property of {@code self}.
+     *
+     * @return URL of the current page, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public URI getSelfUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code href} property of {@code prev}.
+     *
+     * @return URL of the previous page, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public URI getPrevUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code href} property of {@code next}.
+     *
+     * @return URL of the next page, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public URI getNextUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code href} property of {@code last}.
+     *
+     * @return URL of the last page, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public URI getLastUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

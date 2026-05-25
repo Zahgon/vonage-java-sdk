@@ -25,40 +25,43 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.2.0
  */
 public final class Location extends JsonableBaseObject {
-	private double latitude, longitude;
-	private String name, address;
 
-	Location() {}
+    private double latitude, longitude;
 
-	Location(WhatsappLocationRequest.Builder builder) {
-		if (builder.latitude == null || builder.longitude == null) {
-			throw new IllegalStateException("Both latitude and longitude are required.");
-		}
-		latitude = builder.latitude;
-		longitude = builder.longitude;
-		name = builder.name;
-		address = builder.address;
-	}
+    private String name, address;
 
-	@JsonAlias("lat")
-	@JsonProperty("latitude")
-	public double getLatitude() {
-		return latitude;
-	}
+    Location() {
+    }
 
-	@JsonAlias("long")
-	@JsonProperty("longitude")
-	public double getLongitude() {
-		return longitude;
-	}
+    Location(WhatsappLocationRequest.Builder builder) {
+        if (builder.latitude == null || builder.longitude == null) {
+            throw new IllegalStateException("Both latitude and longitude are required.");
+        }
+        latitude = builder.latitude;
+        longitude = builder.longitude;
+        name = builder.name;
+        address = builder.address;
+    }
 
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    @JsonAlias("lat")
+    @JsonProperty("latitude")
+    public double getLatitude() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("address")
-	public String getAddress() {
-		return address;
-	}
+    @JsonAlias("long")
+    @JsonProperty("longitude")
+    public double getLongitude() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("address")
+    public String getAddress() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,86 +23,82 @@ import java.util.Objects;
  * Base workflow.
  */
 public class Workflow extends JsonableBaseObject {
-	protected final Channel channel;
-	protected final String to, from;
 
-	protected Workflow(Builder<?, ?> builder) {
-		this(builder.channel, builder.to, builder.from);
-	}
+    protected final Channel channel;
 
-	protected Workflow(Channel channel, String to) {
-		this(channel, to, null);
-	}
+    protected final String to, from;
 
-	protected Workflow(Channel channel, String to, String from) {
-		this.channel = Objects.requireNonNull(channel, "Verification channel is required.");
-		this.to = validateTo(to);
-		this.from = validateFrom(from);
-	}
+    protected Workflow(Builder<?, ?> builder) {
+        this(builder.channel, builder.to, builder.from);
+    }
 
-	protected String validateTo(String to) {
-		if (to == null || to.trim().isEmpty()) {
-			throw new IllegalArgumentException("Recipient is required.");
-		}
-		return to;
-	}
+    protected Workflow(Channel channel, String to) {
+        this(channel, to, null);
+    }
 
-	protected String validateFrom(String from) {
-		if (from != null && from.trim().length() < 3) {
-			throw new IllegalArgumentException("Sender must be at least 3 characters long.");
-		}
-		return from;
-	}
+    protected Workflow(Channel channel, String to, String from) {
+        this.channel = Objects.requireNonNull(channel, "Verification channel is required.");
+        this.to = validateTo(to);
+        this.from = validateFrom(from);
+    }
 
-	/**
-	 * The communication channel for this verification workflow.
-	 *
-	 * @return The channel as an enum.
-	 */
-	@JsonProperty("channel")
-	public Channel getChannel() {
-		return channel;
-	}
+    protected String validateTo(String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The phone number to contact with the message.
-	 *
-	 * @return The recipient's phone number, in E.164 format.
-	 */
-	@JsonProperty("to")
-	public String getTo() {
-		return to;
-	}
+    protected String validateFrom(String from) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder class for an SMS workflow.
-	 *
-	 * @since 8.2.0
-	 */
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<W extends Workflow, B extends Builder<? extends W, ? extends B>>  {
-		protected final Channel channel;
-		protected String to, from;
+    /**
+     * The communication channel for this verification workflow.
+     *
+     * @return The channel as an enum.
+     */
+    @JsonProperty("channel")
+    public Channel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		protected Builder(Channel channel) {
-			this.channel = channel;
-		}
+    /**
+     * The phone number to contact with the message.
+     *
+     * @return The recipient's phone number, in E.164 format.
+     */
+    @JsonProperty("to")
+    public String getTo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		protected B to(String to) {
-			this.to = to;
-			return (B) this;
-		}
+    /**
+     * Builder class for an SMS workflow.
+     *
+     * @since 8.2.0
+     */
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<W extends Workflow, B extends Builder<? extends W, ? extends B>> {
 
-		protected B from(String from) {
-			this.from = from;
-			return (B) this;
-		}
+        protected final Channel channel;
 
-		/**
-		 * Builds the workflow.
-		 *
-		 * @return A new instance of the workflow with this builder's fields.
-		 */
-		public abstract W build();
-	}
+        protected String to, from;
+
+        protected Builder(Channel channel) {
+            this.channel = channel;
+        }
+
+        protected B to(String to) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        protected B from(String from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the workflow.
+         *
+         * @return A new instance of the workflow with this builder's fields.
+         */
+        public abstract W build();
+    }
 }

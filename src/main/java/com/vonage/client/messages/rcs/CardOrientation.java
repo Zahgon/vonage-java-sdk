@@ -23,19 +23,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.9.0
  */
 public enum CardOrientation {
-	/**
-	 * Vertical card orientation.
-	 */
-	VERTICAL,
 
-	/**
-	 * Horizontal card orientation.
-	 */
-	HORIZONTAL;
+    /**
+     * Vertical card orientation.
+     */
+    VERTICAL,
+    /**
+     * Horizontal card orientation.
+     */
+    HORIZONTAL;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -28,14 +28,21 @@ import java.time.Instant;
  * @since 8.3.0
  */
 public final class MessageEvent extends JsonableBaseObject {
+
     private String msisdn, to, messageId, text, keyword, nonce, data, udh;
+
     private MessageType type;
+
     private Instant messageTimestamp;
+
     private Long timestamp;
+
     private Boolean concat;
+
     private Integer concatRef, concatTotal, concatPart;
 
-    private MessageEvent() {}
+    private MessageEvent() {
+    }
 
     /**
      * The phone number that this inbound message was sent from.
@@ -44,7 +51,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("msisdn")
     public String getMsisdn() {
-        return msisdn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +61,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("to")
     public String getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +71,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("messageId")
     public String getMessageId() {
-        return messageId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +81,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("type")
     public MessageType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +91,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("text")
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +101,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("keyword")
     public String getKeyword() {
-        return keyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +112,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("data")
     public String getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +123,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("udh")
     public String getUdh() {
-        return udh;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +134,7 @@ public final class MessageEvent extends JsonableBaseObject {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "UTC")
     @JsonProperty("message-timestamp")
     public Instant getMessageTimestamp() {
-        return messageTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +144,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("timestamp")
     public Long getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +156,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("nonce")
     public String getNonce() {
-        return nonce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +166,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("concat")
     public Boolean getConcat() {
-        return concat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +176,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("concat-ref")
     public Integer getConcatRef() {
-        return concatRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +186,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("concat-total")
     public Integer getConcatTotal() {
-        return concatTotal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +196,7 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonProperty("concat-part")
     public Integer getConcatPart() {
-        return concatPart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,6 +208,6 @@ public final class MessageEvent extends JsonableBaseObject {
      */
     @JsonCreator
     public static MessageEvent fromJson(String json) {
-        return Jsonable.fromJson(json);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

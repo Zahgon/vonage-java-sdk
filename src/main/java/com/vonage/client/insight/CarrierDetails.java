@@ -19,7 +19,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public class CarrierDetails extends JsonableBaseObject {
+
     private String networkCode, name, country;
+
     private NetworkType networkType;
 
     /**
@@ -29,7 +31,7 @@ public class CarrierDetails extends JsonableBaseObject {
      */
     @JsonProperty("network_code")
     public String getNetworkCode() {
-        return networkCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +39,7 @@ public class CarrierDetails extends JsonableBaseObject {
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +47,7 @@ public class CarrierDetails extends JsonableBaseObject {
      */
     @JsonProperty("country")
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +55,6 @@ public class CarrierDetails extends JsonableBaseObject {
      */
     @JsonProperty("network_type")
     public NetworkType getNetworkType() {
-        return networkType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

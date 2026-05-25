@@ -23,31 +23,31 @@ import com.vonage.client.Jsonable;
  * Represents the project status.
  */
 public enum ProjectStatus {
-	/**
-	 * Active
-	 */
-	ACTIVE,
 
-	/**
-	 * Suspended (you will not be able to use the project API key).
-	 */
-	SUSPENDED;
+    /**
+     * Active
+     */
+    ACTIVE,
+    /**
+     * Suspended (you will not be able to use the project API key).
+     */
+    SUSPENDED;
 
-	/**
-	 * Convert a string to a ProjectStatus enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The ProjectStatus as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static ProjectStatus fromString(String value) {
-		return Jsonable.fromString(value, ProjectStatus.class);
-	}
+    /**
+     * Convert a string to a ProjectStatus enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The ProjectStatus as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static ProjectStatus fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

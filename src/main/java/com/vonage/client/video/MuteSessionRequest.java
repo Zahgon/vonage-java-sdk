@@ -21,23 +21,27 @@ import com.vonage.client.JsonableBaseObject;
 import java.util.Collection;
 
 class MuteSessionRequest extends JsonableBaseObject {
-	final boolean active;
-	final Collection<String> excludedStreamIds;
-	@JsonIgnore final String sessionId;
 
-	MuteSessionRequest(String sessionId, boolean active, Collection<String> excludedStreamIds) {
-		this.sessionId = sessionId;
-		this.active = active;
-		this.excludedStreamIds = excludedStreamIds;
-	}
+    final boolean active;
 
-	@JsonProperty("active")
-	public boolean isActive() {
-		return active;
-	}
+    final Collection<String> excludedStreamIds;
 
-	@JsonProperty("excludedStreamIds")
-	public Collection<String> getExcludedStreamIds() {
-		return excludedStreamIds;
-	}
+    @JsonIgnore
+    final String sessionId;
+
+    MuteSessionRequest(String sessionId, boolean active, Collection<String> excludedStreamIds) {
+        this.sessionId = sessionId;
+        this.active = active;
+        this.excludedStreamIds = excludedStreamIds;
+    }
+
+    @JsonProperty("active")
+    public boolean isActive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("excludedStreamIds")
+    public Collection<String> getExcludedStreamIds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

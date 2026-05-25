@@ -24,43 +24,54 @@ import com.vonage.client.users.BaseUser;
  * Represents the basic conversation member attributes, as returned from {@link ListMembersResponse#getMembers()}.
  */
 public class BaseMember extends JsonableBaseObject {
-	@JsonProperty("id") String id;
-	@JsonProperty("state") MemberState state;
-	@JsonProperty("_embedded") Embedded _embedded;
-	@JsonProperty("user") BaseUser user;
 
-	protected BaseMember() {}
+    @JsonProperty("id")
+    String id;
 
-	static final class Embedded extends JsonableBaseObject {
-		@JsonProperty("user") private BaseUser user;
-	}
+    @JsonProperty("state")
+    MemberState state;
 
-	/**
-	 * Unique member identifier.
-	 * 
-	 * @return The member ID, or {@code null} if unknown.
-	 */
-	public String getId() {
-		return id;
-	}
+    @JsonProperty("_embedded")
+    Embedded _embedded;
 
-	/**
-	 * State that the member is in.
-	 * 
-	 * @return The member state as an enum.
-	 */
-	public MemberState getState() {
-		return state;
-	}
+    @JsonProperty("user")
+    BaseUser user;
 
-	/**
-	 * User associated with this member.
-	 * Full details can be obtained via {@link com.vonage.client.users.UsersClient#getUserDetails(BaseUser)}.
-	 *
-	 * @return The basic user details, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public BaseUser getUser() {
-		return _embedded != null ? _embedded.user : user;
-	}
+    protected BaseMember() {
+    }
+
+    static final class Embedded extends JsonableBaseObject {
+
+        @JsonProperty("user")
+        private BaseUser user;
+    }
+
+    /**
+     * Unique member identifier.
+     *
+     * @return The member ID, or {@code null} if unknown.
+     */
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * State that the member is in.
+     *
+     * @return The member state as an enum.
+     */
+    public MemberState getState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * User associated with this member.
+     * Full details can be obtained via {@link com.vonage.client.users.UsersClient#getUserDetails(BaseUser)}.
+     *
+     * @return The basic user details, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public BaseUser getUser() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -24,37 +24,32 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 8.4.0
  */
 public enum SortOrder {
-	/**
-	 * Ascending (asc).
-	 */
-	ASCENDING,
 
-	/**
-	 * Descending (desc).
-	 */
-	DESCENDING;
+    /**
+     * Ascending (asc).
+     */
+    ASCENDING,
+    /**
+     * Descending (desc).
+     */
+    DESCENDING;
 
-	/**
-	 * Parse a sort order from a string.
-	 *
-	 * @param value The sort order as a string.
-	 *
-	 * @return The sort order as an enum, or {@code null} if the string is null.
-	 * @throws IllegalArgumentException if the string is not a valid sort order.
-	 */
-	@JsonCreator
-	public static SortOrder fromString(String value) {
-		if (value == null || value.isEmpty()) return null;
-		switch (value.toLowerCase()) {
-			case "asc": case "ascending": return ASCENDING;
-			case "desc": case "descending": return DESCENDING;
-			default: throw new IllegalArgumentException("Unknown SortOrder: "+value);
-		}
-	}
+    /**
+     * Parse a sort order from a string.
+     *
+     * @param value The sort order as a string.
+     *
+     * @return The sort order as an enum, or {@code null} if the string is null.
+     * @throws IllegalArgumentException if the string is not a valid sort order.
+     */
+    @JsonCreator
+    public static SortOrder fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-        return this == SortOrder.ASCENDING ? "asc" : "desc";
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

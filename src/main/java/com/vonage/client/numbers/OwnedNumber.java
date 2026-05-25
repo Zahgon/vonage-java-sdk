@@ -23,12 +23,17 @@ import java.util.UUID;
  * Represents a number that is being rented by your account.
  */
 public class OwnedNumber extends JsonableNumber {
+
     private URI moHttpUrl;
+
     private CallbackType voiceCallbackType;
+
     private String voiceCallbackValue;
+
     private UUID appId, messagesCallbackValue;
 
-    OwnedNumber() {}
+    OwnedNumber() {
+    }
 
     /**
      * URL of the webhook endpoint that handles inbound messages.
@@ -37,7 +42,7 @@ public class OwnedNumber extends JsonableNumber {
      */
     @JsonProperty("moHttpUrl")
     public String getMoHttpUrl() {
-        return moHttpUrl != null ? moHttpUrl.toString() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +52,7 @@ public class OwnedNumber extends JsonableNumber {
      */
     @JsonProperty("voiceCallbackType")
     public CallbackType getVoiceCallbackType() {
-        return voiceCallbackType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +62,7 @@ public class OwnedNumber extends JsonableNumber {
      */
     @JsonProperty("voiceCallbackValue")
     public String getVoiceCallbackValue() {
-        return voiceCallbackValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +74,7 @@ public class OwnedNumber extends JsonableNumber {
      */
     @JsonProperty("messagesCallbackValue")
     public UUID getMessagesCallbackValue() {
-        return messagesCallbackValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,6 +85,6 @@ public class OwnedNumber extends JsonableNumber {
      */
     @JsonProperty("app_id")
     public UUID getAppId() {
-        return appId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,24 +23,24 @@ import com.vonage.client.Jsonable;
  * Represents the template channel type in a {@link TemplateFragment}.
  */
 public enum FragmentChannel {
-	SMS,
-	VOICE;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    SMS, VOICE;
 
-	/**
-	 * Parse a channel from a string.
-	 *
-	 * @param value The string to parse.
-	 *
-	 * @return The parsed channel, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static FragmentChannel fromString(String value) {
-		return Jsonable.fromString(value, FragmentChannel.class);
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Parse a channel from a string.
+     *
+     * @param value The string to parse.
+     *
+     * @return The parsed channel, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static FragmentChannel fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

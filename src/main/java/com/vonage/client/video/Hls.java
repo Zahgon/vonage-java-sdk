@@ -22,88 +22,90 @@ import com.vonage.client.JsonableBaseObject;
  * Represents HTTP Live Streaming (HLS) options for a {@link Broadcast}.
  */
 public final class Hls extends JsonableBaseObject {
-	private Boolean dvr, lowLatency;
 
-	Hls() {}
+    private Boolean dvr, lowLatency;
 
-	Hls(Builder builder) {
-		// Non-short-circuiting for setter
-		if (((dvr = builder.dvr) != null && dvr) & ((lowLatency = builder.lowLatency) != null && lowLatency)) {
-			throw new IllegalArgumentException("Cannot set both DVR and Low Latency on HLS.");
-		}
-	}
+    Hls() {
+    }
 
-	/**
-	 * Whether DVR functionality — rewinding, pausing, and resuming — is enabled in players that support it.
-	 *
-	 * @return {@code true} if DVR functionality is enabled, or {@code null} if unknown / unset.
-	 */
-	@JsonProperty("dvr")
-	public Boolean getDvr() {
-		return dvr;
-	}
+    Hls(Builder builder) {
+        // Non-short-circuiting for setter
+        if (((dvr = builder.dvr) != null && dvr) & ((lowLatency = builder.lowLatency) != null && lowLatency)) {
+            throw new IllegalArgumentException("Cannot set both DVR and Low Latency on HLS.");
+        }
+    }
 
-	/**
-	 * Whether low-latency mode is enabled for the HLS stream. Some HLS players do not support low-latency mode.
-	 *
-	 * @return {@code true} if low latency mode is enabled, or {@code null} if unknown / unset.
-	 */
-	@JsonProperty("lowLatency")
-	public Boolean getLowLatency() {
-		return lowLatency;
-	}
+    /**
+     * Whether DVR functionality — rewinding, pausing, and resuming — is enabled in players that support it.
+     *
+     * @return {@code true} if DVR functionality is enabled, or {@code null} if unknown / unset.
+     */
+    @JsonProperty("dvr")
+    public Boolean getDvr() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entrypoint for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * Whether low-latency mode is enabled for the HLS stream. Some HLS players do not support low-latency mode.
+     *
+     * @return {@code true} if low latency mode is enabled, or {@code null} if unknown / unset.
+     */
+    @JsonProperty("lowLatency")
+    public Boolean getLowLatency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Used to create the Hls object.
-	 */
-	public static final class Builder {
-		private Boolean dvr, lowLatency;
+    /**
+     * Entrypoint for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    /**
+     * Used to create the Hls object.
+     */
+    public static final class Builder {
 
-		/**
-		 * Whether to enable DVR functionality — rewinding, pausing, and resuming — in players that support it
-		 * (true), or not (false, the default). With DVR enabled, the HLS URL will include a {@code ?DVR} query
-		 * string appended to the end.
-		 *
-		 * @param dvr DVR toggle.
-		 *
-		 * @return This builder.
-		 */
-		public Builder dvr(boolean dvr) {
-			this.dvr = dvr;
-			return this;
-		}
+        private Boolean dvr, lowLatency;
 
-		/**
-		 * Whether to enable low-latency mode for the HLS stream. Some HLS players do not support low-latency mode.
-		 * This feature is incompatible with DVR mode HLS broadcasts.
-		 *
-		 * @param lowLatency Low latency toggle.
-		 *
-		 * @return This builder.
-		 */
-		public Builder lowLatency(boolean lowLatency) {
-			this.lowLatency = lowLatency;
-			return this;
-		}
+        Builder() {
+        }
 
-		/**
-		 * Builds the HLS object with the selected settings.
-		 *
-		 * @return A new HLS instance.
-		 */
-		public Hls build() {
-			return new Hls(this);
-		}
-	}
+        /**
+         * Whether to enable DVR functionality — rewinding, pausing, and resuming — in players that support it
+         * (true), or not (false, the default). With DVR enabled, the HLS URL will include a {@code ?DVR} query
+         * string appended to the end.
+         *
+         * @param dvr DVR toggle.
+         *
+         * @return This builder.
+         */
+        public Builder dvr(boolean dvr) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Whether to enable low-latency mode for the HLS stream. Some HLS players do not support low-latency mode.
+         * This feature is incompatible with DVR mode HLS broadcasts.
+         *
+         * @param lowLatency Low latency toggle.
+         *
+         * @return This builder.
+         */
+        public Builder lowLatency(boolean lowLatency) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the HLS object with the selected settings.
+         *
+         * @return A new HLS instance.
+         */
+        public Hls build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

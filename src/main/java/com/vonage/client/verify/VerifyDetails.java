@@ -24,10 +24,15 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class VerifyDetails extends JsonableBaseObject {
+
     private String requestId, accountId, number, senderId, currency;
+
     private Date dateSubmitted, dateFinalized, firstEventDate, lastEventDate;
+
     private Status status;
+
     private BigDecimal price, estimatedPriceMessagesSent;
+
     private List<VerifyCheck> checks;
 
     /**
@@ -36,7 +41,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("request_id")
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +49,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("account_id")
     public String getAccountId() {
-        return accountId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +57,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("number")
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +65,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("sender_id")
     public String getSenderId() {
-        return senderId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +73,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("date_submitted")
     public Date getDateSubmitted() {
-        return dateSubmitted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +81,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("date_finalized")
     public Date getDateFinalized() {
-        return dateFinalized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +89,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("first_event_date")
     public Date getFirstEventDate() {
-        return firstEventDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +97,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("last_event_date")
     public Date getLastEventDate() {
-        return lastEventDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +105,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public Status getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +113,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("price")
     public BigDecimal getPrice() {
-        return price;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +121,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("currency")
     public String getCurrency() {
-        return currency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +129,7 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("checks")
     public List<VerifyCheck> getChecks() {
-        return checks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,10 +143,11 @@ public class VerifyDetails extends JsonableBaseObject {
      */
     @JsonProperty("estimated_price_messages_sent")
     public BigDecimal getEstimatedPriceMessagesSent() {
-        return estimatedPriceMessagesSent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Status {
+
         /**
          * The search is still in progress.
          */
@@ -171,10 +177,7 @@ public class VerifyDetails extends JsonableBaseObject {
 
         private final String status;
 
-        private static final Map<String, Status> stringStatusValues =
-            Arrays.stream(Status.values()).collect(Collectors.toMap(
-                    Status::getStatus, Function.identity()
-            ));
+        private static final Map<String, Status> stringStatusValues = Arrays.stream(Status.values()).collect(Collectors.toMap(Status::getStatus, Function.identity()));
 
         /**
          * Look up the Status enum based on the string value.
@@ -183,7 +186,7 @@ public class VerifyDetails extends JsonableBaseObject {
          * @return VerifyStatus based on the int value given.
          */
         public static Status fromString(String status) {
-            return stringStatusValues.get(status);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Status(String status) {
@@ -192,7 +195,7 @@ public class VerifyDetails extends JsonableBaseObject {
 
         @JsonValue
         public String getStatus() {
-            return status;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

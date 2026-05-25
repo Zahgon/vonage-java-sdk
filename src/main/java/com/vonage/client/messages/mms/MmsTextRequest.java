@@ -25,37 +25,39 @@ import com.vonage.client.messages.TextMessageRequest;
  */
 public final class MmsTextRequest extends MmsRequest implements TextMessageRequest {
 
-	MmsTextRequest(Builder builder) {
-		super(builder, MessageType.TEXT);
-	}
+    MmsTextRequest(Builder builder) {
+        super(builder, MessageType.TEXT);
+    }
 
-	@Override
-	public String getText() {
-		return super.getText();
-	}
+    @Override
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsTextRequest, Builder> implements TextMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The text of the message to send.
-		 *
-		 * @param text The message text, may include Unicode.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder text(String text) {
-			return super.text(text);
-		}
+        Builder() {
+        }
 
-		@Override
-		public MmsTextRequest build() {
-			return new MmsTextRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The text of the message to send.
+         *
+         * @param text The message text, may include Unicode.
+         * @return This builder.
+         */
+        @Override
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsTextRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

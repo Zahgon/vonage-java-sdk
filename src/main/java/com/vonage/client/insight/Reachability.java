@@ -23,22 +23,28 @@ import com.vonage.client.Jsonable;
  * Note that this enum may be {@code null}.
  */
 public enum Reachability {
-	UNKNOWN, REACHABLE, UNDELIVERABLE, ABSENT, BAD_NUMBER, BLACKLISTED;
 
-	/**
-	 * Convert a string value to a Reachability enum.
-	 *
-	 * @param name The string value to convert.
-	 *
-	 * @return The reachability as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static Reachability fromString(String name) {
-		return Jsonable.fromString(name, Reachability.class);
-	}
+    UNKNOWN,
+    REACHABLE,
+    UNDELIVERABLE,
+    ABSENT,
+    BAD_NUMBER,
+    BLACKLISTED;
 
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    /**
+     * Convert a string value to a Reachability enum.
+     *
+     * @param name The string value to convert.
+     *
+     * @return The reachability as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static Reachability fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

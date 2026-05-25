@@ -23,9 +23,14 @@ import java.net.URI;
 import java.util.Objects;
 
 class VerifyNumberRequest extends JsonableBaseObject {
+
     private final String phoneNumber;
-    @JsonIgnore final URI redirectUrl;
-    @JsonIgnore private String code;
+
+    @JsonIgnore
+    final URI redirectUrl;
+
+    @JsonIgnore
+    private String code;
 
     VerifyNumberRequest(String phoneNumber, URI redirectUrl) {
         this.phoneNumber = '+' + new E164(phoneNumber).toString();
@@ -34,13 +39,12 @@ class VerifyNumberRequest extends JsonableBaseObject {
 
     @JsonIgnore
     VerifyNumberRequest withCode(String code) {
-        this.code = Objects.requireNonNull(code, "Code is required.");
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnore
     String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,6 +54,6 @@ class VerifyNumberRequest extends JsonableBaseObject {
      */
     @JsonProperty("phoneNumber")
     public String getPhoneNumber() {
-        return phoneNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

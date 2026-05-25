@@ -35,21 +35,21 @@ public abstract class JsonableBaseObject implements Jsonable {
      * @since 8.5.0
      */
     protected ObjectMapper createJsonObjectMapper() {
-        return Jsonable.createDefaultObjectMapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return HashCodeBuilder.reflectionHashCode(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName()+' '+toJson();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

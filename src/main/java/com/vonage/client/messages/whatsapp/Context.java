@@ -26,32 +26,35 @@ import java.util.UUID;
  * @since 7.2.0
  */
 public final class Context extends JsonableBaseObject {
-	private String messageFrom;
-	private UUID messageUuid;
 
-	Context() {}
+    private String messageFrom;
 
-	Context(UUID messageUuid) {
-		this.messageUuid = messageUuid;
-	}
+    private UUID messageUuid;
 
-	/**
-	 * The phone number of the original sender of the message being quoted.
-	 *
-	 * @return The original sender's phone number in E.164 format.
-	 */
-	@JsonProperty("message_from")
-	public String getMessageFrom() {
-		return messageFrom;
-	}
+    Context() {
+    }
 
-	/**
-	 * The UUID of the message being quoted.
-	 *
-	 * @return The message ID.
-	 */
-	@JsonProperty("message_uuid")
-	public UUID getMessageUuid() {
-		return messageUuid;
-	}
+    Context(UUID messageUuid) {
+        this.messageUuid = messageUuid;
+    }
+
+    /**
+     * The phone number of the original sender of the message being quoted.
+     *
+     * @return The original sender's phone number in E.164 format.
+     */
+    @JsonProperty("message_from")
+    public String getMessageFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The UUID of the message being quoted.
+     *
+     * @return The message ID.
+     */
+    @JsonProperty("message_uuid")
+    public UUID getMessageUuid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

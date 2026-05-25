@@ -24,8 +24,11 @@ import java.util.Map;
  * @since 5.5.0
  */
 public class Psd2Request extends BaseRequest {
+
     private final Double amount;
+
     private final String payee;
+
     private final Workflow workflow;
 
     private Psd2Request(Builder builder) {
@@ -41,14 +44,14 @@ public class Psd2Request extends BaseRequest {
      * @return The decimal amount of the payment to be confirmed, in Euros.
      */
     public Double getAmount() {
-        return amount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return An alphanumeric string to indicate to the user the name of the recipient that they are confirming a payment to.
      */
     public String getPayee() {
-        return payee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +59,7 @@ public class Psd2Request extends BaseRequest {
      * in order to convey the PIN to your user.
      */
     public Workflow getWorkflow() {
-        return workflow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +69,7 @@ public class Psd2Request extends BaseRequest {
      * @since 7.9.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,35 +83,29 @@ public class Psd2Request extends BaseRequest {
      * @return A new Builder to start building.
      */
     public static Builder builder(String number, Double amount, String payee) {
-        return new Builder(number, amount, payee);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Psd2Request{" +
-                super.toString() +
-                ", amount=" + amount +
-                ", payee='" + payee + '\'' +
-                ", workflow=" + workflow +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("payee", payee);
-        conditionalAdd("amount", amount);
-        if (workflow != null) {
-            conditionalAdd("workflow_id", workflow.getId());
-        }
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private Double amount;
+
         private String payee, number, country;
+
         private Workflow workflow;
+
         private Locale locale;
+
         private Integer length, pinExpiry, nextEventWait;
 
         /**
@@ -136,8 +133,7 @@ public class Psd2Request extends BaseRequest {
          * @since 7.9.0
          */
         public Builder payee(String payee) {
-            this.payee = payee;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -149,8 +145,7 @@ public class Psd2Request extends BaseRequest {
          * @since 7.9.0
          */
         public Builder number(String number) {
-            this.number = number;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -162,8 +157,7 @@ public class Psd2Request extends BaseRequest {
          * @since 7.9.0
          */
         public Builder amount(double amount) {
-            this.amount = amount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -175,8 +169,7 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder workflow(Workflow workflow) {
-            this.workflow = workflow;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -185,8 +178,7 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder locale(Locale locale) {
-            this.locale = locale;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,8 +187,7 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder length(Integer length) {
-            this.length = length;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -204,8 +195,7 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder pinExpiry(Integer pinExpiry) {
-            this.pinExpiry = pinExpiry;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -213,8 +203,7 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder nextEventWait(Integer nextEventWait) {
-            this.nextEventWait = nextEventWait;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -228,13 +217,11 @@ public class Psd2Request extends BaseRequest {
          * @return This builder.
          */
         public Builder country(String country) {
-            this.country = country;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Psd2Request build() {
-            return new Psd2Request(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 }

@@ -18,9 +18,11 @@ package com.vonage.client.auth;
 import java.util.*;
 
 public class VonageUnacceptableAuthException extends VonageAuthException {
+
     private static final Map<Class<?>, String> AUTH_DESCRIPTION_MAP = new HashMap<>();
 
     private final Iterable<AuthMethod> availableAuths;
+
     private final Iterable<Class<? extends AuthMethod>> acceptableAuthClasses;
 
     static {
@@ -36,21 +38,6 @@ public class VonageUnacceptableAuthException extends VonageAuthException {
 
     @Override
     public String getMessage() {
-        SortedSet<String> availableTypes = new TreeSet<>();
-        for (AuthMethod auth : availableAuths) {
-            availableTypes.add(AUTH_DESCRIPTION_MAP.getOrDefault(auth.getClass(), auth.getClass().getSimpleName()));
-        }
-
-        SortedSet<String> acceptableTypes = new TreeSet<>();
-        for (Class<?> klass : acceptableAuthClasses) {
-            acceptableTypes.add(AUTH_DESCRIPTION_MAP.getOrDefault(klass, klass.getSimpleName()));
-        }
-
-        return String.format(
-                "No acceptable authentication type could be found. " +
-                        "Acceptable types are: %s. Supplied types were: %s",
-                String.join(", ", acceptableTypes),
-                String.join(", ", availableTypes)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

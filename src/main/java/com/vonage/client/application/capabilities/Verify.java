@@ -31,7 +31,7 @@ public final class Verify extends Capability {
 
     @Override
     public Type getType() {
-        return Type.VERIFY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,12 +40,13 @@ public final class Verify extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends Capability.Builder<Verify, Builder> {
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Set the {@code status_url} webhook for this capability.
@@ -56,7 +57,7 @@ public final class Verify extends Capability {
          * @since 9.0.0
          */
         public Builder status(Webhook webhook) {
-            return webhook(Webhook.Type.STATUS, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -66,7 +67,7 @@ public final class Verify extends Capability {
          */
         @Override
         public Verify build() {
-            return new Verify(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

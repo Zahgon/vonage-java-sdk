@@ -22,24 +22,10 @@ import com.vonage.client.common.ChannelType;
 /**
  * Base class for channels.
  */
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.EXISTING_PROPERTY,
-        property = "type"
-)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = Messenger.class, name = "messenger"),
-        @JsonSubTypes.Type(value = Mms.class, name = "mms"),
-        @JsonSubTypes.Type(value = Pstn.class, names = {"phone", "pstn"}),
-        @JsonSubTypes.Type(value = Sip.class, name = "sip"),
-        @JsonSubTypes.Type(value = Sms.class, name = "sms"),
-        @JsonSubTypes.Type(value = Vbc.class, name = "vbc"),
-        @JsonSubTypes.Type(value = Viber.class, name = "viber"),
-        @JsonSubTypes.Type(value = Websocket.class, name = "websocket"),
-        @JsonSubTypes.Type(value = Whatsapp.class, name = "whatsapp"),
-        @JsonSubTypes.Type(value = WhatsappVoice.class, name = "whatsapp-voice")
-})
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
+@JsonSubTypes({ @JsonSubTypes.Type(value = Messenger.class, name = "messenger"), @JsonSubTypes.Type(value = Mms.class, name = "mms"), @JsonSubTypes.Type(value = Pstn.class, names = { "phone", "pstn" }), @JsonSubTypes.Type(value = Sip.class, name = "sip"), @JsonSubTypes.Type(value = Sms.class, name = "sms"), @JsonSubTypes.Type(value = Vbc.class, name = "vbc"), @JsonSubTypes.Type(value = Viber.class, name = "viber"), @JsonSubTypes.Type(value = Websocket.class, name = "websocket"), @JsonSubTypes.Type(value = Whatsapp.class, name = "whatsapp"), @JsonSubTypes.Type(value = WhatsappVoice.class, name = "whatsapp-voice") })
 public abstract class Channel extends JsonableBaseObject {
+
     protected ChannelType type;
 
     /**
@@ -53,7 +39,7 @@ public abstract class Channel extends JsonableBaseObject {
      */
     @JsonProperty("type")
     public ChannelType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,14 +51,7 @@ public abstract class Channel extends JsonableBaseObject {
      */
     @JsonIgnore
     public void setTypeField() {
-        String name = getClass().getSimpleName();
-        if (name.equals("Pstn")) {
-            name = "Phone";
-        }
-        if (name.equals("WhatsappVoice")) {
-            name = "whatsapp-voice";
-        }
-        type = ChannelType.fromString(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +63,7 @@ public abstract class Channel extends JsonableBaseObject {
      * @see #setTypeField()
      */
     public void removeTypeField() {
-        type = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,19 +75,6 @@ public abstract class Channel extends JsonableBaseObject {
      * @since 8.4.0
      */
     public static Class<? extends Channel> getConcreteClass(ChannelType type) {
-        if (type == null) return null;
-        switch (type) {
-            default: return null;
-            case MESSENGER: return Messenger.class;
-            case MMS: return Mms.class;
-            case PHONE: return Pstn.class;
-            case SIP: return Sip.class;
-            case SMS: return Sms.class;
-            case VBC: return Vbc.class;
-            case VIBER: return Viber.class;
-            case WEBSOCKET: return Websocket.class;
-            case WHATSAPP: return Whatsapp.class;
-            case WHATSAPP_VOICE: return WhatsappVoice.class;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

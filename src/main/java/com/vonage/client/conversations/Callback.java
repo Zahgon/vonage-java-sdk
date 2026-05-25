@@ -25,181 +25,189 @@ import java.util.UUID;
  * Callback properties for a {@link Conversation}.
  */
 public final class Callback extends JsonableBaseObject {
-	private URI url;
-	private String eventMask;
-	private Params params;
-	private HttpMethod method;
 
-	Callback() {}
+    private URI url;
 
-	Callback(Builder builder) {
-		url = builder.url;
-		if ((eventMask = builder.eventMask) != null && (eventMask.length() > 200 || eventMask.trim().isEmpty())) {
-			throw new IllegalArgumentException("Event mask must be between 1 and 200 characters");
-		}
-		if ((method = builder.method) != null && !(method == HttpMethod.POST || method == HttpMethod.GET)) {
-			throw new IllegalArgumentException("Callback HTTP method must be either POST or GET, not "+method);
-		}
-		params = builder.params;
-	}
+    private String eventMask;
 
-	/**
-	 * Event URL for the callback.
-	 * 
-	 * @return The callback URL, or {@code null} if unspecified.
-	 */
-	@JsonProperty("url")
-	public URI getUrl() {
-		return url;
-	}
+    private Params params;
 
-	@JsonProperty("event_mask")
-	public String getEventMask() {
-		return eventMask;
-	}
+    private HttpMethod method;
 
-	/**
-	 * Additional parameters.
-	 * 
-	 * @return The callback parameters, or {@code null} if unspecified.
-	 */
-	@JsonProperty("params")
-	public Params getParams() {
-		return params;
-	}
+    Callback() {
+    }
 
-	/**
-	 * Method to use for the callback, either {@linkplain HttpMethod#GET} or {@linkplain HttpMethod#POST}.
-	 * 
-	 * @return The HTTP method as an enum, or {@code null} if unspecified.
-	 */
-	@JsonProperty("method")
-	public HttpMethod getMethod() {
-		return method;
-	}
+    Callback(Builder builder) {
+        url = builder.url;
+        if ((eventMask = builder.eventMask) != null && (eventMask.length() > 200 || eventMask.trim().isEmpty())) {
+            throw new IllegalArgumentException("Event mask must be between 1 and 200 characters");
+        }
+        if ((method = builder.method) != null && !(method == HttpMethod.POST || method == HttpMethod.GET)) {
+            throw new IllegalArgumentException("Callback HTTP method must be either POST or GET, not " + method);
+        }
+        params = builder.params;
+    }
 
-	public static class Params extends JsonableBaseObject {
-		private UUID applicationId;
-		private URI nccoUrl;
+    /**
+     * Event URL for the callback.
+     *
+     * @return The callback URL, or {@code null} if unspecified.
+     */
+    @JsonProperty("url")
+    public URI getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		protected Params() {}
+    @JsonProperty("event_mask")
+    public String getEventMask() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Vonage Application ID.
-		 *
-		 * @return The application ID, or {@code null} if unspecified.
-		 */
-		@JsonProperty("applicationId")
-		public UUID getApplicationId() {
-			return applicationId;
-		}
+    /**
+     * Additional parameters.
+     *
+     * @return The callback parameters, or {@code null} if unspecified.
+     */
+    @JsonProperty("params")
+    public Params getParams() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Call Control Object URL to use for the callback.
-		 *
-		 * @return The NCCO URL, or {@code null} if unspecified.
-		 */
-		@JsonProperty("ncco_url")
-		public URI getNccoUrl() {
-			return nccoUrl;
-		}
-	}
+    /**
+     * Method to use for the callback, either {@linkplain HttpMethod#GET} or {@linkplain HttpMethod#POST}.
+     *
+     * @return The HTTP method as an enum, or {@code null} if unspecified.
+     */
+    @JsonProperty("method")
+    public HttpMethod getMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static class Params extends JsonableBaseObject {
 
-	/**
-	 * Builder for creating Callback settings. All parameters are optional.
-	 */
-	public static final class Builder {
-		private URI url;
-		private String eventMask;
-		private HttpMethod method;
-		private Params params;
+        private UUID applicationId;
 
-		private Builder() {}
+        private URI nccoUrl;
 
-		private Params initParams() {
-			if (params == null) {
-				params = new Params();
-			}
-			return params;
-		}
+        protected Params() {
+        }
 
-		/**
-		 * Event URL for the callback.
-		 *
-		 * @param url The callback URL as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder url(String url) {
-			this.url = URI.create(url);
-			return this;
-		}
+        /**
+         * Vonage Application ID.
+         *
+         * @return The application ID, or {@code null} if unspecified.
+         */
+        @JsonProperty("applicationId")
+        public UUID getApplicationId() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Callback event mask.
-		 *
-		 * @param eventMask The event mask as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder eventMask(String eventMask) {
-			this.eventMask = eventMask;
-			return this;
-		}
+        /**
+         * Call Control Object URL to use for the callback.
+         *
+         * @return The NCCO URL, or {@code null} if unspecified.
+         */
+        @JsonProperty("ncco_url")
+        public URI getNccoUrl() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		/**
-		 * HTTP method to use for the callback.
-		 * Must be either {@linkplain HttpMethod#GET} or {@linkplain HttpMethod#POST}.
-		 *
-		 * @param method The HTTP method as an enum, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder method(HttpMethod method) {
-			this.method = method;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Vonage Application ID.
-		 *
-		 * @param applicationId The application ID as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder applicationId(String applicationId) {
-			initParams().applicationId = UUID.fromString(applicationId);
-			return this;
-		}
+    /**
+     * Builder for creating Callback settings. All parameters are optional.
+     */
+    public static final class Builder {
 
-		/**
-		 * Call Control Object URL to use for the callback.
-		 *
-		 * @param nccoUrl The NCCO URL as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder nccoUrl(String nccoUrl) {
-			initParams().nccoUrl = URI.create(nccoUrl);
-			return this;
-		}
+        private URI url;
 
-		/**
-		 * Builds the {@linkplain Callback}.
-		 *
-		 * @return An instance of Callback, populated with all fields from this builder.
-		 */
-		public Callback build() {
-			return new Callback(this);
-		}
-	}
+        private String eventMask;
+
+        private HttpMethod method;
+
+        private Params params;
+
+        private Builder() {
+        }
+
+        private Params initParams() {
+            if (params == null) {
+                params = new Params();
+            }
+            return params;
+        }
+
+        /**
+         * Event URL for the callback.
+         *
+         * @param url The callback URL as a string.
+         *
+         * @return This builder.
+         */
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Callback event mask.
+         *
+         * @param eventMask The event mask as a string.
+         *
+         * @return This builder.
+         */
+        public Builder eventMask(String eventMask) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * HTTP method to use for the callback.
+         * Must be either {@linkplain HttpMethod#GET} or {@linkplain HttpMethod#POST}.
+         *
+         * @param method The HTTP method as an enum, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder method(HttpMethod method) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Vonage Application ID.
+         *
+         * @param applicationId The application ID as a string.
+         *
+         * @return This builder.
+         */
+        public Builder applicationId(String applicationId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Call Control Object URL to use for the callback.
+         *
+         * @param nccoUrl The NCCO URL as a string.
+         *
+         * @return This builder.
+         */
+        public Builder nccoUrl(String nccoUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain Callback}.
+         *
+         * @return An instance of Callback, populated with all fields from this builder.
+         */
+        public Callback build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

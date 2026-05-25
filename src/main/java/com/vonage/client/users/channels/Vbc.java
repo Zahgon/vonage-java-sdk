@@ -23,26 +23,28 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, visible = true)
 public class Vbc extends Channel {
-	private String extension;
 
-	protected Vbc() {}
+    private String extension;
 
-	/**
-	 * Creates a new VBC channel.
-	 *
-	 * @param extension The VBC extension number.
-	 */
-	public Vbc(int extension) {
-		this.extension = String.valueOf(extension);
-	}
+    protected Vbc() {
+    }
 
-	/**
-	 * VBC extension.
-	 * 
-	 * @return The extension as a string.
-	 */
-	@JsonProperty("extension")
-	public String getExtension() {
-		return extension;
-	}
+    /**
+     * Creates a new VBC channel.
+     *
+     * @param extension The VBC extension number.
+     */
+    public Vbc(int extension) {
+        this.extension = String.valueOf(extension);
+    }
+
+    /**
+     * VBC extension.
+     *
+     * @return The extension as a string.
+     */
+    @JsonProperty("extension")
+    public String getExtension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

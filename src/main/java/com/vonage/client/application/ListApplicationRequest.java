@@ -28,12 +28,12 @@ public class ListApplicationRequest extends HalFilterRequest {
 
     @Override
     public Integer getPage() {
-        return super.getPage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getPageSize() {
-        return super.getPageSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,21 +42,22 @@ public class ListApplicationRequest extends HalFilterRequest {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends HalFilterRequest.Builder<ListApplicationRequest, Builder> {
 
-        private Builder() {}
+        private Builder() {
+        }
 
         @Override
         public Builder page(int page) {
-            return super.page(page);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder pageSize(int pageSize) {
-            return super.pageSize(pageSize);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -65,7 +66,7 @@ public class ListApplicationRequest extends HalFilterRequest {
          * @return A new {@link ListApplicationRequest} from the stored configuration.
          */
         public ListApplicationRequest build() {
-            return new ListApplicationRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

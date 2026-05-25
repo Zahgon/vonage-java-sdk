@@ -22,165 +22,156 @@ import com.vonage.client.common.E164;
  * Defines workflow properties for sending a verification code to a user via SMS.
  */
 public final class SmsWorkflow extends AbstractNumberWorkflow {
-	final String appHash, contentId, entityId;
 
-	SmsWorkflow(Builder builder) {
-		super(builder);
-		if ((this.appHash = builder.appHash) != null && appHash.length() != 11) {
-			throw new IllegalArgumentException("Android app hash must be 11 characters.");
-		}
-		if ((this.contentId = builder.contentId) != null && (contentId.isEmpty() || contentId.length() > 20)) {
-			throw new IllegalArgumentException("content_id must be between 1 and 20 characters long.");
-		}
-		if ((this.entityId = builder.entityId) != null && (entityId.isEmpty() || entityId.length() > 20)) {
-			throw new IllegalArgumentException("entity_id must be between 1 and 20 characters long.");
-		}
-	}
+    final String appHash, contentId, entityId;
 
-	/**
-	 * Constructs a new SMS verification workflow.
-	 *
-	 * @param to The number to send the message to, in E.164 format.
-	 */
-	public SmsWorkflow(String to) {
-		this(builder(to));
-	}
+    SmsWorkflow(Builder builder) {
+        super(builder);
+        if ((this.appHash = builder.appHash) != null && appHash.length() != 11) {
+            throw new IllegalArgumentException("Android app hash must be 11 characters.");
+        }
+        if ((this.contentId = builder.contentId) != null && (contentId.isEmpty() || contentId.length() > 20)) {
+            throw new IllegalArgumentException("content_id must be between 1 and 20 characters long.");
+        }
+        if ((this.entityId = builder.entityId) != null && (entityId.isEmpty() || entityId.length() > 20)) {
+            throw new IllegalArgumentException("entity_id must be between 1 and 20 characters long.");
+        }
+    }
 
-	@Override
-	protected String validateFrom(String from) {
-		if ((from = super.validateFrom(from)) == null) {
-			return null;
-		}
-		else if (from.length() > 11) {
-			return new E164(from).toString();
-		}
-		else {
-			return from;
-		}
-	}
+    /**
+     * Constructs a new SMS verification workflow.
+     *
+     * @param to The number to send the message to, in E.164 format.
+     */
+    public SmsWorkflow(String to) {
+        this(builder(to));
+    }
 
-	/**
-	 * Android Application Hash Key for automatic code detection on a user's device.
-	 *
-	 * @return The Android application hash key (11 characters in length), or {@code null} if not set.
-	 */
-	@JsonProperty("app_hash")
-	public String getAppHash() {
-		return appHash;
-	}
+    @Override
+    protected String validateFrom(String from) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The number or sender ID the message will be sent from.
-	 *
-	 * @return The sender phone number or sender ID, or {@code null} if unspecified.
-	 *
-	 * @since 8.1.0
-	 */
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    /**
+     * Android Application Hash Key for automatic code detection on a user's device.
+     *
+     * @return The Android application hash key (11 characters in length), or {@code null} if not set.
+     */
+    @JsonProperty("app_hash")
+    public String getAppHash() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Optional value corresponding to a TemplateID for SMS delivery using Indian Carriers.
-	 *
-	 * @return The content ID, or {@code null} if unspecified.
-	 *
-	 * @since 8.2.0
-	 */
-	@JsonProperty("content_id")
-	public String getContentId() {
-		return contentId;
-	}
+    /**
+     * The number or sender ID the message will be sent from.
+     *
+     * @return The sender phone number or sender ID, or {@code null} if unspecified.
+     *
+     * @since 8.1.0
+     */
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Optional PEID required for SMS delivery using Indian Carriers.
-	 *
-	 * @return The entity ID, or {@code null} if unspecified.
-	 *
-	 * @since 8.2.0
-	 */
-	@JsonProperty("entity_id")
-	public String getEntityId() {
-		return entityId;
-	}
+    /**
+     * Optional value corresponding to a TemplateID for SMS delivery using Indian Carriers.
+     *
+     * @return The content ID, or {@code null} if unspecified.
+     *
+     * @since 8.2.0
+     */
+    @JsonProperty("content_id")
+    public String getContentId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entrypoint for constructing an instance of this class.
-	 *
-	 * @param to (REQUIRED) The destination phone number in E.164 format.
-	 *
-	 * @return A new Builder.
-	 *
-	 * @since 8.2.0
-	 */
-	public static Builder builder(String to) {
-		return new Builder(to);
-	}
+    /**
+     * Optional PEID required for SMS delivery using Indian Carriers.
+     *
+     * @return The entity ID, or {@code null} if unspecified.
+     *
+     * @since 8.2.0
+     */
+    @JsonProperty("entity_id")
+    public String getEntityId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder class for an SMS workflow.
-	 *
-	 * @since 8.2.0
-	 */
-	public static final class Builder extends AbstractNumberWorkflow.Builder<SmsWorkflow, Builder> {
-		private String from, appHash, contentId, entityId;
+    /**
+     * Entrypoint for constructing an instance of this class.
+     *
+     * @param to (REQUIRED) The destination phone number in E.164 format.
+     *
+     * @return A new Builder.
+     *
+     * @since 8.2.0
+     */
+    public static Builder builder(String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private Builder(String to) {
-			super(Channel.SMS, to);
-		}
+    /**
+     * Builder class for an SMS workflow.
+     *
+     * @since 8.2.0
+     */
+    public static final class Builder extends AbstractNumberWorkflow.Builder<SmsWorkflow, Builder> {
 
-		/**
-		 * (OPTIONAL) The number or ID to send the SMS from.
-		 *
-		 * @param from The sender number in E.164 format, or an alphanumeric ID (50 characters max).
-		 *
-		 * @return This builder.
-		 */
-		@Override
-		public Builder from(String from) {
-			return super.from(from);
-		}
+        private String from, appHash, contentId, entityId;
 
-		/**
-		 * (OPTIONAL) Android Application Hash Key for automatic code detection on a user's device.
-		 *
-		 * @param appHash The 11 character Android app hash.
-		 *
-		 * @return This builder.
-		 */
-		public Builder appHash(String appHash) {
-			this.appHash = appHash;
-			return this;
-		}
+        private Builder(String to) {
+            super(Channel.SMS, to);
+        }
 
-		/**
-		 * (OPTIONAL) The TemplateID for SMS delivery using Indian Carriers.
-		 *
-		 * @param contentId The template ID (maximum 20 characters).
-		 *
-		 * @return This builder.
-		 */
-		public Builder contentId(String contentId) {
-			this.contentId = contentId;
-			return this;
-		}
+        /**
+         * (OPTIONAL) The number or ID to send the SMS from.
+         *
+         * @param from The sender number in E.164 format, or an alphanumeric ID (50 characters max).
+         *
+         * @return This builder.
+         */
+        @Override
+        public Builder from(String from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL) PEID field required for SMS delivery using Indian Carriers.
-		 *
-		 * @param entityId The PEID (maximum 20 characters).
-		 *
-		 * @return This builder.
-		 */
-		public Builder entityId(String entityId) {
-			this.entityId = entityId;
-			return this;
-		}
+        /**
+         * (OPTIONAL) Android Application Hash Key for automatic code detection on a user's device.
+         *
+         * @param appHash The 11 character Android app hash.
+         *
+         * @return This builder.
+         */
+        public Builder appHash(String appHash) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public SmsWorkflow build() {
-			return new SmsWorkflow(this);
-		}
-	}
+        /**
+         * (OPTIONAL) The TemplateID for SMS delivery using Indian Carriers.
+         *
+         * @param contentId The template ID (maximum 20 characters).
+         *
+         * @return This builder.
+         */
+        public Builder contentId(String contentId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) PEID field required for SMS delivery using Indian Carriers.
+         *
+         * @param entityId The PEID (maximum 20 characters).
+         *
+         * @return This builder.
+         */
+        public Builder entityId(String entityId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public SmsWorkflow build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

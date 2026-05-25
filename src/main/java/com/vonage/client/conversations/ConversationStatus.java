@@ -23,25 +23,24 @@ import com.vonage.client.Jsonable;
  * Represents the status of a {@linkplain Conversation}.
  */
 public enum ConversationStatus {
-	ACTIVE,
-	INACTIVE,
-	DELETED;
 
-	/**
-	 * Convert a string to a ConversationStatus enum.
-	 *
-	 * @param name The string to convert.
-	 *
-	 * @return The ConversationStatus enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static ConversationStatus fromString(String name) {
-		return Jsonable.fromString(name, ConversationStatus.class);
-	}
+    ACTIVE, INACTIVE, DELETED;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}	
+    /**
+     * Convert a string to a ConversationStatus enum.
+     *
+     * @param name The string to convert.
+     *
+     * @return The ConversationStatus enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static ConversationStatus fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

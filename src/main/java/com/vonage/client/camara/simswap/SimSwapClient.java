@@ -37,7 +37,9 @@ import java.time.Instant;
  */
 @Deprecated
 public class SimSwapClient extends NetworkApiClient {
+
     final RestEndpoint<SimSwapRequest, CheckSimSwapResponse> check;
+
     final RestEndpoint<SimSwapRequest, SimSwapDateResponse> retrieveDate;
 
     /**
@@ -47,21 +49,16 @@ public class SimSwapClient extends NetworkApiClient {
      */
     public SimSwapClient(HttpWrapper wrapper) {
         super(wrapper);
-
         @SuppressWarnings("unchecked")
         class Endpoint<R> extends DynamicEndpoint<SimSwapRequest, R> {
+
             Endpoint(String path, FraudPreventionDetectionScope scope, R... type) {
-                super(DynamicEndpoint.<SimSwapRequest, R> builder(type)
-                        .authMethod(NetworkAuthMethod.class)
-                        .responseExceptionType(CamaraResponseException.class)
-                        .requestMethod(HttpMethod.POST).wrapper(wrapper).pathGetter((de, req) -> {
-                            setNetworkAuth(new BackendAuthRequest(req.getPhoneNumber(), scope));
-                            return getCamaraBaseUri() + "sim-swap/v040/" + path;
-                        })
-                );
+                super(DynamicEndpoint.<SimSwapRequest, R>builder(type).authMethod(NetworkAuthMethod.class).responseExceptionType(CamaraResponseException.class).requestMethod(HttpMethod.POST).wrapper(wrapper).pathGetter((de, req) -> {
+                    setNetworkAuth(new BackendAuthRequest(req.getPhoneNumber(), scope));
+                    return getCamaraBaseUri() + "sim-swap/v040/" + path;
+                }));
             }
         }
-
         check = new Endpoint<>("check", CHECK_SIM_SWAP);
         retrieveDate = new Endpoint<>("retrieve-date", RETRIEVE_SIM_SWAP_DATE);
     }
@@ -89,7 +86,7 @@ public class SimSwapClient extends NetworkApiClient {
      * </ul>
      */
     public boolean checkSimSwap(String phoneNumber) {
-        return checkSimSwap(new SimSwapRequest(phoneNumber));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +108,7 @@ public class SimSwapClient extends NetworkApiClient {
      * </ul>
      */
     public boolean checkSimSwap(String phoneNumber, int maxAgeHours) {
-        return checkSimSwap(new SimSwapRequest(phoneNumber, maxAgeHours));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,16 +119,16 @@ public class SimSwapClient extends NetworkApiClient {
      * @return Time of the latest SIM swap performed, or {@code null} if unknown / not applicable.
      *
      * @throws CamaraResponseException If the request was unsuccessful. This could be for the following reasons:
-	 * <ul>
+     * <ul>
      *     <li><b>400</b>: Invalid request arguments.</li>
      *     <li><b>401</b>: Request not authenticated due to missing, invalid, or expired credentials.</li>
      *     <li><b>403</b>: Client does not have sufficient permissions to perform this action.</li>
      *     <li><b>404</b>: SIM Swap can't be checked because the phone number is unknown.</li>
-	 *     <li><b>409</b>: Another request is created for the same MSISDN.</li>
-	 *     <li><b>502</b>: Bad gateway.</li>
-	 * </ul>
+     *     <li><b>409</b>: Another request is created for the same MSISDN.</li>
+     *     <li><b>502</b>: Bad gateway.</li>
+     * </ul>
      */
     public Instant retrieveSimSwapDate(String phoneNumber) {
-        return retrieveDate.execute(new SimSwapRequest(phoneNumber)).getLatestSimChange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

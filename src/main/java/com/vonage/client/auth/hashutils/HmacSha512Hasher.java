@@ -30,18 +30,14 @@ class HmacSha512Hasher extends AbstractHasher {
      *
      * @param input string which is going to be encoded into HMAC SHA-512 format.
      * @param secretKey The key used for initialization of the algorithm.
-
+     *
      * @return  HMAC SHA-512 representation of the input string.
      *
      * @throws NoSuchAlgorithmException if the HMAC SHA-512 algorithm is not available.
      */
     @Override
     String calculate(String input, String secretKey) throws NoSuchAlgorithmException, InvalidKeyException {
-        Mac sha512HMAC = Mac.getInstance("HmacSHA512");
-        SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(ENCODING), "HmacSHA512");
-        sha512HMAC.init(keySpec);
-        byte[] digest = sha512HMAC.doFinal(input.getBytes(ENCODING));
-        return buildHexString(digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +45,7 @@ class HmacSha512Hasher extends AbstractHasher {
      * Secret key that is supplied here is the input itself.
      *
      * @param input string which is going to be encoded into HMAC SHA-512 format.
-
+     *
      * @return HMAC SHA-512 representation of the input string.
      *
      * @throws NoSuchAlgorithmException if the HMAC SHA-512 algorithm is not available.
@@ -57,6 +53,6 @@ class HmacSha512Hasher extends AbstractHasher {
      */
     @Override
     String calculate(String input) throws NoSuchAlgorithmException, InvalidKeyException {
-        return calculate(input, input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

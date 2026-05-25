@@ -25,56 +25,57 @@ import java.util.Objects;
  * @since 8.11.0
  */
 public final class WhatsappReactionRequest extends WhatsappRequest {
-	final Reaction reaction;
 
-	WhatsappReactionRequest(Builder builder) {
-		super(builder, MessageType.REACTION);
-		reaction = Objects.requireNonNull(builder.reaction, "Reaction is required.");
-		if (getContext() == null) {
-			throw new IllegalStateException("Context message ID is required.");
-		}
-	}
+    final Reaction reaction;
 
-	@JsonProperty("reaction")
-	public Reaction getReaction() {
-		return reaction;
-	}
+    WhatsappReactionRequest(Builder builder) {
+        super(builder, MessageType.REACTION);
+        reaction = Objects.requireNonNull(builder.reaction, "Reaction is required.");
+        if (getContext() == null) {
+            throw new IllegalStateException("Context message ID is required.");
+        }
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    @JsonProperty("reaction")
+    public Reaction getReaction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappReactionRequest, Builder> {
-		private Reaction reaction;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappReactionRequest, Builder> {
 
-		/**
-		 * (REQUIRED unless {@linkplain #unreact()} is called)
-		 * Set the reaction to the message. This must be a single emoji character in UTF-8 encoding.
-		 *
-		 * @param emoji The emoji character to use as a string.
-		 * @return This builder.
-		 */
-		public Builder reaction(String emoji) {
-			reaction = new Reaction(emoji);
-			return this;
-		}
+        private Reaction reaction;
 
-		/**
-		 * (REQUIRED unless {@linkplain #reaction(String)} is called)
-		 * Unreact to the message.
-		 *
-		 * @return This builder.
-		 */
-		public Builder unreact() {
-			reaction = new Reaction();
-			return this;
-		}
+        Builder() {
+        }
 
-		@Override
-		public WhatsappReactionRequest build() {
-			return new WhatsappReactionRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED unless {@linkplain #unreact()} is called)
+         * Set the reaction to the message. This must be a single emoji character in UTF-8 encoding.
+         *
+         * @param emoji The emoji character to use as a string.
+         * @return This builder.
+         */
+        public Builder reaction(String emoji) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED unless {@linkplain #reaction(String)} is called)
+         * Unreact to the message.
+         *
+         * @return This builder.
+         */
+        public Builder unreact() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappReactionRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -23,12 +23,18 @@ import com.vonage.client.Jsonable;
  * Enum representing call modification actions.
  */
 enum ModifyCallAction {
-    HANGUP, MUTE, UNMUTE, EARMUFF, UNEARMUFF, TRANSFER;
+
+    HANGUP,
+    MUTE,
+    UNMUTE,
+    EARMUFF,
+    UNEARMUFF,
+    TRANSFER;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,6 +46,6 @@ enum ModifyCallAction {
      */
     @JsonCreator
     public static ModifyCallAction fromString(String name) {
-        return Jsonable.fromString(name, ModifyCallAction.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

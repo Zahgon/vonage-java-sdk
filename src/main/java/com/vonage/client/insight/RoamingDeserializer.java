@@ -34,29 +34,6 @@ class RoamingDeserializer extends StdDeserializer<RoamingDetails> {
 
     @Override
     public RoamingDetails deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        JsonNode node = p.getCodec().readTree(p);
-        RoamingStatus status = RoamingStatus.UNKNOWN;
-        String roamingCountryCode = null;
-        String roamingNetworkCode = null;
-        String roamingNetworkName = null;
-        if (node.getNodeType() == JsonNodeType.STRING) {
-            status = RoamingStatus.fromString(node.asText());
-        }
-        else if (node.getNodeType() == JsonNodeType.OBJECT) {
-            status = RoamingStatus.fromString(node.get("status").asText());
-            JsonNode rcc = node.get("roaming_country_code");
-            if (rcc != null) {
-                roamingCountryCode = rcc.asText();
-            }
-            JsonNode rnc = node.get("roaming_network_code");
-            if (rnc != null) {
-                roamingNetworkCode = rnc.asText();
-            }
-            JsonNode rnn = node.get("roaming_network_name");
-            if (rnn != null) {
-                roamingNetworkName = rnn.asText();
-            }
-        }
-        return new RoamingDetails(status, roamingCountryCode, roamingNetworkCode, roamingNetworkName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

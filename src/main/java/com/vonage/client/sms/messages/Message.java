@@ -22,17 +22,22 @@ import java.util.Map;
  * Represents the details common to any message that is to be submitted to the Vonage SMS API.
  */
 public abstract class Message extends AbstractQueryParamsRequest {
+
     private final MessageType type;
+
     private final String from, to;
+
     private boolean statusReportRequired;
+
     private MessageClass messageClass;
+
     private Long timeToLive;
+
     private String clientReference, callbackUrl, entityId, contentId;
+
     private Boolean trustedNumber;
 
-    protected Message(final MessageType type,
-                      final String from,
-                      final String to) {
+    protected Message(final MessageType type, final String from, final String to) {
         this(type, from, to, false);
     }
 
@@ -49,10 +54,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param to   the phone number of the handset you wish to send the message to.
      * @param statusReportRequired flag to enable status updates about the delivery of this message.
      */
-    protected Message(final MessageType type,
-                      final String from,
-                      final String to,
-                      final boolean statusReportRequired) {
+    protected Message(final MessageType type, final String from, final String to, final boolean statusReportRequired) {
         this.type = type;
         this.from = from;
         this.to = to;
@@ -66,7 +68,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The message type as an enum.
      */
     public MessageType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +79,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The message sender ID or number as a string.
      */
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +88,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The recipient phone number as a string, in E.164 format.
      */
     public String getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +98,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The client reference as a string, or {@code null} if unspecified.
      */
     public String getClientReference() {
-        return clientReference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,10 +108,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @throws IllegalArgumentException if the client reference is longer than 40 characters.
      */
     public void setClientReference(String clientReference) {
-        if (clientReference.length() > 40) {
-            throw new IllegalArgumentException("Client reference must be 40 characters or less.");
-        }
-        this.clientReference = clientReference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +117,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The message class as an enum.
      */
     public MessageClass getMessageClass() {
-        return messageClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +126,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param messageClass The message class as an enum.
      */
     public void setMessageClass(MessageClass messageClass) {
-        this.messageClass = messageClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +137,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The message TTL in milliseconds, or {@code null} if unspecified (the default).
      */
     public Long getTimeToLive() {
-        return timeToLive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +148,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param timeToLive The message TTL in milliseconds.
      */
     public void setTimeToLive(Long timeToLive) {
-        this.timeToLive = timeToLive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +158,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The callback URL as a string, or {@code null} if unspecified (the default).
      */
     public String getCallbackUrl() {
-        return callbackUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +168,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param callbackUrl The callback URL to send the delivery receipt to for this message.
      */
     public void setCallbackUrl(String callbackUrl) {
-        this.callbackUrl = callbackUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +177,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The entity ID as a string, or {@code null} if unspecified.
      */
     public String getEntityId() {
-        return entityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +186,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param entityId The entity ID as a string.
      */
     public void setEntityId(String entityId) {
-        this.entityId = entityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +195,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return The content ID as a string, or {@code null} if unspecified.
      */
     public String getContentId() {
-        return contentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,7 +204,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param contentId The content ID as a string.
      */
     public void setContentId(String contentId) {
-        this.contentId = contentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +213,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return {@code true} if a delivery receipt should be requested, {@code false} otherwise.
      */
     public boolean getStatusReportRequired() {
-        return statusReportRequired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +224,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param statusReportRequired {@code true} if status reports are desired, {@code false} otherwise.
      */
     public void setStatusReportRequired(boolean statusReportRequired) {
-        this.statusReportRequired = statusReportRequired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +233,7 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @return {@code true} if from a trusted number, {@code false} if not, or {@code null} if unspecified.
      */
     public Boolean getTrustedNumber() {
-        return trustedNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,30 +243,11 @@ public abstract class Message extends AbstractQueryParamsRequest {
      * @param trustedNumber {@code true} if from a trusted number, {@code false} if not, or {@code null} to omit.
      */
     public void setTrustedNumber(Boolean trustedNumber) {
-        this.trustedNumber = trustedNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("from", from);
-        conditionalAdd("to", to);
-        conditionalAdd("type", type);
-        if (getStatusReportRequired()) {
-            conditionalAdd("status-report-req", "1");
-        }
-        conditionalAdd("client-ref", clientReference);
-        conditionalAdd("ttl", timeToLive);
-        conditionalAdd("callback", callbackUrl);
-        if (messageClass != null) {
-            conditionalAdd("message-class", messageClass.getMessageClass());
-        }
-        conditionalAdd("entity-id", entityId);
-        conditionalAdd("content-id", contentId);
-        if (trustedNumber != null) {
-            conditionalAdd("trusted-number", trustedNumber ? "true" : "false");
-        }
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

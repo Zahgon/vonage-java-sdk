@@ -24,7 +24,9 @@ import java.net.URI;
  * @since 8.12.0
  */
 public final class NetworkApis extends Capability {
+
     private URI redirectUri;
+
     private String networkApplicationId;
 
     private NetworkApis() {
@@ -38,7 +40,7 @@ public final class NetworkApis extends Capability {
 
     @Override
     public Type getType() {
-        return Type.NETWORK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +50,7 @@ public final class NetworkApis extends Capability {
      */
     @JsonProperty("redirect_uri")
     public URI getRedirectUri() {
-        return redirectUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +60,7 @@ public final class NetworkApis extends Capability {
      */
     @JsonProperty("network_application_id")
     public String getNetworkApplicationId() {
-        return networkApplicationId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,14 +69,17 @@ public final class NetworkApis extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends Capability.Builder<NetworkApis, Builder> {
+
         private URI redirectUri;
+
         private String networkApplicationId;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Sets the Redirect URL.
@@ -83,7 +88,7 @@ public final class NetworkApis extends Capability {
          * @return This builder.
          */
         public Builder redirectUri(String redirectUri) {
-            return redirectUri(URI.create(redirectUri));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -93,8 +98,7 @@ public final class NetworkApis extends Capability {
          * @return This builder.
          */
         public Builder redirectUri(URI redirectUri) {
-            this.redirectUri = redirectUri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -104,8 +108,7 @@ public final class NetworkApis extends Capability {
          * @return This builder.
          */
         public Builder networkApplicationId(String networkApplicationId) {
-            this.networkApplicationId = networkApplicationId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -115,7 +118,7 @@ public final class NetworkApis extends Capability {
          */
         @Override
         public NetworkApis build() {
-            return new NetworkApis(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

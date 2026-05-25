@@ -33,17 +33,29 @@ import java.util.function.Function;
  * VonageClient#getVoiceClient()}.
  */
 public class VoiceClient {
+
     final RestEndpoint<Call, CallEvent> createCall;
+
     final RestEndpoint<String, CallInfo> getCall;
+
     final RestEndpoint<CallsFilter, CallInfoPage> listCalls;
+
     final RestEndpoint<ModifyCallPayload, Void> modifyCall;
+
     final RestEndpoint<StreamPayload, StreamResponse> startStream;
+
     final RestEndpoint<String, StreamResponse> stopStream;
+
     final RestEndpoint<TalkPayload, TalkResponse> startTalk;
+
     final RestEndpoint<String, TalkResponse> stopTalk;
+
     final RestEndpoint<DtmfPayload, DtmfResponse> sendDtmf;
+
     final RestEndpoint<AddDtmfListenerRequest, Void> addDtmfListener;
+
     final RestEndpoint<String, Void> removeDtmfListener;
+
     final RestEndpoint<String, byte[]> downloadRecording;
 
     /**
@@ -52,24 +64,20 @@ public class VoiceClient {
      * @param wrapper (required) shared HTTP wrapper object used for making REST calls.
      */
     public VoiceClient(HttpWrapper wrapper) {
-
         @SuppressWarnings("unchecked")
         class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(Function<T, String> pathGetter, HttpMethod method, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type).authMethod(JWTAuthMethod.class)
-                        .responseExceptionType(VoiceResponseException.class)
-                        .requestMethod(method).wrapper(wrapper).pathGetter((de, req) -> {
-                            String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/v1";
-                            String path = pathGetter.apply(req);
-                            if (method == HttpMethod.GET && path.startsWith("http")) {
-                                return path;
-                            }
-                            return base + "/calls" + (path.isEmpty() ? "" : "/" + path);
-                        })
-                );
+                super(DynamicEndpoint.<T, R>builder(type).authMethod(JWTAuthMethod.class).responseExceptionType(VoiceResponseException.class).requestMethod(method).wrapper(wrapper).pathGetter((de, req) -> {
+                    String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/v1";
+                    String path = pathGetter.apply(req);
+                    if (method == HttpMethod.GET && path.startsWith("http")) {
+                        return path;
+                    }
+                    return base + "/calls" + (path.isEmpty() ? "" : "/" + path);
+                }));
             }
         }
-
         createCall = new Endpoint<>(req -> "", HttpMethod.POST);
         getCall = new Endpoint<>(Function.identity(), HttpMethod.GET);
         listCalls = new Endpoint<>(req -> "", HttpMethod.GET);
@@ -107,7 +115,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public CallEvent createCall(Call callRequest) throws VonageResponseParseException, VonageClientException {
-        return createCall.execute(callRequest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +128,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public CallInfoPage listCalls() throws VonageResponseParseException, VonageClientException {
-        return listCalls(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +143,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public CallInfoPage listCalls(CallsFilter filter) throws VonageResponseParseException, VonageClientException {
-        return listCalls.execute(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +158,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public CallInfo getCallDetails(String uuid) throws VonageResponseParseException, VonageClientException {
-        return getCall.execute(validateUuid(uuid));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +176,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public DtmfResponse sendDtmf(String uuid, String digits) throws VonageResponseParseException, VonageClientException {
-        return sendDtmf.execute(new DtmfPayload(digits, validateUuid(uuid)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void modifyCall(String callId, ModifyCallAction action) throws VoiceResponseException {
@@ -186,7 +194,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void earmuffCall(String callId) throws VoiceResponseException {
-        modifyCall(callId, ModifyCallAction.EARMUFF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,7 +208,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void unearmuffCall(String callId) throws VoiceResponseException {
-        modifyCall(callId, ModifyCallAction.UNEARMUFF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +221,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void muteCall(String callId) throws VoiceResponseException {
-        modifyCall(callId, ModifyCallAction.MUTE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,7 +234,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void unmuteCall(String callId) throws VoiceResponseException {
-        modifyCall(callId, ModifyCallAction.UNMUTE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,7 +247,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void terminateCall(String callId) throws VoiceResponseException {
-        modifyCall(callId, ModifyCallAction.HANGUP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,7 +261,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public void transferCall(String uuid, String nccoUrl) throws VonageResponseParseException, VonageClientException {
-        modifyCall.execute(new TransferCallPayload(validateUrl(nccoUrl), validateUuid(uuid)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +275,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public void transferCall(String uuid, Ncco ncco) throws VonageResponseParseException, VonageClientException {
-        modifyCall.execute(new TransferCallPayload(ncco, validateUuid(uuid)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,7 +293,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public StreamResponse startStream(String uuid, String streamUrl, int loop) throws VonageResponseParseException, VonageClientException {
-        return startStream(uuid, StreamPayload.builder().streamUrl(validateUrl(streamUrl)).loop(loop).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,10 +314,7 @@ public class VoiceClient {
      * @since 7.3.0
      */
     public StreamResponse startStream(String uuid, String streamUrl, int loop, double level) throws VonageResponseParseException, VonageClientException {
-        return startStream(uuid, StreamPayload.builder()
-                .streamUrl(validateUrl(streamUrl))
-                .loop(loop).level(level).build()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,8 +332,7 @@ public class VoiceClient {
      * @since 8.19.0
      */
     public StreamResponse startStream(String uuid, StreamPayload properties) throws VonageResponseParseException, VonageClientException {
-        Objects.requireNonNull(properties, "StreamPayload is required").setUuid(validateUuid(uuid));
-        return startStream.execute(properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,7 +348,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public StreamResponse startStream(String uuid, String streamUrl) throws VonageResponseParseException, VonageClientException {
-        return startStream(uuid, StreamPayload.builder().streamUrl(validateUrl(streamUrl)).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +363,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public StreamResponse stopStream(String uuid) throws VonageResponseParseException, VonageClientException {
-        return stopStream.execute(validateUuid(uuid));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,8 +381,7 @@ public class VoiceClient {
      * @since 7.3.0
      */
     public TalkResponse startTalk(String uuid, TalkPayload properties) {
-        Objects.requireNonNull(properties, "TalkPayload is required").setUuid(validateUuid(uuid));
-        return startTalk.execute(properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,7 +399,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse startTalk(String uuid, String text) throws VonageResponseParseException, VonageClientException {
-        return startTalk(uuid, TalkPayload.builder(text).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,7 +417,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse startTalk(String uuid, String text, TextToSpeechLanguage language) throws VonageResponseParseException, VonageClientException {
-        return startTalk(uuid, TalkPayload.builder(text).language(language).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,7 +437,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse startTalk(String uuid, String text, int loop) throws VonageResponseParseException, VonageClientException {
-        return startTalk(uuid, TalkPayload.builder(text).loop(loop).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -454,7 +457,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse startTalk(String uuid, String text, TextToSpeechLanguage language, int style, int loop) throws VonageResponseParseException, VonageClientException {
-        return startTalk(uuid, TalkPayload.builder(text).loop(loop).language(language).style(style).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,7 +475,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse startTalk(String uuid, String text, TextToSpeechLanguage language, int style) throws VonageResponseParseException, VonageClientException {
-        return startTalk(uuid, TalkPayload.builder(text).language(language).style(style).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,7 +490,7 @@ public class VoiceClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public TalkResponse stopTalk(String uuid) throws VonageResponseParseException, VonageClientException {
-        return stopTalk.execute(validateUuid(uuid));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -507,7 +510,7 @@ public class VoiceClient {
      * @since 8.12.0
      */
     public void addDtmfListener(String uuid, String eventUrl) throws VoiceResponseException {
-        addDtmfListener.execute(new AddDtmfListenerRequest(validateUuid(uuid), URI.create(validateUrl(eventUrl))));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,7 +528,7 @@ public class VoiceClient {
      * @since 8.12.0
      */
     public void removeDtmfListener(String uuid) throws VoiceResponseException {
-        removeDtmfListener.execute(validateUuid(uuid));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,13 +544,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public byte[] downloadRecordingRaw(String recordingUrl) {
-        String validated = validateUrl(recordingUrl);
-        if (validated.contains(".nexmo.com/") || validated.contains(".vonage.com/")) {
-            return downloadRecording.execute(recordingUrl);
-        }
-        else {
-            throw new IllegalArgumentException("Recording URL must be from Vonage.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -563,13 +560,7 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public void saveRecording(String recordingUrl, Path destination) throws IOException {
-        Path path = Objects.requireNonNull(destination, "Save path is required.");
-        byte[] binary = downloadRecordingRaw(recordingUrl);
-        if (Files.isDirectory(destination)) {
-            String fileName = recordingUrl.substring(recordingUrl.lastIndexOf('/') + 1);
-            path = path.resolve(fileName);
-        }
-        Files.write(path, binary);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -585,6 +576,6 @@ public class VoiceClient {
      * @since 7.11.0
      */
     public static boolean verifySignature(String jwt, String secret) {
-        return Jwt.verifySignature(jwt, secret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,12 +24,17 @@ import java.net.URI;
  * @since 8.5.0
  */
 public final class CaptionsRequest extends AbstractSessionTokenRequest {
+
     private Language languageCode;
+
     private Integer maxDuration;
+
     private Boolean partialCaptions;
+
     private URI statusCallbackUrl;
 
-    private CaptionsRequest() {}
+    private CaptionsRequest() {
+    }
 
     private CaptionsRequest(Builder builder) {
         super(builder);
@@ -38,8 +43,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
         if (builder.statusCallbackUrl != null) {
             if (builder.statusCallbackUrl.length() < 15 || builder.statusCallbackUrl.length() > 2048) {
                 throw new IllegalArgumentException("Status callback URL must be between 15 and 2048 characters.");
-            }
-            else {
+            } else {
                 statusCallbackUrl = URI.create(builder.statusCallbackUrl);
             }
         }
@@ -56,7 +60,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
      */
     @JsonProperty("statusCallbackUrl")
     public URI getStatusCallbackUrl() {
-        return statusCallbackUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +70,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
      */
     @JsonProperty("languageCode")
     public Language getLanguageCode() {
-        return languageCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +80,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
      */
     @JsonProperty("maxDuration")
     public Integer getMaxDuration() {
-        return maxDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +90,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
      */
     @JsonProperty("partialCaptions")
     public Boolean partialCaptions() {
-        return partialCaptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,16 +99,20 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for defining the fields in a StartCaptionsRequest object.
      */
     public static final class Builder extends AbstractSessionTokenRequest.Builder<CaptionsRequest, Builder> {
+
         private String statusCallbackUrl;
+
         private Language languageCode;
+
         private Integer maxDuration;
+
         private Boolean partialCaptions;
 
         private Builder() {
@@ -118,8 +126,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
          * @return This Builder with the languageCode property setting.
          */
         public Builder languageCode(Language languageCode) {
-            this.languageCode = languageCode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -132,8 +139,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
          * @return This Builder with the statusCallbackUrl property setting.
          */
         public Builder statusCallbackUrl(String statusCallbackUrl) {
-            this.statusCallbackUrl = statusCallbackUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -146,8 +152,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
          * @return This Builder with the maxDuration property setting.
          */
         public Builder maxDuration(int maxDuration) {
-            this.maxDuration = maxDuration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -159,8 +164,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
          * @return This Builder with the partialCaptions property setting.
          */
         public Builder partialCaptions(boolean partialCaptions) {
-            this.partialCaptions = partialCaptions;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -170,7 +174,7 @@ public final class CaptionsRequest extends AbstractSessionTokenRequest {
          */
         @Override
         public CaptionsRequest build() {
-            return new CaptionsRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

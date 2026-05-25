@@ -25,50 +25,46 @@ import com.vonage.client.Jsonable;
  * @since 7.7.0
  */
 public enum Region {
-	/**
-	 * api-us-3.vonage.com (Virginia)
-	 */
-	NA_EAST,
 
-	/**
-	 * api-us-4.vonage.com (Oregon)
-	 */
-	NA_WEST,
+    /**
+     * api-us-3.vonage.com (Virginia)
+     */
+    NA_EAST,
+    /**
+     * api-us-4.vonage.com (Oregon)
+     */
+    NA_WEST,
+    /**
+     * api-eu-3.vonage.com (Dublin)
+     */
+    EU_WEST,
+    /**
+     * api-eu-4.vonage.com (Frankfurt)
+     */
+    EU_EAST,
+    /**
+     * api-ap-3.vonage.com (Singapore)
+     */
+    APAC_SNG,
+    /**
+     * api-ap-4.vonage.com (Sydney)
+     */
+    APAC_AUSTRALIA;
 
-	/**
-	 * api-eu-3.vonage.com (Dublin)
-	 */
-	EU_WEST,
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * api-eu-4.vonage.com (Frankfurt)
-	 */
-	EU_EAST,
-
-	/**
-	 * api-ap-3.vonage.com (Singapore)
-	 */
-	APAC_SNG,
-
-	/**
-	 * api-ap-4.vonage.com (Sydney)
-	 */
-	APAC_AUSTRALIA;
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase().replace("_", "-");
-	}
-
-	/**
-	 * Parse a region from a string.
-	 *
-	 * @param value The string value to convert.
-	 * @return The Region represented by the string, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static Region fromString(String value) {
-		return Jsonable.fromString(value, Region.class);
-	}
+    /**
+     * Parse a region from a string.
+     *
+     * @param value The string value to convert.
+     * @return The Region represented by the string, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static Region fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

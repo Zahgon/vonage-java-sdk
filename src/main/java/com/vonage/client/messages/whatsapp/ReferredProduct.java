@@ -25,29 +25,31 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.2.0
  */
 public final class ReferredProduct extends JsonableBaseObject {
-	private String productRetailerId, catalogId;
 
-	ReferredProduct() {}
+    private String productRetailerId, catalogId;
 
-	/**
-	 * The ID of the product from the product message being quoted or replied to
-	 * using the 'Message Business' option.
-	 *
-	 * @return The product ID.
-	 */
-	@JsonProperty("product_retailer_id")
-	public String getProductRetailerId() {
-		return productRetailerId;
-	}
+    ReferredProduct() {
+    }
 
-	/**
-	 * The ID of the catalog associated with the product from the product message being quoted or replied to
-	 * using the 'Message Business' option.
-	 *
-	 * @return The product catalog ID.
-	 */
-	@JsonProperty("catalog_id")
-	public String getCatalogId() {
-		return catalogId;
-	}
+    /**
+     * The ID of the product from the product message being quoted or replied to
+     * using the 'Message Business' option.
+     *
+     * @return The product ID.
+     */
+    @JsonProperty("product_retailer_id")
+    public String getProductRetailerId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The ID of the catalog associated with the product from the product message being quoted or replied to
+     * using the 'Message Business' option.
+     *
+     * @return The product catalog ID.
+     */
+    @JsonProperty("catalog_id")
+    public String getCatalogId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

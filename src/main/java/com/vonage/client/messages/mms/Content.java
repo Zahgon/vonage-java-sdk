@@ -29,11 +29,15 @@ import java.util.Objects;
  * @since 8.11.0
  */
 public class Content extends JsonableBaseObject {
+
     private MessageType type;
+
     private URI url;
+
     private String caption;
 
-    protected Content() {}
+    protected Content() {
+    }
 
     /**
      * Creates a new Content object.
@@ -45,9 +49,15 @@ public class Content extends JsonableBaseObject {
      * @since 8.18.0
      */
     public Content(MessageType type, String url, String caption) {
-        switch (this.type = Objects.requireNonNull(type, "Media type is required.")) {
-            case AUDIO: case VIDEO: case FILE: case IMAGE: case VCARD: break;
-            default: throw new IllegalArgumentException("Unsupported media type: " + type);
+        switch(this.type = Objects.requireNonNull(type, "Media type is required.")) {
+            case AUDIO:
+            case VIDEO:
+            case FILE:
+            case IMAGE:
+            case VCARD:
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported media type: " + type);
         }
         MessagePayload payload = new MessagePayload(url, caption);
         payload.validateCaptionLength(3000);
@@ -75,7 +85,7 @@ public class Content extends JsonableBaseObject {
      */
     @JsonProperty("type")
     public MessageType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +95,7 @@ public class Content extends JsonableBaseObject {
      */
     @JsonProperty("url")
     public URI getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,6 +105,6 @@ public class Content extends JsonableBaseObject {
      */
     @JsonProperty("caption")
     public String getCaption() {
-        return caption;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

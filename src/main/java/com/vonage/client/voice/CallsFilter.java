@@ -24,8 +24,11 @@ import java.util.Map;
  * Filter options for {@link VoiceClient#listCalls(CallsFilter)}.
  */
 public class CallsFilter extends HalFilterRequest {
+
     private final CallStatus status;
+
     private final Integer recordIndex;
+
     private final String conversationUuid;
 
     private CallsFilter(Builder builder) {
@@ -37,22 +40,22 @@ public class CallsFilter extends HalFilterRequest {
 
     @Override
     public Integer getPageSize() {
-        return super.getPageSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getStartDate() {
-        return super.getStartDate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getEndDate() {
-        return super.getEndDate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SortOrder getOrder() {
-        return super.getOrder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +64,7 @@ public class CallsFilter extends HalFilterRequest {
      * @return The call status as an enum, or {@code null} if unspecified.
      */
     public CallStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +73,7 @@ public class CallsFilter extends HalFilterRequest {
      * @return The starting index as an integer, or {@code null} if unspecified.
      */
     public Integer getRecordIndex() {
-        return recordIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,18 +82,12 @@ public class CallsFilter extends HalFilterRequest {
      * @return The conversation ID, or {@code null} if unspecified.
      */
     public String getConversationUuid() {
-        return conversationUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("status", status);
-        conditionalAdd("date_start", startDate);
-        conditionalAdd("date_end", endDate);
-        conditionalAdd("record_index", recordIndex);
-        conditionalAdd("conversation_uuid", conversationUuid);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,15 +96,18 @@ public class CallsFilter extends HalFilterRequest {
      * @return A new Builder instance.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the call filter query parameters.
      */
     public static final class Builder extends HalFilterRequest.Builder<CallsFilter, Builder> {
+
         private CallStatus status;
+
         private Integer recordIndex;
+
         private String conversationUuid;
 
         Builder() {
@@ -121,8 +121,7 @@ public class CallsFilter extends HalFilterRequest {
          * @return This builder.
          */
         public Builder status(CallStatus status) {
-            this.status = status;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -133,8 +132,7 @@ public class CallsFilter extends HalFilterRequest {
          * @return This builder.
          */
         public Builder recordIndex(int recordIndex) {
-            this.recordIndex = recordIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -145,28 +143,27 @@ public class CallsFilter extends HalFilterRequest {
          * @return This builder.
          */
         public Builder conversationUuid(String conversationUuid) {
-            this.conversationUuid = conversationUuid;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder pageSize(int pageSize) {
-            return super.pageSize(pageSize);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder order(SortOrder order) {
-            return super.order(order);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder startDate(Instant startDate) {
-            return super.startDate(startDate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder endDate(Instant endDate) {
-            return super.endDate(endDate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -175,7 +172,7 @@ public class CallsFilter extends HalFilterRequest {
          * @return A new {@link CallsFilter} object with the stored builder options.
          */
         public CallsFilter build() {
-            return new CallsFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

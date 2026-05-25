@@ -32,14 +32,18 @@ import java.util.stream.Collectors;
  * The target conversation's NCCO continues to control the target conversation behaviour.
  */
 public class TransferAction extends JsonableBaseObject implements Action {
+
     private String conversationId;
+
     private Boolean mute;
+
     private Collection<String> canSpeak, canHear;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    TransferAction() {}
+    TransferAction() {
+    }
 
     private TransferAction(Builder builder) {
         conversationId = Objects.requireNonNull(builder.conversationId, "Conversation ID is required.");
@@ -53,7 +57,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "transfer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +67,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("conversationId")
     public String getConversationId() {
-        return conversationId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +78,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("mute")
     public Boolean getMute() {
-        return mute;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +89,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("canSpeak")
     public Collection<String> getCanSpeak() {
-        return canSpeak;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +100,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("canHear")
     public Collection<String> getCanHear() {
-        return canHear;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,15 +111,18 @@ public class TransferAction extends JsonableBaseObject implements Action {
      * @return A new Builder with the conversation ID initialized.
      */
     public static Builder builder(String conversationId) {
-        return new Builder(conversationId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the properties of a Transfer NCCO action. The conversation ID is mandatory.
      */
     public static class Builder {
+
         private String conversationId;
+
         private Boolean mute;
+
         private Collection<String> canSpeak, canHear;
 
         Builder(String conversationId) {
@@ -130,8 +137,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder conversationId(String conversationId) {
-            this.conversationId = conversationId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -144,8 +150,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder mute(boolean mute) {
-            this.mute = mute;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -158,11 +163,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @see #canSpeak(Collection)
          */
         public Builder addCanSpeak(String... uuid) {
-            if (canSpeak == null) {
-                canSpeak = new LinkedHashSet<>();
-            }
-            canSpeak.addAll(Arrays.asList(uuid));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -174,11 +175,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder addCanHear(String... uuid) {
-            if (canHear == null) {
-                canHear = new LinkedHashSet<>(uuid.length);
-            }
-            canHear.addAll(Arrays.asList(uuid));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -192,8 +189,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @see #addCanSpeak(String...)
          */
         public Builder canSpeak(Collection<String> canSpeak) {
-            this.canSpeak = canSpeak;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,8 +203,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @see #addCanHear(String...)
          */
         public Builder canHear(Collection<String> canHear) {
-            this.canHear = canHear;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -217,13 +212,7 @@ public class TransferAction extends JsonableBaseObject implements Action {
          * @return A new {@link TransferAction} object from the stored builder options.
          */
         public TransferAction build() {
-            if (canSpeak != null) {
-                canSpeak = canSpeak.stream().distinct().collect(Collectors.toList());
-            }
-            if (canHear != null) {
-                canHear = canHear.stream().distinct().collect(Collectors.toList());
-            }
-            return new TransferAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -22,16 +22,17 @@ import java.util.Objects;
 import java.util.function.Function;
 
 public class HttpConfig {
-    private static final String
-            DEFAULT_API_BASE_URI = "https://api.nexmo.com",
-            DEFAULT_REST_BASE_URI = "https://rest.nexmo.com",
-            DEFAULT_API_EU_BASE_URI = "https://api-eu.vonage.com",
-            DEFAULT_VIDEO_BASE_URI = "https://video.api.vonage.com";
+
+    private static final String DEFAULT_API_BASE_URI = "https://api.nexmo.com", DEFAULT_REST_BASE_URI = "https://rest.nexmo.com", DEFAULT_API_EU_BASE_URI = "https://api-eu.vonage.com", DEFAULT_VIDEO_BASE_URI = "https://video.api.vonage.com";
 
     private final int timeoutMillis;
+
     private final String customUserAgent, apiBaseUri, restBaseUri, apiEuBaseUri, videoBaseUri;
+
     private final Function<ApiRegion, String> regionalUriGetter;
+
     private final URI proxy;
+
     private final Map<String, String> customHeaders;
 
     private HttpConfig(Builder builder) {
@@ -55,7 +56,7 @@ public class HttpConfig {
      * @since 7.8.0
      */
     public int getTimeoutMillis() {
-        return timeoutMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +65,7 @@ public class HttpConfig {
      * @return The base URI for the "api" endpoints.
      */
     public String getApiBaseUri() {
-        return apiBaseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +74,7 @@ public class HttpConfig {
      * @return The base URI for the "rest" endpoints.
      */
     public String getRestBaseUri() {
-        return restBaseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +84,7 @@ public class HttpConfig {
      * @since 8.0.0
      */
     public String getVideoBaseUri() {
-        return videoBaseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +93,7 @@ public class HttpConfig {
      * @return The base URI for the "api-eu" endpoints.
      */
     public String getApiEuBaseUri() {
-        return apiEuBaseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +104,7 @@ public class HttpConfig {
      * @since 8.11.0
      */
     public URI getRegionalBaseUri(ApiRegion region) {
-        return URI.create(regionalUriGetter.apply(region));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +114,7 @@ public class HttpConfig {
      * @since 8.11.0
      */
     public String getCustomUserAgent() {
-        return customUserAgent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +124,7 @@ public class HttpConfig {
      * @since 9.2.0
      */
     public Map<String, String> getCustomHeaders() {
-        return customHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +134,7 @@ public class HttpConfig {
      * @since 8.15.0
      */
     public URI getProxy() {
-        return proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +143,7 @@ public class HttpConfig {
      * @return an HttpConfig object with sensible defaults.
      */
     public static HttpConfig defaultConfig() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,27 +152,29 @@ public class HttpConfig {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for configuring the base URI and timeout of the client.
      */
     public static final class Builder {
+
         private int timeoutMillis = 60_000;
+
         private URI proxy;
+
         private Map<String, String> customHeaders = new LinkedHashMap<>(4);
-        private Function<ApiRegion, String> regionalUriGetter = region -> "https://"+region+".vonage.com";
-        private String customUserAgent,
-                apiBaseUri = DEFAULT_API_BASE_URI,
-                restBaseUri = DEFAULT_REST_BASE_URI,
-                apiEuBaseUri = DEFAULT_API_EU_BASE_URI,
-                videoBaseUri = DEFAULT_VIDEO_BASE_URI;
+
+        private Function<ApiRegion, String> regionalUriGetter = region -> "https://" + region + ".vonage.com";
+
+        private String customUserAgent, apiBaseUri = DEFAULT_API_BASE_URI, restBaseUri = DEFAULT_REST_BASE_URI, apiEuBaseUri = DEFAULT_API_EU_BASE_URI, videoBaseUri = DEFAULT_VIDEO_BASE_URI;
 
         /**
          * Constructor.
          */
-        private Builder() {}
+        private Builder() {
+        }
 
         private String sanitizeUri(String uri) {
             String sanitized = Objects.requireNonNull(uri, "URI must not be null");
@@ -195,8 +198,7 @@ public class HttpConfig {
          * @since 7.8.0
          */
         public Builder timeoutMillis(int timeoutMillis) {
-            this.timeoutMillis = timeoutMillis;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -208,7 +210,7 @@ public class HttpConfig {
          * @throws IllegalArgumentException If the proxy URI is invalid.
          */
         public Builder proxy(String proxy) {
-            return proxy(URI.create(proxy));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,8 +221,7 @@ public class HttpConfig {
          * @since 8.15.0
          */
         public Builder proxy(URI proxy) {
-            this.proxy = proxy;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -233,8 +234,7 @@ public class HttpConfig {
          * @since 9.2.0
          */
         public Builder addRequestHeader(String name, String value) {
-            customHeaders.put(name, value);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -244,8 +244,7 @@ public class HttpConfig {
          * @return This builder.
          */
         public Builder apiBaseUri(String apiBaseUri) {
-            this.apiBaseUri = sanitizeUri(apiBaseUri);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,8 +254,7 @@ public class HttpConfig {
          * @return This builder.
          */
         public Builder restBaseUri(String restBaseUri) {
-            this.restBaseUri = sanitizeUri(restBaseUri);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -266,8 +264,7 @@ public class HttpConfig {
          * @return This builder.
          */
         public Builder apiEuBaseUri(String apiEuBaseUri) {
-            this.apiEuBaseUri = sanitizeUri(apiEuBaseUri);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -278,8 +275,7 @@ public class HttpConfig {
          * @since 8.0.0
          */
         public Builder videoBaseUri(String videoBaseUri) {
-            this.videoBaseUri = sanitizeUri(videoBaseUri);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -289,12 +285,7 @@ public class HttpConfig {
          * @return This builder.
          */
         public Builder baseUri(String baseUri) {
-            String sanitizedUri = sanitizeUri(baseUri);
-            apiBaseUri = sanitizedUri;
-            restBaseUri = sanitizedUri;
-            apiEuBaseUri = sanitizedUri;
-            videoBaseUri = sanitizedUri;
-            return regionalUriGetter(region -> sanitizedUri.replace("://", "://" + region + '.'));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -305,7 +296,7 @@ public class HttpConfig {
          * @since 8.9.0
          */
         public Builder baseUri(URI baseUri) {
-            return baseUri(baseUri.toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -316,8 +307,7 @@ public class HttpConfig {
          * @since 8.11.0
          */
         public Builder regionalUriGetter(Function<ApiRegion, String> uriGetter) {
-            this.regionalUriGetter = Objects.requireNonNull(uriGetter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -329,13 +319,7 @@ public class HttpConfig {
          * @since 8.11.0
          */
         public Builder appendUserAgent(String userAgent) {
-            if ((this.customUserAgent = Objects.requireNonNull(userAgent).trim()).length() > 127) {
-                throw new IllegalArgumentException("User agent string must be less than 128 characters in length.");
-            }
-            if (customUserAgent.isEmpty()) {
-                throw new IllegalArgumentException("Custom user agent string cannot be blank.");
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -344,7 +328,7 @@ public class HttpConfig {
          * @return A new HttpConfig object from the stored builder options.
          */
         public HttpConfig build() {
-            return new HttpConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

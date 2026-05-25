@@ -23,12 +23,13 @@ import com.vonage.client.Jsonable;
  * Represents the audio recording file format in {@linkplain RecordAction}.
  */
 public enum RecordingFormat {
+
     MP3, WAV, OGG;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,6 +41,6 @@ public enum RecordingFormat {
      */
     @JsonCreator
     public static RecordingFormat fromString(String name) {
-        return Jsonable.fromString(name, RecordingFormat.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

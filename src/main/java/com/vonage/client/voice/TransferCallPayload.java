@@ -23,6 +23,7 @@ import java.util.Objects;
  * Extension of ModifyCallPayload which adds an NCCO destination to the serialized form.
  */
 class TransferCallPayload extends ModifyCallPayload {
+
     private final TransferDestination destination;
 
     /**
@@ -54,6 +55,6 @@ class TransferCallPayload extends ModifyCallPayload {
      */
     @JsonProperty("destination")
     public TransferDestination getDestination() {
-        return destination;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

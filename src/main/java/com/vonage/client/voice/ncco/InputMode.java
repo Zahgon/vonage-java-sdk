@@ -25,11 +25,11 @@ import com.vonage.client.Jsonable;
  * @since 8.12.0
  */
 public enum InputMode {
+
     /**
      * Process input synchronously (the default). This is the standard behaviour if not set.
      */
     SYNCHRONOUS,
-
     /**
      * Process input asynchronously. For DTMF, this means that the input is sent to the event URL webhook one digit
      * at a time. Consequently, the {@link DtmfSettings} are ignored.
@@ -39,7 +39,7 @@ public enum InputMode {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,6 +51,6 @@ public enum InputMode {
      */
     @JsonCreator
     public static InputMode fromString(String name) {
-        return Jsonable.fromString(name, InputMode.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

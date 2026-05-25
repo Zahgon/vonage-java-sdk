@@ -20,19 +20,21 @@ import com.vonage.client.JsonableBaseObject;
 import java.util.Date;
 
 public class VerifyCheck extends JsonableBaseObject {
+
     private final Date date;
+
     private final String code;
+
     private final Status status;
 
-    public VerifyCheck(@JsonProperty("date_received") Date date,
-                       @JsonProperty("code") String code,
-                       @JsonProperty("status") Status status) {
+    public VerifyCheck(@JsonProperty("date_received") Date date, @JsonProperty("code") String code, @JsonProperty("status") Status status) {
         this.date = date;
         this.code = code;
         this.status = status;
     }
 
     public enum Status {
+
         VALID, INVALID
     }
 
@@ -40,17 +42,17 @@ public class VerifyCheck extends JsonableBaseObject {
      * @return The date and time this check was received
      */
     public Date getDate() {
-        return date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return The code supplied with this check request.
      */
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Status getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

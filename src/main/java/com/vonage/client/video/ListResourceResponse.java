@@ -20,19 +20,21 @@ import com.vonage.client.JsonableBaseObject;
 import java.util.List;
 
 class ListResourceResponse<T> extends JsonableBaseObject {
-	private Integer count;
-	private List<T> items;
 
-	protected ListResourceResponse() {
-	}
+    private Integer count;
 
-	@JsonProperty("count")
-	public Integer getCount() {
-		return count;
-	}
+    private List<T> items;
 
-	@JsonProperty("items")
-	public List<T> getItems() {
-		return items;
-	}
+    protected ListResourceResponse() {
+    }
+
+    @JsonProperty("count")
+    public Integer getCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("items")
+    public List<T> getItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

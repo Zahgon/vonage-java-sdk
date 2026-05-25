@@ -19,49 +19,59 @@ import com.fasterxml.jackson.annotation.*;
 import com.vonage.client.JsonableBaseObject;
 
 public class MemberInitiator extends JsonableBaseObject {
-	@JsonProperty("invited") private Invited invited;
-	@JsonProperty("joined") private Joined joined;
 
-	protected MemberInitiator() {
-	}
+    @JsonProperty("invited")
+    private Invited invited;
 
-	private static class Invited extends JsonableBaseObject {
-		@JsonProperty("is_system") Boolean isSystem;
-	}
+    @JsonProperty("joined")
+    private Joined joined;
 
-	private static class Joined extends Invited {
-		@JsonProperty("user_id") String userId;
-		@JsonProperty("member_id") String memberId;
-	}
+    protected MemberInitiator() {
+    }
 
-	/**
-	 * Whether the member was invited by an admin JWT or a user.
-	 *
-	 * @return {@code true} if invited by admin JWT,
-	 * {@code false} if invited by user (joined), {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Boolean invitedByAdmin() {
-		return invited != null ? invited.isSystem : joined != null ? joined.isSystem : null;
-	}
+    private static class Invited extends JsonableBaseObject {
 
-	/**
-	 * If {@linkplain #invitedByAdmin()} is {@code false}, returns the ID of the inviting user.
-	 *
-	 * @return The user ID that invited this member, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public String getUserId() {
-		return joined != null ? joined.userId : null;
-	}
+        @JsonProperty("is_system")
+        Boolean isSystem;
+    }
 
-	/**
-	 * If {@linkplain #invitedByAdmin()} is {@code false}, returns the ID of the inviting member.
-	 *
-	 * @return The member ID that sent the invite, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public String getMemberId() {
-		return joined != null ? joined.memberId : null;
-	}
+    private static class Joined extends Invited {
+
+        @JsonProperty("user_id")
+        String userId;
+
+        @JsonProperty("member_id")
+        String memberId;
+    }
+
+    /**
+     * Whether the member was invited by an admin JWT or a user.
+     *
+     * @return {@code true} if invited by admin JWT,
+     * {@code false} if invited by user (joined), {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Boolean invitedByAdmin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #invitedByAdmin()} is {@code false}, returns the ID of the inviting user.
+     *
+     * @return The user ID that invited this member, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public String getUserId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #invitedByAdmin()} is {@code false}, returns the ID of the inviting member.
+     *
+     * @return The member ID that sent the invite, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public String getMemberId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

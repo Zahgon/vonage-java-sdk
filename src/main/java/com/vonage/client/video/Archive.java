@@ -21,25 +21,38 @@ import java.net.URI;
 import java.time.Duration;
 
 /**
-* Represents an archive of a video session.
-*/
+ * Represents an archive of a video session.
+ */
 public class Archive extends StreamComposition {
+
     private Long size;
-    @JsonProperty("duration") private Integer duration;
+
+    @JsonProperty("duration")
+    private Integer duration;
+
     private String name, reason, multiArchiveTag;
+
     private URI url;
+
     private ArchiveStatus status;
+
     private OutputMode outputMode;
+
     private Integer quantizationParameter;
+
     private Boolean hasTranscription;
+
     private Transcription transcription;
+
     private TranscriptionProperties transcriptionProperties;
 
     /**
      * Represents transcription properties for creating an archive.
      */
     public static class TranscriptionProperties {
+
         private String primaryLanguageCode;
+
         private Boolean hasSummary;
 
         public TranscriptionProperties() {
@@ -52,7 +65,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("primaryLanguageCode")
         public String getPrimaryLanguageCode() {
-            return primaryLanguageCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -61,7 +74,7 @@ public class Archive extends StreamComposition {
          * @param primaryLanguageCode The language code (e.g., "en-US", "es-ES").
          */
         public void setPrimaryLanguageCode(String primaryLanguageCode) {
-            this.primaryLanguageCode = primaryLanguageCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -71,7 +84,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("hasSummary")
         public Boolean getHasSummary() {
-            return hasSummary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -80,7 +93,7 @@ public class Archive extends StreamComposition {
          * @param hasSummary {@code true} if the transcription should have a summary, {@code false} otherwise.
          */
         public void setHasSummary(Boolean hasSummary) {
-            this.hasSummary = hasSummary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -88,10 +101,15 @@ public class Archive extends StreamComposition {
      * Represents transcription information for an archive response.
      */
     public static class Transcription {
+
         private String status;
+
         private URI url;
+
         private String reason;
+
         private String primaryLanguageCode;
+
         private Boolean hasSummary;
 
         public Transcription() {
@@ -104,7 +122,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("status")
         public String getStatus() {
-            return status;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -113,7 +131,7 @@ public class Archive extends StreamComposition {
          * @param status The transcription status.
          */
         public void setStatus(String status) {
-            this.status = status;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -123,7 +141,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("url")
         public URI getUrl() {
-            return url;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -132,7 +150,7 @@ public class Archive extends StreamComposition {
          * @param url The transcription URL.
          */
         public void setUrl(URI url) {
-            this.url = url;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,7 +160,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("reason")
         public String getReason() {
-            return reason;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -151,7 +169,7 @@ public class Archive extends StreamComposition {
          * @param reason The failure reason.
          */
         public void setReason(String reason) {
-            this.reason = reason;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -161,7 +179,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("primaryLanguageCode")
         public String getPrimaryLanguageCode() {
-            return primaryLanguageCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -170,7 +188,7 @@ public class Archive extends StreamComposition {
          * @param primaryLanguageCode The language code in BCP-47 format.
          */
         public void setPrimaryLanguageCode(String primaryLanguageCode) {
-            this.primaryLanguageCode = primaryLanguageCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -180,7 +198,7 @@ public class Archive extends StreamComposition {
          */
         @JsonProperty("hasSummary")
         public Boolean getHasSummary() {
-            return hasSummary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -189,7 +207,7 @@ public class Archive extends StreamComposition {
          * @param hasSummary {@code true} if the transcription has a summary, {@code false} otherwise.
          */
         public void setHasSummary(Boolean hasSummary) {
-            this.hasSummary = hasSummary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -232,7 +250,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("duration")
     public Integer getDurationSeconds() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +260,7 @@ public class Archive extends StreamComposition {
      */
     @JsonIgnore
     public Duration getDuration() {
-        return duration != null ? Duration.ofSeconds(duration) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +270,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +281,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("reason")
     public String getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,7 +291,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("size")
     public Long getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,7 +301,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("status")
     public ArchiveStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,7 +315,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("url")
     public URI getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,7 +325,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("outputMode")
     public OutputMode getOutputMode() {
-        return outputMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,7 +335,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("multiArchiveTag")
     public String getMultiArchiveTag() {
-        return multiArchiveTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +346,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("quantizationParameter")
     public Integer getQuantizationParameter() {
-        return quantizationParameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,7 +356,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("hasTranscription")
     public Boolean getHasTranscription() {
-        return hasTranscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +366,7 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("transcription")
     public Transcription getTranscription() {
-        return transcription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,9 +376,8 @@ public class Archive extends StreamComposition {
      */
     @JsonProperty("transcriptionProperties")
     public TranscriptionProperties getTranscriptionProperties() {
-        return transcriptionProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Instantiates a Builder, used to construct this object.
@@ -370,7 +387,7 @@ public class Archive extends StreamComposition {
      * @return A new {@linkplain Archive.Builder}.
      */
     public static Builder builder(String sessionId) {
-        return new Builder(sessionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,10 +396,15 @@ public class Archive extends StreamComposition {
      * @see Archive
      */
     public static class Builder extends StreamComposition.Builder {
+
         private String name, multiArchiveTag;
+
         private OutputMode outputMode;
+
         private Integer quantizationParameter;
+
         private Boolean hasTranscription;
+
         private TranscriptionProperties transcriptionProperties;
 
         Builder(String sessionId) {
@@ -398,8 +420,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the name setting.
          */
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -413,8 +434,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the resolution setting.
          */
         public Builder resolution(Resolution resolution) {
-            this.resolution = resolution;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -426,8 +446,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the hasAudio setting.
          */
         public Builder hasAudio(boolean hasAudio) {
-            this.hasAudio = hasAudio;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -439,8 +458,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the hasVideo setting.
          */
         public Builder hasVideo(boolean hasVideo) {
-            this.hasVideo = hasVideo;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -451,8 +469,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the output mode setting.
          */
         public Builder outputMode(OutputMode outputMode) {
-            this.outputMode = outputMode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -474,8 +491,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the stream mode setting.
          */
         public Builder streamMode(StreamMode streamMode) {
-            this.streamMode = streamMode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -487,8 +503,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the layout setting.
          */
         public Builder layout(StreamCompositionLayout layout) {
-            this.layout = layout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -504,8 +519,7 @@ public class Archive extends StreamComposition {
          * @return This Builder with the MultiArchiveTag setting.
          */
         public Builder multiArchiveTag(String multiArchiveTag) {
-            this.multiArchiveTag = multiArchiveTag;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -518,8 +532,7 @@ public class Archive extends StreamComposition {
          * @since 8.14.0
          */
         public Builder maxBitrate(int maxBitrate) {
-            this.maxBitrate = maxBitrate;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -533,8 +546,7 @@ public class Archive extends StreamComposition {
          * @since 8.20.0
          */
         public Builder quantizationParameter(int quantizationParameter) {
-            this.quantizationParameter = quantizationParameter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -545,8 +557,7 @@ public class Archive extends StreamComposition {
          * @return This builder.
          */
         public Builder hasTranscription(boolean hasTranscription) {
-            this.hasTranscription = hasTranscription;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -557,18 +568,16 @@ public class Archive extends StreamComposition {
          * @return This builder.
          */
         public Builder transcriptionProperties(TranscriptionProperties transcriptionProperties) {
-            this.transcriptionProperties = transcriptionProperties;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
-         * 
          * Builds the {@linkplain Archive} object with this builder's settings.
          *
          * @return A new {@link Archive} instance.
          */
         public Archive build() {
-            return new Archive(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

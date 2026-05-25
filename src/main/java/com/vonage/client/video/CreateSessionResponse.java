@@ -24,70 +24,63 @@ import java.net.URI;
 import java.util.UUID;
 
 public class CreateSessionResponse extends JsonableBaseObject {
-	private String sessionId, createDt;
-	private UUID applicationId;
-	private URI mediaServerUrl;
 
-	protected CreateSessionResponse() {
-	}
+    private String sessionId, createDt;
 
-	/**
-	 * Gets the session ID.
-	 *
-	 * @return The session ID.
-	 */
-	@JsonProperty("session_id")
-	public String getSessionId() {
-		return sessionId;
-	}
+    private UUID applicationId;
 
-	/**
-	 * Gets the application ID.
-	 *
-	 * @return The application ID.
-	 */
-	@JsonProperty("application_id")
-	public UUID getApplicationId() {
-		return applicationId;
-	}
+    private URI mediaServerUrl;
 
-	/**
-	 * Gets the creation date.
-	 *
-	 * @return The creation date as a string.
-	 */
-	@JsonProperty("create_dt")
-	public String getCreateDt() {
-		return createDt;
-	}
+    protected CreateSessionResponse() {
+    }
 
-	/**
-	 * Gets the URL of the Media Router used by the session.
-	 *
-	 * @return The URL of the Media Router used by the session.
-	 */
-	@JsonProperty("media_server_url")
-	public URI getMediaServerUrl() {
-		return mediaServerUrl;
-	}
+    /**
+     * Gets the session ID.
+     *
+     * @return The session ID.
+     */
+    @JsonProperty("session_id")
+    public String getSessionId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Creates an instance of this class from a JSON payload.
-	 *
-	 * @param json The JSON string to parse.
-	 * @return An instance of this class with the fields populated, if present.
-	 */
-	public static CreateSessionResponse fromJson(String json) {
-		try {
-			CreateSessionResponse[] array = Jsonable.createDefaultObjectMapper()
-					.readValue(json, CreateSessionResponse[].class);
-			if (array.length == 0) {
-				return new CreateSessionResponse();
-			}
-			return array[0];
-		}
-		catch (IOException ex) {
-			throw new VonageResponseParseException("Failed to produce CreateSessionResponse from json.", ex);
-		}
-	}
+    /**
+     * Gets the application ID.
+     *
+     * @return The application ID.
+     */
+    @JsonProperty("application_id")
+    public UUID getApplicationId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the creation date.
+     *
+     * @return The creation date as a string.
+     */
+    @JsonProperty("create_dt")
+    public String getCreateDt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the URL of the Media Router used by the session.
+     *
+     * @return The URL of the Media Router used by the session.
+     */
+    @JsonProperty("media_server_url")
+    public URI getMediaServerUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Creates an instance of this class from a JSON payload.
+     *
+     * @param json The JSON string to parse.
+     * @return An instance of this class with the fields populated, if present.
+     */
+    public static CreateSessionResponse fromJson(String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

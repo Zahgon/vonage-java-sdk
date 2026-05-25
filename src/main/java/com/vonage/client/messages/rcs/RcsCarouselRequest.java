@@ -27,72 +27,74 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public final class RcsCarouselRequest extends RcsRequest {
-	private List<RcsCard> carousel;
 
-	RcsCarouselRequest(Builder builder) {
-		super(builder, MessageType.CAROUSEL);
-		this.carousel = Objects.requireNonNull(builder.carousel, "Carousel is required.");
-		if (carousel.size() < 2) {
-			throw new IllegalArgumentException("A carousel must contain at least 2 cards.");
-		}
-		if (carousel.size() > 10) {
-			throw new IllegalArgumentException("A carousel can contain a maximum of 10 cards.");
-		}
-	}
+    private List<RcsCard> carousel;
 
-	/**
-	 * An array of card objects to include in the carousel.
-	 * A carousel must contain between 2 and 10 cards.
-	 *
-	 * @return The list of RCS cards.
-	 */
-	@JsonProperty("carousel")
-	public List<RcsCard> getCarousel() {
-		return carousel;
-	}
+    RcsCarouselRequest(Builder builder) {
+        super(builder, MessageType.CAROUSEL);
+        this.carousel = Objects.requireNonNull(builder.carousel, "Carousel is required.");
+        if (carousel.size() < 2) {
+            throw new IllegalArgumentException("A carousel must contain at least 2 cards.");
+        }
+        if (carousel.size() > 10) {
+            throw new IllegalArgumentException("A carousel can contain a maximum of 10 cards.");
+        }
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * An array of card objects to include in the carousel.
+     * A carousel must contain between 2 and 10 cards.
+     *
+     * @return The list of RCS cards.
+     */
+    @JsonProperty("carousel")
+    public List<RcsCard> getCarousel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsCarouselRequest, Builder> {
-		private List<RcsCard> carousel;
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsCarouselRequest, Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * An array of card objects to include in the carousel.
-		 * A carousel must contain between 2 and 10 cards.
-		 *
-		 * @param carousel The list of RCS cards.
-		 * @return This builder.
-		 */
-		public Builder carousel(List<RcsCard> carousel) {
-			this.carousel = carousel;
-			return this;
-		}
+        private List<RcsCard> carousel;
 
-		/**
-		 * (REQUIRED)
-		 * An array of card objects to include in the carousel.
-		 * A carousel must contain between 2 and 10 cards.
-		 *
-		 * @param carousel The RCS cards as varargs.
-		 * @return This builder.
-		 */
-		public Builder carousel(RcsCard... carousel) {
-			return carousel(Arrays.asList(carousel));
-		}
+        Builder() {
+        }
 
-		@Override
-		public RcsCarouselRequest build() {
-			return new RcsCarouselRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * An array of card objects to include in the carousel.
+         * A carousel must contain between 2 and 10 cards.
+         *
+         * @param carousel The list of RCS cards.
+         * @return This builder.
+         */
+        public Builder carousel(List<RcsCard> carousel) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * An array of card objects to include in the carousel.
+         * A carousel must contain between 2 and 10 cards.
+         *
+         * @param carousel The RCS cards as varargs.
+         * @return This builder.
+         */
+        public Builder carousel(RcsCard... carousel) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsCarouselRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

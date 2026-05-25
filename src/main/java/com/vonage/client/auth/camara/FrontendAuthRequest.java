@@ -45,6 +45,6 @@ public class FrontendAuthRequest extends AuthRequest {
     }
 
     public URI buildOidcUrl() {
-        return DynamicEndpoint.buildUri("https://oidc.idp.vonage.com/oauth2/auth", makeParams());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

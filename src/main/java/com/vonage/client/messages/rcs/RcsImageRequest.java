@@ -27,39 +27,41 @@ import com.vonage.client.messages.internal.MessagePayload;
  */
 public final class RcsImageRequest extends RcsRequest implements MediaMessageRequest {
 
-	RcsImageRequest(Builder builder) {
-		super(builder, MessageType.IMAGE);
-		media.validateUrlExtension("jpg", "jpeg", "png");
-	}
+    RcsImageRequest(Builder builder) {
+        super(builder, MessageType.IMAGE);
+        media.validateUrlExtension("jpg", "jpeg", "png");
+    }
 
-	@JsonProperty("image")
-	public MessagePayload getImage() {
-		return media;
-	}
+    @JsonProperty("image")
+    public MessagePayload getImage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The publicly accessible URL of the image attachment. Supported types are
-		 * {@code .jpg}, {@code .jpeg}, and {@code .png}.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		@Override
-		public RcsImageRequest build() {
-			return new RcsImageRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The publicly accessible URL of the image attachment. Supported types are
+         * {@code .jpg}, {@code .jpeg}, and {@code .png}.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsImageRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

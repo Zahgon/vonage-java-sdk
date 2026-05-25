@@ -22,26 +22,28 @@ import java.util.UUID;
  * Represents a list of connections in a Vonage Video session.
  */
 final class ListConnectionsResponse extends ListResourceResponse<Connection> {
-	private UUID projectId;
-	private String sessionId;
 
-	ListConnectionsResponse() {
-		super();
-	}
+    private UUID projectId;
 
-	/**
-	 * @return Your Vonage Application ID.
-	 */
-	@JsonProperty("projectId")
-	public UUID getProjectId() {
-		return projectId;
-	}
+    private String sessionId;
 
-	/**
-	 * @return The session ID.
-	 */
-	@JsonProperty("sessionId")
-	public String getSessionId() {
-		return sessionId;
-	}
+    ListConnectionsResponse() {
+        super();
+    }
+
+    /**
+     * @return Your Vonage Application ID.
+     */
+    @JsonProperty("projectId")
+    public UUID getProjectId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The session ID.
+     */
+    @JsonProperty("sessionId")
+    public String getSessionId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

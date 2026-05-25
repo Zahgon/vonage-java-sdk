@@ -24,33 +24,39 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @since 8.19.0
  */
 public final class MemberMediaEvent extends AbstractChannelEvent<MemberMediaEvent.Body> {
-	MemberMediaEvent() {}
 
-	/**
-	 * The main body container for a MemberMediaEvent.
-	 */
-	static class Body extends AbstractChannelEvent.Body {
-		@JsonProperty("audio") Boolean audio;
-		@JsonProperty("media") MemberMedia media;
-	}
+    MemberMediaEvent() {
+    }
 
-	/**
-	 * The {@code audio} field.
-	 *
-	 * @return Whether the event is audio, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Boolean getAudio() {
-		return body != null ? body.audio : null;
-	}
+    /**
+     * The main body container for a MemberMediaEvent.
+     */
+    static class Body extends AbstractChannelEvent.Body {
 
-	/**
-	 * The {@code media} field.
-	 *
-	 * @return The media object, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public MemberMedia getMedia() {
-		return body != null ? body.media : null;
-	}
+        @JsonProperty("audio")
+        Boolean audio;
+
+        @JsonProperty("media")
+        MemberMedia media;
+    }
+
+    /**
+     * The {@code audio} field.
+     *
+     * @return Whether the event is audio, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Boolean getAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code media} field.
+     *
+     * @return The media object, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public MemberMedia getMedia() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

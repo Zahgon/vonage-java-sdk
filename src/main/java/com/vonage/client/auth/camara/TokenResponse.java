@@ -19,28 +19,31 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public final class TokenResponse extends JsonableBaseObject {
+
     private String accessToken, refreshToken, tokenType;
+
     private Integer expiresIn;
 
-    private TokenResponse() {}
+    private TokenResponse() {
+    }
 
     @JsonProperty("access_token")
     public String getAccessToken() {
-        return accessToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("refresh_token")
     public String getRefreshToken() {
-        return refreshToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("token_type")
     public String getTokenType() {
-        return tokenType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("expires_in")
     public Integer getExpiresIn() {
-        return expiresIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

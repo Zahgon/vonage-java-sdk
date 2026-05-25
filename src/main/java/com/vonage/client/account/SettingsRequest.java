@@ -22,6 +22,7 @@ import java.util.Map;
  * Request wrapper for updating account settings using {@linkplain AccountClient#updateSettings(SettingsRequest)}.
  */
 public class SettingsRequest extends AbstractQueryParamsRequest {
+
     private final String incomingSmsUrl, deliveryReceiptUrl;
 
     /**
@@ -44,7 +45,7 @@ public class SettingsRequest extends AbstractQueryParamsRequest {
      * @return The incoming SMS URL, or {@code null} if unspecified.
      */
     public String getIncomingSmsUrl() {
-        return incomingSmsUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,14 +55,11 @@ public class SettingsRequest extends AbstractQueryParamsRequest {
      * @return The delivery receipt URL, or {@code null} if unspecified.
      */
     public String getDeliveryReceiptUrl() {
-        return deliveryReceiptUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("moCallBackUrl", incomingSmsUrl);
-        conditionalAdd("drCallBackUrl", deliveryReceiptUrl);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

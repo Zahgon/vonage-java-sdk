@@ -20,6 +20,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 
 public enum InsightStatus {
+
     /**
      * Request accepted for delivery.
      */
@@ -76,18 +77,7 @@ public enum InsightStatus {
      */
     @JsonCreator
     public static InsightStatus fromInt(int insightStatus) {
-        if (insightStatus >= 43 && insightStatus <= 45) {
-            InsightStatus lnr = InsightStatus.LOOKUP_NOT_RETURNED;
-            lnr.statusCode = insightStatus;
-            return lnr;
-        }
-        return Arrays.stream(InsightStatus.values())
-                .filter(status -> status.statusCode == insightStatus)
-                .findAny().orElseGet(() -> {
-                    InsightStatus wildcard = UNKNOWN;
-                    wildcard.statusCode = insightStatus;
-                    return wildcard;
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,6 +85,6 @@ public enum InsightStatus {
      */
     @JsonValue
     public int getInsightStatus() {
-        return statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

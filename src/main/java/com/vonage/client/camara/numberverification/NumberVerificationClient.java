@@ -36,8 +36,11 @@ import java.util.UUID;
  */
 @Deprecated
 public class NumberVerificationClient extends NetworkApiClient {
+
     final RestEndpoint<VerifyNumberRequest, VerifyNumberResponse> verifyNumber;
+
     private final UUID appId;
+
     private VerifyNumberRequest cachedRequest;
 
     /**
@@ -49,14 +52,10 @@ public class NumberVerificationClient extends NetworkApiClient {
     public NumberVerificationClient(HttpWrapper wrapper) {
         super(wrapper);
         appId = wrapper.getApplicationId();
-
-        verifyNumber = DynamicEndpoint.<VerifyNumberRequest, VerifyNumberResponse> builder(VerifyNumberResponse.class)
-                .authMethod(NetworkAuthMethod.class).requestMethod(HttpMethod.POST)
-                .responseExceptionType(CamaraResponseException.class).pathGetter((de, req) -> {
-                    setNetworkAuth(new TokenRequest(req.redirectUrl, req.getCode()));
-                    return getCamaraBaseUri() + "number-verification/v031/verify";
-                })
-                .wrapper(wrapper).build();
+        verifyNumber = DynamicEndpoint.<VerifyNumberRequest, VerifyNumberResponse>builder(VerifyNumberResponse.class).authMethod(NetworkAuthMethod.class).requestMethod(HttpMethod.POST).responseExceptionType(CamaraResponseException.class).pathGetter((de, req) -> {
+            setNetworkAuth(new TokenRequest(req.redirectUrl, req.getCode()));
+            return getCamaraBaseUri() + "number-verification/v031/verify";
+        }).wrapper(wrapper).build();
     }
 
     /**
@@ -79,8 +78,7 @@ public class NumberVerificationClient extends NetworkApiClient {
      * of {@link #verifyNumber(String)} will be {@code false}.
      */
     public URI initiateVerification(String phoneNumber, URI redirectUrl, String state) {
-        cachedRequest = new VerifyNumberRequest(phoneNumber, redirectUrl);
-        return new FrontendAuthRequest(phoneNumber, redirectUrl, appId, state).buildOidcUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,10 +98,7 @@ public class NumberVerificationClient extends NetworkApiClient {
      * @throws CamaraResponseException If there was an error in communicating with the Number Verification API.
      */
     public boolean verifyNumber(String code) {
-        if (cachedRequest == null) {
-            throw new IllegalStateException("You must first call initiateVerification using this client.");
-        }
-        return verifyNumber(cachedRequest.withCode(code));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,14 +121,13 @@ public class NumberVerificationClient extends NetworkApiClient {
      * @throws CamaraResponseException If there was an error in communicating with the Number Verification API.
      */
     public boolean verifyNumber(String phoneNumber, URI redirectUri, String code) {
-        return verifyNumber(new VerifyNumberRequest(phoneNumber, redirectUri).withCode(code));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean verifyNumber(VerifyNumberRequest request) {
         try {
             return verifyNumber.execute(request).getDevicePhoneNumberVerified();
-        }
-        finally {
+        } finally {
             cachedRequest = null;
         }
     }

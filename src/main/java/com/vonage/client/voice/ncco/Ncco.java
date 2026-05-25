@@ -25,6 +25,7 @@ import java.util.Collections;
  * Vonage Call Control Object for controlling the flow of a Voice API call.
  */
 public class Ncco implements Jsonable {
+
     @JsonValue
     private final Collection<? extends Action> actions;
 
@@ -59,6 +60,6 @@ public class Ncco implements Jsonable {
      * @return The call actions to take in execution order.
      */
     public Collection<? extends Action> getActions() {
-        return actions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

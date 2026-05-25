@@ -24,20 +24,15 @@ import com.vonage.client.common.HttpMethod;
  * VonageClient#getRedactClient()}.
  */
 public class RedactClient {
+
     final RestEndpoint<RedactRequest, Void> redactTransaction;
 
     public RedactClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         final class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .wrapper(wrapper).requestMethod(HttpMethod.POST)
-                        .responseExceptionType(RedactResponseException.class)
-                        .authMethod(ApiKeyHeaderAuthMethod.class)
-                        .pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig()
-                                .getApiBaseUri() + "/v1/redact/transaction"
-                        )
-                );
+                super(DynamicEndpoint.<T, R>builder(type).wrapper(wrapper).requestMethod(HttpMethod.POST).responseExceptionType(RedactResponseException.class).authMethod(ApiKeyHeaderAuthMethod.class).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/v1/redact/transaction"));
             }
         }
         redactTransaction = new Endpoint<>();
@@ -52,7 +47,7 @@ public class RedactClient {
      * @throws RedactResponseException If the API response indicates a failure.
      */
     public void redactTransaction(String id, Product product) throws VonageResponseParseException, VonageClientException {
-        redactTransaction(new RedactRequest(id, product));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,9 +60,7 @@ public class RedactClient {
      * @throws RedactResponseException If the API response indicates a failure.
      */
     public void redactTransaction(String id, Product product, Type type) throws VonageResponseParseException, VonageClientException {
-        RedactRequest request = new RedactRequest(id, product);
-        request.setType(type);
-        redactTransaction(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,12 +71,6 @@ public class RedactClient {
      * @throws RedactResponseException If the API response indicates a failure.
      */
     void redactTransaction(RedactRequest redactRequest) throws VonageResponseParseException, VonageClientException {
-        if (redactRequest.getId() == null || redactRequest.getProduct() == null) {
-            throw new IllegalArgumentException("Redact transaction id and product are required.");
-        }
-        if (redactRequest.getProduct() == Product.SMS && redactRequest.getType() == null) {
-            throw new IllegalArgumentException("Redacting SMS requires a type.");
-        }
-        redactTransaction.execute(redactRequest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

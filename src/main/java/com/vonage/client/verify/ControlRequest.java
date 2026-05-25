@@ -19,7 +19,9 @@ import com.vonage.client.AbstractQueryParamsRequest;
 import java.util.Map;
 
 public class ControlRequest extends AbstractQueryParamsRequest {
+
     private final String requestId;
+
     private final VerifyControlCommand command;
 
     public ControlRequest(String requestId, VerifyControlCommand command) {
@@ -28,18 +30,15 @@ public class ControlRequest extends AbstractQueryParamsRequest {
     }
 
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VerifyControlCommand getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("request_id", requestId);
-        conditionalAdd("cmd", command);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

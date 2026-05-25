@@ -26,20 +26,23 @@ import java.util.Objects;
  * An NCCO stream action which allows for media to be streamed to a call.
  */
 public class StreamAction extends JsonableBaseObject implements Action {
+
     private Collection<URI> streamUrl;
+
     private Double level;
+
     private Boolean bargeIn;
+
     private Integer loop;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    StreamAction() {}
+    StreamAction() {
+    }
 
     private StreamAction(Builder builder) {
-        streamUrl = Collections.singleton(URI.create(
-                Objects.requireNonNull(builder.streamUrl, "Stream URL is required")
-        ));
+        streamUrl = Collections.singleton(URI.create(Objects.requireNonNull(builder.streamUrl, "Stream URL is required")));
         level = builder.level;
         bargeIn = builder.bargeIn;
         loop = builder.loop;
@@ -47,7 +50,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "stream";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +60,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("streamUrl")
     public Collection<URI> getStreamUrl() {
-        return streamUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +71,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("level")
     public Double getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +84,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("bargeIn")
     public Boolean getBargeIn() {
-        return bargeIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +95,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("loop")
     public Integer getLoop() {
-        return loop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +106,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder(String streamUrl) {
-        return builder().streamUrl(streamUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,19 +116,24 @@ public class StreamAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder to create a StreamAction. The stream URL is mandatory.
      */
     public static class Builder {
+
         private String streamUrl;
+
         private Double level;
+
         private Boolean bargeIn;
+
         private Integer loop;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * URL to an MP3 or 16-bit WAV audio file to stream into the Call or Conversation.
@@ -135,8 +143,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder streamUrl(String streamUrl) {
-            this.streamUrl = streamUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -148,8 +155,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder level(double level) {
-            this.level = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,8 +169,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder bargeIn(boolean bargeIn) {
-            this.bargeIn = bargeIn;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -176,8 +181,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder loop(int loop) {
-            this.loop = loop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -186,7 +190,7 @@ public class StreamAction extends JsonableBaseObject implements Action {
          * @return A new SteamAction object from the stored builder options.
          */
         public StreamAction build() {
-            return new StreamAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

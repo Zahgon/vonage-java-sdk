@@ -19,125 +19,128 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public class CreateSubaccountRequest extends JsonableBaseObject {
-	String primaryAccountApiKey;
-	private final String name, secret;
-	private final Boolean usePrimaryAccountBalance;
 
-	CreateSubaccountRequest(Builder builder) {
-		if ((name = builder.name) == null || (name.trim().isEmpty() || name.length() > 80) ){
-			throw new IllegalArgumentException("Name must be between 1 and 80 characters long.");
-		}
-		if ((secret = builder.secret) != null && (secret.trim().length() < 8 || secret.length() > 25)) {
-			throw new IllegalArgumentException("Secret must be between 8 and 25 characters long.");
-		}
-		usePrimaryAccountBalance = builder.usePrimaryAccountBalance;
-	}
+    String primaryAccountApiKey;
 
-	/**
-	 * The primary account's API key.
-	 *
-	 * @return The primary account API key.
-	 */
-	@JsonProperty("primary_account_api_key")
-	String getPrimaryAccountApiKey() {
-		return primaryAccountApiKey;
-	}
+    private final String name, secret;
 
-	/**
-	 * Name of the subaccount.
-	 *
-	 * @return The subaccount name.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    private final Boolean usePrimaryAccountBalance;
 
-	/**
-	 * Whether to use the primary account's balance.
-	 *
-	 * @return {@code true} if the balance is shared with the primary account or {@code null} if unspecified (the default).
-	 */
-	@JsonProperty("use_primary_account_balance")
-	public Boolean getUsePrimaryAccountBalance() {
-		return usePrimaryAccountBalance;
-	}
+    CreateSubaccountRequest(Builder builder) {
+        if ((name = builder.name) == null || (name.trim().isEmpty() || name.length() > 80)) {
+            throw new IllegalArgumentException("Name must be between 1 and 80 characters long.");
+        }
+        if ((secret = builder.secret) != null && (secret.trim().length() < 8 || secret.length() > 25)) {
+            throw new IllegalArgumentException("Secret must be between 8 and 25 characters long.");
+        }
+        usePrimaryAccountBalance = builder.usePrimaryAccountBalance;
+    }
 
-	/**
-	 * Subaccount API secret.
-	 *
-	 * @return The secret to associate with this API key.
-	 */
-	@JsonProperty("secret")
-	public String getSecret() {
-		return secret;
-	}
-	
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static class Builder {
-		private String name, secret;
-		private Boolean usePrimaryAccountBalance;
-	
-		Builder() {}
+    /**
+     * The primary account's API key.
+     *
+     * @return The primary account API key.
+     */
+    @JsonProperty("primary_account_api_key")
+    String getPrimaryAccountApiKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) Name of the subaccount.
-		 *
-		 * @param name Subaccount display name.
-		 *
-		 * @return This builder.
-		 */
-		public Builder name(String name) {
-			this.name = name;
-			return this;
-		}
+    /**
+     * Name of the subaccount.
+     *
+     * @return The subaccount name.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Whether to use the primary account's balance.
-		 *
-		 * @param usePrimaryAccountBalance {@code true} if the balance should be shared with the primary account.
-		 *
-		 * @return This builder.
-		 */
-		public Builder usePrimaryAccountBalance(boolean usePrimaryAccountBalance) {
-			this.usePrimaryAccountBalance = usePrimaryAccountBalance;
-			return this;
-		}
+    /**
+     * Whether to use the primary account's balance.
+     *
+     * @return {@code true} if the balance is shared with the primary account or {@code null} if unspecified (the default).
+     */
+    @JsonProperty("use_primary_account_balance")
+    public Boolean getUsePrimaryAccountBalance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Secret for the subaccount. The requirements are as follows:
-		 * <ul>
-		 *   <li>Between 8 and 25 characters long</li>
-		 *   <li>1 lowercase letter</li>
-		 *   <li>1 capital letter</li>
-		 *   <li>1 digit</li>
-		 *   <li>Must be unique.</li>
-		 * </ul>
-		 *
-		 * @param secret Subaccount API secret.
-		 *
-		 * @return This builder.
-		 */
-		public Builder secret(String secret) {
-			this.secret = secret;
-			return this;
-		}
-	
-		/**
-		 * Builds the {@linkplain CreateSubaccountRequest}.
-		 *
-		 * @return An instance of CreateSubaccountRequest, populated with all fields from this builder.
-		 */
-		public CreateSubaccountRequest build() {
-			return new CreateSubaccountRequest(this);
-		}
-	}
+    /**
+     * Subaccount API secret.
+     *
+     * @return The secret to associate with this API key.
+     */
+    @JsonProperty("secret")
+    public String getSecret() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static class Builder {
+
+        private String name, secret;
+
+        private Boolean usePrimaryAccountBalance;
+
+        Builder() {
+        }
+
+        /**
+         * (REQUIRED) Name of the subaccount.
+         *
+         * @param name Subaccount display name.
+         *
+         * @return This builder.
+         */
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Whether to use the primary account's balance.
+         *
+         * @param usePrimaryAccountBalance {@code true} if the balance should be shared with the primary account.
+         *
+         * @return This builder.
+         */
+        public Builder usePrimaryAccountBalance(boolean usePrimaryAccountBalance) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Secret for the subaccount. The requirements are as follows:
+         * <ul>
+         *   <li>Between 8 and 25 characters long</li>
+         *   <li>1 lowercase letter</li>
+         *   <li>1 capital letter</li>
+         *   <li>1 digit</li>
+         *   <li>Must be unique.</li>
+         * </ul>
+         *
+         * @param secret Subaccount API secret.
+         *
+         * @return This builder.
+         */
+        public Builder secret(String secret) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain CreateSubaccountRequest}.
+         *
+         * @return An instance of CreateSubaccountRequest, populated with all fields from this builder.
+         */
+        public CreateSubaccountRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

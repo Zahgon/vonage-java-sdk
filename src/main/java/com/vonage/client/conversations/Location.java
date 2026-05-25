@@ -22,10 +22,13 @@ import com.vonage.client.JsonableBaseObject;
  * Describes parameters for a Location message in {@link MessageEvent#getLocation()}.
  */
 public final class Location extends JsonableBaseObject {
+
     private Double longitude, latitude;
+
     private String name, address;
 
-    Location() {}
+    Location() {
+    }
 
     Location(Builder builder) {
         longitude = builder.longitude;
@@ -41,7 +44,7 @@ public final class Location extends JsonableBaseObject {
      */
     @JsonProperty("longitude")
     public Double getLongitude() {
-        return longitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +54,7 @@ public final class Location extends JsonableBaseObject {
      */
     @JsonProperty("latitude")
     public Double getLatitude() {
-        return latitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +64,7 @@ public final class Location extends JsonableBaseObject {
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +74,7 @@ public final class Location extends JsonableBaseObject {
      */
     @JsonProperty("address")
     public String getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,17 +83,20 @@ public final class Location extends JsonableBaseObject {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for setting Location parameters.
      */
     public static final class Builder {
+
         private Double longitude, latitude;
+
         private String name, address;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Longitude of the location.
@@ -100,8 +106,7 @@ public final class Location extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder longitude(double longitude) {
-            this.longitude = longitude;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -112,8 +117,7 @@ public final class Location extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder latitude(double latitude) {
-            this.latitude = latitude;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -124,8 +128,7 @@ public final class Location extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -136,8 +139,7 @@ public final class Location extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder address(String address) {
-            this.address = address;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -146,7 +148,7 @@ public final class Location extends JsonableBaseObject {
          * @return A new Location instance, populated with all fields from this builder.
          */
         public Location build() {
-            return new Location(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

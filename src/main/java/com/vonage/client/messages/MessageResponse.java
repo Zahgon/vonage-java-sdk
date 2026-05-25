@@ -24,34 +24,36 @@ import java.util.UUID;
  * the returned response (HTTP 202 payload) is always the same format.
  */
 public class MessageResponse extends JsonableBaseObject {
-	private UUID messageUuid;
-	private String workflowId;
 
-	/**
-	 * Protected to prevent users from explicitly creating this object.
-	 */
-	protected MessageResponse() {
-	}
+    private UUID messageUuid;
 
-	/**
-	 * Returns the UUID of the message that was sent.
-	 *
-	 * @return The unique message ID.
-	 */
-	@JsonProperty("message_uuid")
-	public UUID getMessageUuid() {
-		return messageUuid;
-	}
+    private String workflowId;
 
-	/**
-	 * Returns the workflow ID of the message that was sent to track the failover (if applicable).
-	 *
-	 * @return The failover workflow ID, or {@code null} if absent / not applicable.
-	 *
-	 * @since 9.3.0
-	 */
-	@JsonProperty("workflow_id")
-	public String getWorkflowId() {
-		return workflowId;
-	}
+    /**
+     * Protected to prevent users from explicitly creating this object.
+     */
+    protected MessageResponse() {
+    }
+
+    /**
+     * Returns the UUID of the message that was sent.
+     *
+     * @return The unique message ID.
+     */
+    @JsonProperty("message_uuid")
+    public UUID getMessageUuid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the workflow ID of the message that was sent to track the failover (if applicable).
+     *
+     * @return The failover workflow ID, or {@code null} if absent / not applicable.
+     *
+     * @since 9.3.0
+     */
+    @JsonProperty("workflow_id")
+    public String getWorkflowId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

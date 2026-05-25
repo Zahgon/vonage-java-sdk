@@ -29,7 +29,7 @@ public class BasicInsightRequest extends BaseInsightRequest {
      * @return A new BasicInsightRequest object.
      */
     public static BasicInsightRequest withNumber(String number) {
-        return new Builder(number).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +41,7 @@ public class BasicInsightRequest extends BaseInsightRequest {
      * @return A new BasicInsightRequest object.
      */
     public static BasicInsightRequest withNumberAndCountry(String number, String country) {
-        return new Builder(number).country(country).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +52,7 @@ public class BasicInsightRequest extends BaseInsightRequest {
      * @return A new {@link Builder} instance.
      */
     public static Builder builder(String number) {
-        return new Builder(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,17 +62,19 @@ public class BasicInsightRequest extends BaseInsightRequest {
      * @return A new {@link Builder} instance.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         protected String number, country;
 
         protected Builder(String number) {
             this.number = number;
         }
 
-        protected Builder() {}
+        protected Builder() {
+        }
 
         /**
          * @param number A single phone number that you need insight about in national or international format.
@@ -80,8 +82,7 @@ public class BasicInsightRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder number(String number) {
-            this.number = number;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -90,15 +91,14 @@ public class BasicInsightRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder country(String country) {
-            this.country = country;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return A new {@link BasicInsightRequest} object from the stored builder options.
          */
         public BasicInsightRequest build() {
-            return new BasicInsightRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -22,13 +22,16 @@ import com.vonage.client.JsonableBaseObject;
  * Represents the DTMF event results in {@link EventWebhook#getDtmf()}.
  */
 public class DtmfResult extends JsonableBaseObject {
+
     private String digits;
+
     private boolean timedOut;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    DtmfResult() {}
+    DtmfResult() {
+    }
 
     /**
      * The button sequence pressed by the user.
@@ -37,7 +40,7 @@ public class DtmfResult extends JsonableBaseObject {
      */
     @JsonProperty("digits")
     public String getDigits() {
-        return digits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +50,6 @@ public class DtmfResult extends JsonableBaseObject {
      */
     @JsonProperty("timed_out")
     public boolean isTimedOut() {
-        return timedOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

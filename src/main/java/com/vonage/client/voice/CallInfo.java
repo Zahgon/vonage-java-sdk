@@ -23,18 +23,26 @@ import java.time.Instant;
  * Holds the information related to a call. It is obtained using {@link VoiceClient#listCalls()}.
  */
 public class CallInfo extends JsonableBaseObject {
+
     private CallEndpoint from, to;
+
     private String conversationUuid, uuid, network;
+
     private Double rate, price;
+
     private CallDirection direction;
+
     private Integer duration;
+
     private Instant startTime, endTime;
+
     private CallStatus status;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    CallInfo() {}
+    CallInfo() {
+    }
 
     /**
      * Call destination.
@@ -43,7 +51,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("to")
     public CallEndpoint getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +61,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("from")
     public CallEndpoint getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +71,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("uuid")
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +81,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("conversation_uuid")
     public String getConversationUuid() {
-        return conversationUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +92,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("duration")
     public Integer getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +103,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("start_time")
     public Instant getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +114,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("end_time")
     public Instant getEndTime() {
-        return endTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +125,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("price")
     public Double getPrice() {
-        return price;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +136,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("rate")
     public Double getRate() {
-        return rate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +146,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public CallStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +156,7 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("direction")
     public CallDirection getDirection() {
-        return direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,16 +167,11 @@ public class CallInfo extends JsonableBaseObject {
      */
     @JsonProperty("network")
     public String getNetwork() {
-        return network;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "<CallInfo " +
-                "ID: " + getUuid() + ", " +
-                "From: " + getFrom().toLog() + ", " +
-                "To: " + getTo().toLog() + ", " +
-                "Status: " + getStatus() +
-                ">";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

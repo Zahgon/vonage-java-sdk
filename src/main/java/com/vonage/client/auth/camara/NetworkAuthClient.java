@@ -26,7 +26,9 @@ import java.util.Objects;
  * Used for obtaining access tokens for use with Vonage CAMARA APIs.
  */
 public class NetworkAuthClient {
+
     final RestEndpoint<BackendAuthRequest, BackendAuthResponse> backendAuth;
+
     final RestEndpoint<TokenRequest, TokenResponse> tokenRequest;
 
     /**
@@ -37,18 +39,11 @@ public class NetworkAuthClient {
     public NetworkAuthClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         final class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(String path, HttpMethod method, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .responseExceptionType(NetworkAuthResponseException.class)
-                        .wrapper(wrapper).requestMethod(method).urlFormEncodedContentType(true)
-                        .authMethod(JWTAuthMethod.class)
-                        .pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig()
-                                .getApiEuBaseUri() + "/oauth2/" + path
-                        )
-                );
+                super(DynamicEndpoint.<T, R>builder(type).responseExceptionType(NetworkAuthResponseException.class).wrapper(wrapper).requestMethod(method).urlFormEncodedContentType(true).authMethod(JWTAuthMethod.class).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getApiEuBaseUri() + "/oauth2/" + path));
             }
         }
-
         backendAuth = new Endpoint<>("bc-authorize", HttpMethod.POST);
         tokenRequest = new Endpoint<>("token", HttpMethod.POST);
     }
@@ -58,7 +53,7 @@ public class NetworkAuthClient {
     }
 
     public BackendAuthResponse buildOidcUrl(BackendAuthRequest request) {
-        return backendAuth.execute(validateRequest(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,6 +65,6 @@ public class NetworkAuthClient {
      * @since 8.9.0
      */
     public TokenResponse getCamaraToken(TokenRequest request) {
-        return tokenRequest.execute(validateRequest(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

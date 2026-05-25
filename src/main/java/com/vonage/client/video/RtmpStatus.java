@@ -26,46 +26,43 @@ import com.vonage.client.Jsonable;
  */
 public enum RtmpStatus {
 
-	/**
-	 * The Vonage video platform is in the process of connecting to the remote RTMP server.
-	 * This is the initial state, and it is the status if you start when there are no streams published in the session.
-	 * It changes to {@linkplain #LIVE} when there are streams (or it changes to one of the other states).
-	 */
-	CONNECTING,
+    /**
+     * The Vonage video platform is in the process of connecting to the remote RTMP server.
+     * This is the initial state, and it is the status if you start when there are no streams published in the session.
+     * It changes to {@linkplain #LIVE} when there are streams (or it changes to one of the other states).
+     */
+    CONNECTING,
+    /**
+     * The Vonage video platform has successfully connected to the remote RTMP server, and the media is streaming.
+     */
+    LIVE,
+    /**
+     * The Vonage video platform could not connect to the remote RTMP server. This is due to an unreachable server
+     * or an error in the RTMP handshake. Causes include rejected RTMP connections, non-existing RTMP applications,
+     * rejected stream names, authentication errors, etc. Check that the server is online, and that you have
+     * provided the correct server URL and stream name.
+     */
+    OFFLINE,
+    /**
+     * There is an error in the Vonage video platform.
+     */
+    ERROR;
 
-	/**
-	 * The Vonage video platform has successfully connected to the remote RTMP server, and the media is streaming.
-	 */
-	LIVE,
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The Vonage video platform could not connect to the remote RTMP server. This is due to an unreachable server
-	 * or an error in the RTMP handshake. Causes include rejected RTMP connections, non-existing RTMP applications,
-	 * rejected stream names, authentication errors, etc. Check that the server is online, and that you have
-	 * provided the correct server URL and stream name.
-	 */
-	OFFLINE,
-
-	/**
-	 * There is an error in the Vonage video platform.
-	 */
-	ERROR;
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
-
-	/**
-	 * Convert a string to an RtmpStatus enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The RtmpStatus as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static RtmpStatus fromString(String value) {
-		return Jsonable.fromString(value, RtmpStatus.class);
-	}
+    /**
+     * Convert a string to an RtmpStatus enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The RtmpStatus as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static RtmpStatus fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

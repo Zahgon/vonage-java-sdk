@@ -24,12 +24,14 @@ import com.vonage.client.JsonableBaseObject;
  * @since 9.0.0
  */
 class AbstractAudioResponse extends JsonableBaseObject {
+
     private String uuid, message;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    AbstractAudioResponse() {}
+    AbstractAudioResponse() {
+    }
 
     /**
      * UUID of the call to which the message was sent.
@@ -38,7 +40,7 @@ class AbstractAudioResponse extends JsonableBaseObject {
      */
     @JsonProperty("uuid")
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,6 +50,6 @@ class AbstractAudioResponse extends JsonableBaseObject {
      */
     @JsonProperty("message")
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

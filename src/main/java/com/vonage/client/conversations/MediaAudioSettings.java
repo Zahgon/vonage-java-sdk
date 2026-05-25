@@ -22,37 +22,39 @@ import com.vonage.client.JsonableBaseObject;
  * Represents the audio options in {@link MemberMedia#getAudioSettings}.
  */
 public class MediaAudioSettings extends JsonableBaseObject {
-	Boolean enabled, earmuffed, muted;
 
-	protected MediaAudioSettings() {}
+    Boolean enabled, earmuffed, muted;
 
-	/**
-	 * Whether audio is enabled.
-	 * 
-	 * @return {@code true} if enabled, or {@code null} if unspecified.
-	 */
-	@JsonProperty("enabled")
-	public Boolean getEnabled() {
-		return enabled;
-	}
+    protected MediaAudioSettings() {
+    }
 
-	/**
-	 * Whether hearing audio is disabled.
-	 * 
-	 * @return {@code true} if earmuffed, or {@code null} if unspecified.
-	 */
-	@JsonProperty("earmuffed")
-	public Boolean getEarmuffed() {
-		return earmuffed;
-	}
+    /**
+     * Whether audio is enabled.
+     *
+     * @return {@code true} if enabled, or {@code null} if unspecified.
+     */
+    @JsonProperty("enabled")
+    public Boolean getEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Whether producing audio is disabled.
-	 * 
-	 * @return {@code true} if muted, or {@code null} if unspecified.
-	 */
-	@JsonProperty("muted")
-	public Boolean getMuted() {
-		return muted;
-	}
+    /**
+     * Whether hearing audio is disabled.
+     *
+     * @return {@code true} if earmuffed, or {@code null} if unspecified.
+     */
+    @JsonProperty("earmuffed")
+    public Boolean getEarmuffed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Whether producing audio is disabled.
+     *
+     * @return {@code true} if muted, or {@code null} if unspecified.
+     */
+    @JsonProperty("muted")
+    public Boolean getMuted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

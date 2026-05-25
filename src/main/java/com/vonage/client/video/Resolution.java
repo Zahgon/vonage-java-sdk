@@ -11,63 +11,56 @@ import java.util.stream.Collectors;
  * Defines valid video resolutions for an archive.
  */
 public enum Resolution {
-	/**
-	 * 480p landscape (640x480)
-	 */
-	SD_LANDSCAPE("640x480"),
 
-	/**
-	 * 480p portrait (480x640)
-	 */
-	SD_PORTRAIT("480x640"),
+    /**
+     * 480p landscape (640x480)
+     */
+    SD_LANDSCAPE("640x480"),
+    /**
+     * 480p portrait (480x640)
+     */
+    SD_PORTRAIT("480x640"),
+    /**
+     * 720p landscape (1280x720)
+     */
+    HD_LANDSCAPE("1280x720"),
+    /**
+     * 720p portrait (720x1280)
+     */
+    HD_PORTRAIT("720x1280"),
+    /**
+     * 1080p landscape (1920x1080)
+     */
+    FHD_LANDSCAPE("1920x1080"),
+    /**
+     * 1080p portrait (1080x1920)
+     */
+    FHD_PORTRAIT("1080x1920");
 
-	/**
-	 * 720p landscape (1280x720)
-	 */
-	HD_LANDSCAPE("1280x720"),
+    private static final Map<String, Resolution> RESOLUTION_INDEX = Arrays.stream(Resolution.values()).collect(Collectors.toMap(Resolution::toString, Function.identity()));
 
-	/**
-	 * 720p portrait (720x1280)
-	 */
-	HD_PORTRAIT("720x1280"),
+    final String value;
 
-	/**
-	 * 1080p landscape (1920x1080)
-	 */
-	FHD_LANDSCAPE("1920x1080"),
+    Resolution(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * 1080p portrait (1080x1920)
-	 */
-	FHD_PORTRAIT("1080x1920");
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static final Map<String, Resolution> RESOLUTION_INDEX =
-			Arrays.stream(Resolution.values()).collect(Collectors.toMap(
-					Resolution::toString, Function.identity()
-			));
-
-	final String value;
-
-	Resolution(String value) {
-		this.value = value;
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return value;
-	}
-
-	/**
-	 * Parse a string to a Resolution enum.
-	 *
-	 * @param resolution The string to convert.
-	 *
-	 * @return The Resolution enum, or {@code null} if the string is null.
-	 * @throws IllegalArgumentException If the string is not a valid enum value.
-	 */
-	@JsonCreator
-	public static Resolution fromString(String resolution) {
-		return RESOLUTION_INDEX.getOrDefault(resolution, null);
-	}
+    /**
+     * Parse a string to a Resolution enum.
+     *
+     * @param resolution The string to convert.
+     *
+     * @return The Resolution enum, or {@code null} if the string is null.
+     * @throws IllegalArgumentException If the string is not a valid enum value.
+     */
+    @JsonCreator
+    public static Resolution fromString(String resolution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

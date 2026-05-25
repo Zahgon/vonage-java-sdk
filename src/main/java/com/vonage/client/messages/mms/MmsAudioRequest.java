@@ -22,49 +22,51 @@ import com.vonage.client.messages.internal.MessagePayload;
 
 public final class MmsAudioRequest extends MmsRequest implements CaptionMediaMessageRequest {
 
-	MmsAudioRequest(Builder builder) {
-		super(builder, MessageType.AUDIO);
-	}
+    MmsAudioRequest(Builder builder) {
+        super(builder, MessageType.AUDIO);
+    }
 
-	@JsonProperty("audio")
-	public MessagePayload getAudio() {
-		return media;
-	}
+    @JsonProperty("audio")
+    public MessagePayload getAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsAudioRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsAudioRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the audio attachment.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the audio. Must be between 1 and 2000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the audio attachment.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MmsAudioRequest build() {
-			return new MmsAudioRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the audio. Must be between 1 and 2000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsAudioRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

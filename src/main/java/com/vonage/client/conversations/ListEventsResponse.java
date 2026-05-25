@@ -25,22 +25,26 @@ import java.util.List;
  * HAL response for {@link ConversationsClient#listEvents(String, ListEventsRequest)}.
  */
 public final class ListEventsResponse extends HalPageResponse {
-	@JsonProperty("_embedded") private Embedded _embedded;
 
-	ListEventsResponse() {
-	}
+    @JsonProperty("_embedded")
+    private Embedded _embedded;
 
-	static final class Embedded extends JsonableBaseObject {
-		@JsonProperty("events") private List<Event> events;
-	}
+    ListEventsResponse() {
+    }
 
-	/**
-	 * Gets the events contained in the {@code _embedded} response.
-	 *
-	 * @return The events for this page.
-	 */
-	@JsonIgnore
-	public List<Event> getEvents() {
-		return _embedded != null ? _embedded.events : null;
-	}
+    static final class Embedded extends JsonableBaseObject {
+
+        @JsonProperty("events")
+        private List<Event> events;
+    }
+
+    /**
+     * Gets the events contained in the {@code _embedded} response.
+     *
+     * @return The events for this page.
+     */
+    @JsonIgnore
+    public List<Event> getEvents() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

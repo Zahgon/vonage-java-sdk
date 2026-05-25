@@ -16,21 +16,23 @@
 package com.vonage.client.video;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+
 /**
  * Defines values for the mediaMode parameter of the
  * {@link CreateSessionRequest.Builder#mediaMode(MediaMode mediaMode)} method.
  */
 public enum MediaMode {
+
     /**
      * The session will transmit streams using the Media Server. Value is "disabled".
      */
-    ROUTED ("disabled"),
+    ROUTED("disabled"),
     /**
      * The session will attempt to transmit streams directly between clients. If two clients
      * cannot send and receive each other's streams, due to firewalls on the clients' networks,
      * their streams will be relayed using the TURN Server. Value is "enabled".
      */
-    RELAYED ("enabled");
+    RELAYED("enabled");
 
     private final String serialized;
 
@@ -41,6 +43,6 @@ public enum MediaMode {
     @JsonValue
     @Override
     public String toString() {
-        return serialized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

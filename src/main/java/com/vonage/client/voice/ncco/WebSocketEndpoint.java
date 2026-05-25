@@ -29,9 +29,13 @@ import java.util.Map;
  * for an example.
  */
 public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndpoint {
+
     private final URI uri;
+
     private final String contentType;
+
     private final Map<String, ?> headers;
+
     private final Authorization authorization;
 
     private WebSocketEndpoint(Builder builder) {
@@ -43,7 +47,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
 
     @Override
     public EndpointType getType() {
-        return EndpointType.WEBSOCKET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +57,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
      */
     @JsonProperty("uri")
     public URI getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +67,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
      */
     @JsonProperty("content-type")
     public String getContentType() {
-        return contentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +77,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
      */
     @JsonProperty("headers")
     public Map<String, ?> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +89,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
      */
     @JsonProperty("authorization")
     public Authorization getAuthorization() {
-        return authorization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,16 +101,20 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
      * @return A new Builder.
      */
     public static Builder builder(String uri, String contentType) {
-        return new Builder(uri, contentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying properties of a WebSocket endpoint.
      */
     public static class Builder {
+
         private URI uri;
+
         private String contentType;
+
         private Map<String, ?> headers;
+
         private Authorization authorization;
 
         Builder(String uri, String contentType) {
@@ -122,8 +130,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @return This builder.
          */
         public Builder uri(URI uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -134,7 +141,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @return This builder.
          */
         public Builder uri(String uri) {
-            return uri(URI.create(uri));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -146,8 +153,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @return This builder.
          */
         public Builder contentType(String contentType) {
-            this.contentType = contentType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -159,7 +165,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @since 8.17.0
          */
         public Builder contentType(Websocket.ContentType contentType) {
-            return contentType(contentType.toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -170,8 +176,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @return This builder.
          */
         public Builder headers(Map<String, ?> headers) {
-            this.headers = headers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -184,8 +189,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @since 9.1.0
          */
         public Builder authorization(Authorization authorization) {
-            this.authorization = authorization;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -194,7 +198,7 @@ public class WebSocketEndpoint extends JsonableBaseObject implements ConnectEndp
          * @return A new WebSocketEndpoint instance.
          */
         public WebSocketEndpoint build() {
-            return new WebSocketEndpoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

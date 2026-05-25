@@ -22,51 +22,55 @@ import com.vonage.client.JsonableBaseObject;
  * Represents properties of a video project.
  */
 public class ProjectDetails extends JsonableBaseObject {
-	private String applicationId, name;
-	private ProjectStatus status;
-	private ProjectEnvironment environment;
-	private Long createdAt;
 
-	protected ProjectDetails() {
-	}
+    private String applicationId, name;
 
-	/**
-	 * @return The Vonage application ID.
-	 */
-	@JsonProperty("applicationId")
-	public String getApplicationId() {
-		return applicationId;
-	}
+    private ProjectStatus status;
 
-	/**
-	 * @return Whether the project is active or suspended.
-	 */
-	@JsonProperty("status")
-	public ProjectStatus getStatus() {
-		return status;
-	}
+    private ProjectEnvironment environment;
 
-	/**
-	 * @return The project name, if specified when created.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    private Long createdAt;
 
-	/**
-	 * @return The environment the project is running on.
-	 */
-	@JsonProperty("environment")
-	public ProjectEnvironment getEnvironment() {
-		return environment;
-	}
+    protected ProjectDetails() {
+    }
 
-	/**
-	 * @return The time at which the project was created (a UNIX timestamp, in milliseconds).
-	 */
-	@JsonProperty("createdAt")
-	public Long getCreatedAt() {
-		return createdAt;
-	}
+    /**
+     * @return The Vonage application ID.
+     */
+    @JsonProperty("applicationId")
+    public String getApplicationId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return Whether the project is active or suspended.
+     */
+    @JsonProperty("status")
+    public ProjectStatus getStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The project name, if specified when created.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The environment the project is running on.
+     */
+    @JsonProperty("environment")
+    public ProjectEnvironment getEnvironment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The time at which the project was created (a UNIX timestamp, in milliseconds).
+     */
+    @JsonProperty("createdAt")
+    public Long getCreatedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -26,9 +26,11 @@ import java.util.Map;
  * @since 8.5.0
  */
 public final class ConnectRequest extends AbstractSessionTokenRequest {
+
     private Websocket websocket;
 
-    private ConnectRequest() {}
+    private ConnectRequest() {
+    }
 
     private ConnectRequest(Builder builder) {
         super(builder);
@@ -42,7 +44,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
      */
     @JsonProperty("websocket")
     public Websocket getWebsocket() {
-        return websocket;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,18 +53,24 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for defining the fields in a ConnectRequest object.
      */
     public static final class Builder extends AbstractSessionTokenRequest.Builder<ConnectRequest, Builder> {
+
         String uri;
+
         Collection<String> streams;
+
         Map<String, String> headers;
+
         Websocket.AudioRate audioRate;
+
         Boolean bidirectional;
+
         /**
          * (OPTIONAL)
          * Whether the websocket is bidirectional.
@@ -71,8 +79,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder bidirectional(Boolean bidirectional) {
-            this.bidirectional = bidirectional;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Builder() {
@@ -90,7 +97,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          */
         @Override
         public Builder token(String token) {
-            return super.token(token);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -103,7 +110,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          */
         @Override
         public Builder sessionId(String sessionId) {
-            return super.sessionId(sessionId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -116,8 +123,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder uri(String uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -130,7 +136,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder streams(String... streams) {
-            return streams(Arrays.asList(streams));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,8 +148,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder streams(Collection<String> streams) {
-            this.streams = streams;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -155,8 +160,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder headers(Map<String, String> headers) {
-            this.headers = headers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -167,8 +171,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          * @return This builder.
          */
         public Builder audioRate(Websocket.AudioRate audioRate) {
-            this.audioRate = audioRate;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -178,7 +181,7 @@ public final class ConnectRequest extends AbstractSessionTokenRequest {
          */
         @Override
         public ConnectRequest build() {
-            return new ConnectRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

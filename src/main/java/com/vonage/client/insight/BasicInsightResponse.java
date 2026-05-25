@@ -22,18 +22,20 @@ import com.vonage.client.JsonableBaseObject;
  * Response object constructed from the JSON payload returned for Basic number insight requests.
  */
 public class BasicInsightResponse extends JsonableBaseObject {
-    private InsightStatus status;
-    private String statusMessage, requestId, internationalFormatNumber, nationalFormatNumber,
-            countryCode, countryCodeIso3, countryName, countryPrefix;
 
-    BasicInsightResponse() {}
+    private InsightStatus status;
+
+    private String statusMessage, requestId, internationalFormatNumber, nationalFormatNumber, countryCode, countryCodeIso3, countryName, countryPrefix;
+
+    BasicInsightResponse() {
+    }
 
     /**
      * @return The status code of the message, as an enum.
      */
     @JsonProperty("status")
     public InsightStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +43,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("status_message")
     public String getStatusMessage() {
-        return statusMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +52,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("request_id")
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +60,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("international_format_number")
     public String getInternationalFormatNumber() {
-        return internationalFormatNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +68,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("national_format_number")
     public String getNationalFormatNumber() {
-        return nationalFormatNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +76,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("country_code")
     public String getCountryCode() {
-        return countryCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +84,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("country_code_iso3")
     public String getCountryCodeIso3() {
-        return countryCodeIso3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +92,7 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("country_name")
     public String getCountryName() {
-        return countryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,6 +100,6 @@ public class BasicInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("country_prefix")
     public String getCountryPrefix() {
-        return countryPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

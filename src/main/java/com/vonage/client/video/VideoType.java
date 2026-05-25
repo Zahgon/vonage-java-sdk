@@ -23,36 +23,35 @@ import com.vonage.client.Jsonable;
  * Represents the video types returned in {@link GetStreamResponse#getVideoType()}.
  */
 public enum VideoType {
-	/**
-	 * Uses the camera as the video source.
-	 */
-	CAMERA,
 
-	/**
-	 * Uses screen sharing on the publisher as the video source.
-	 */
-	SCREEN,
+    /**
+     * Uses the camera as the video source.
+     */
+    CAMERA,
+    /**
+     * Uses screen sharing on the publisher as the video source.
+     */
+    SCREEN,
+    /**
+     * Published by a web client using an HTML VideoTrack element as the video source.
+     */
+    CUSTOM;
 
-	/**
-	 * Published by a web client using an HTML VideoTrack element as the video source.
-	 */
-	CUSTOM;
+    /**
+     * Convert a string to a VideoType enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The VideoType as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static VideoType fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Convert a string to a VideoType enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The VideoType as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static VideoType fromString(String value) {
-		return Jsonable.fromString(value, VideoType.class);
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

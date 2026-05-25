@@ -25,6 +25,7 @@ import java.util.Map;
  * @since 8.10.0
  */
 abstract class BaseNumberRequest extends AbstractQueryParamsRequest {
+
     private final String country, msisdn;
 
     protected BaseNumberRequest(String country, String msisdn) {
@@ -38,7 +39,7 @@ abstract class BaseNumberRequest extends AbstractQueryParamsRequest {
      * @return The number's country code.
      */
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,21 +48,15 @@ abstract class BaseNumberRequest extends AbstractQueryParamsRequest {
      * @return The MSISDN as a string.
      */
     public String getMsisdn() {
-        return msisdn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("country", country);
-        conditionalAdd("msisdn", msisdn);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String validateCountry(String country) {
-        if (country == null || country.length() != 2) {
-            throw new IllegalArgumentException("Country code is required in ISO 3166-1 alpha-2 format.");
-        }
-        return country.toUpperCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

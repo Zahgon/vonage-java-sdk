@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class MessageSubmittedEvent extends MessageStatusEvent {
 
-    MessageSubmittedEvent() {}
+    MessageSubmittedEvent() {
+    }
 
     MessageSubmittedEvent(Builder builder) {
         super(builder);
@@ -32,7 +33,7 @@ public final class MessageSubmittedEvent extends MessageStatusEvent {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +47,7 @@ public final class MessageSubmittedEvent extends MessageStatusEvent {
 
         @Override
         public MessageSubmittedEvent build() {
-            return new MessageSubmittedEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

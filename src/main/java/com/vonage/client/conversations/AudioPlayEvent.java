@@ -24,7 +24,8 @@ import java.util.UUID;
  */
 public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
 
-    AudioPlayEvent() {}
+    AudioPlayEvent() {
+    }
 
     private AudioPlayEvent(Builder builder) {
         super(builder);
@@ -38,7 +39,7 @@ public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
      */
     @JsonIgnore
     public UUID getPlayId() {
-        return body != null ? body.playId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +49,7 @@ public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
      */
     @JsonIgnore
     public URI getStreamUrl() {
-        return body != null && body.streamUrl != null && body.streamUrl.length > 0 ? body.streamUrl[0] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,10 +58,11 @@ public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends AudioOutEvent.Builder<AudioPlayEvent, Builder> {
+
         URI[] streamUrl;
 
         Builder() {
@@ -75,7 +77,7 @@ public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
          * @return This builder.
          */
         public Builder streamUrl(String streamUrl) {
-            return streamUrl(URI.create(streamUrl));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -86,13 +88,12 @@ public final class AudioPlayEvent extends AudioOutEvent<AudioPlayEventBody> {
          * @return This builder.
          */
         public Builder streamUrl(URI streamUrl) {
-            this.streamUrl = new URI[]{streamUrl};
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AudioPlayEvent build() {
-            return new AudioPlayEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

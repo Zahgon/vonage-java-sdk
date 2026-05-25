@@ -22,26 +22,28 @@ import com.vonage.client.common.E164;
  * Base class for channels with an E.164 phone number.
  */
 abstract class NumberChannel extends Channel {
-	private String number;
 
-	NumberChannel() {}
+    private String number;
 
-	/**
-	 * Creates a new channel with the specified number.
-	 *
-	 * @param number The phone number in E.164 format.
-	 */
-	NumberChannel(String number) {
-		this.number = new E164(number).toString();
-	}
+    NumberChannel() {
+    }
 
-	/**
-	 * Phone number for this channel.
-	 *
-	 * @return The number in E.164 format.
-	 */
-	@JsonProperty("number")
-	public String getNumber() {
-		return number;
-	}
+    /**
+     * Creates a new channel with the specified number.
+     *
+     * @param number The phone number in E.164 format.
+     */
+    NumberChannel(String number) {
+        this.number = new E164(number).toString();
+    }
+
+    /**
+     * Phone number for this channel.
+     *
+     * @return The number in E.164 format.
+     */
+    @JsonProperty("number")
+    public String getNumber() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

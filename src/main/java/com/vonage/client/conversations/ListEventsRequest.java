@@ -21,136 +21,133 @@ import java.util.Map;
  * Filters results for {@link ConversationsClient#listEvents(String, ListEventsRequest)}.
  */
 public class ListEventsRequest extends AbstractConversationsFilterRequest {
-	private final Boolean excludeDeletedEvents;
-	private final Integer startId, endId;
-	private final EventType eventType;
 
-	ListEventsRequest(Builder builder) {
-		super(builder);
-		excludeDeletedEvents = builder.excludeDeletedEvents;
-		startId = builder.startId;
-		endId = builder.endId;
-		eventType = builder.eventType;
-	}
-	
-	@Override
-	public Map<String, String> makeParams() {
-		Map<String, String> params = super.makeParams();
-		conditionalAdd("exclude_deleted_events", excludeDeletedEvents);
-		conditionalAdd("start_id", startId);
-		conditionalAdd("end_id", endId);
-		conditionalAdd("event_type", eventType);
-		return params;
-	}
+    private final Boolean excludeDeletedEvents;
 
-	/**
-	 * Whether to exclude deleted events from the results.
-	 * 
-	 * @return {@code true} to exclude deleted events, or {@code null} if unspecified.
-	 */
-	public Boolean getExcludeDeletedEvents() {
-		return excludeDeletedEvents;
-	}
+    private final Integer startId, endId;
 
-	/**
-	 * The ID to start returning events at.
-	 * 
-	 * @return The start ID as an Integer, or {@code null} if unspecified.
-	 */
-	public Integer getStartId() {
-		return startId;
-	}
+    private final EventType eventType;
 
-	/**
-	 * The ID to stop returning events at.
-	 * 
-	 * @return The end ID as an Integer, or {@code null} if unspecified.
-	 */
-	public Integer getEndId() {
-		return endId;
-	}
+    ListEventsRequest(Builder builder) {
+        super(builder);
+        excludeDeletedEvents = builder.excludeDeletedEvents;
+        startId = builder.startId;
+        endId = builder.endId;
+        eventType = builder.eventType;
+    }
 
-	/**
-	 * The type of event to search for. Does not currently support custom events.
-	 * 
-	 * @return The event type to search for, or {@code null} if unspecified.
-	 */
-	public EventType getEventType() {
-		return eventType;
-	}
+    @Override
+    public Map<String, String> makeParams() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * Whether to exclude deleted events from the results.
+     *
+     * @return {@code true} to exclude deleted events, or {@code null} if unspecified.
+     */
+    public Boolean getExcludeDeletedEvents() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListEventsRequest, Builder> {
-		private Boolean excludeDeletedEvents;
-		private Integer startId, endId;
-		private EventType eventType;
-	
-		Builder() {}
-	
-		/**
-		 * Whether to exclude deleted events from the results.
-		 *
-		 * @param excludeDeletedEvents {@code true} to exclude deleted events, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder excludeDeletedEvents(boolean excludeDeletedEvents) {
-			this.excludeDeletedEvents = excludeDeletedEvents;
-			return this;
-		}
+    /**
+     * The ID to start returning events at.
+     *
+     * @return The start ID as an Integer, or {@code null} if unspecified.
+     */
+    public Integer getStartId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * The ID to start returning events at.
-		 *
-		 * @param startId The start ID as an int.
-		 *
-		 * @return This builder.
-		 */
-		public Builder startId(int startId) {
-			this.startId = startId;
-			return this;
-		}
+    /**
+     * The ID to stop returning events at.
+     *
+     * @return The end ID as an Integer, or {@code null} if unspecified.
+     */
+    public Integer getEndId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * The ID to stop returning events at.
-		 *
-		 * @param endId The end ID as an int.
-		 *
-		 * @return This builder.
-		 */
-		public Builder endId(int endId) {
-			this.endId = endId;
-			return this;
-		}
+    /**
+     * The type of event to search for. Does not currently support custom events.
+     *
+     * @return The event type to search for, or {@code null} if unspecified.
+     */
+    public EventType getEventType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * The type of event to search for. Does not currently support custom events.
-		 *
-		 * @param eventType The event type to search for as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder eventType(EventType eventType) {
-			this.eventType = eventType;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Builds the {@linkplain ListEventsRequest}.
-		 *
-		 * @return An instance of ListEventsRequest, populated with all fields from this builder.
-		 */
-		public ListEventsRequest build() {
-			return new ListEventsRequest(this);
-		}
-	}
+    public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListEventsRequest, Builder> {
+
+        private Boolean excludeDeletedEvents;
+
+        private Integer startId, endId;
+
+        private EventType eventType;
+
+        Builder() {
+        }
+
+        /**
+         * Whether to exclude deleted events from the results.
+         *
+         * @param excludeDeletedEvents {@code true} to exclude deleted events, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder excludeDeletedEvents(boolean excludeDeletedEvents) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * The ID to start returning events at.
+         *
+         * @param startId The start ID as an int.
+         *
+         * @return This builder.
+         */
+        public Builder startId(int startId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * The ID to stop returning events at.
+         *
+         * @param endId The end ID as an int.
+         *
+         * @return This builder.
+         */
+        public Builder endId(int endId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * The type of event to search for. Does not currently support custom events.
+         *
+         * @param eventType The event type to search for as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder eventType(EventType eventType) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain ListEventsRequest}.
+         *
+         * @return An instance of ListEventsRequest, populated with all fields from this builder.
+         */
+        public ListEventsRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

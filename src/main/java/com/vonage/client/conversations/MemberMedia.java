@@ -22,117 +22,118 @@ import com.vonage.client.JsonableBaseObject;
  * Contains the media properties for {@link Member#getMedia()}.
  */
 public final class MemberMedia extends JsonableBaseObject {
-	private Boolean audio;
-	private MediaAudioSettings audioSettings;
 
-	MemberMedia(Builder builder) {
-		audio = builder.audio;
-		audioSettings = builder.audioSettings;
-	}
+    private Boolean audio;
 
-	MemberMedia() {
-	}
+    private MediaAudioSettings audioSettings;
 
-	/**
-	 * Whether the media has audio.
-	 * 
-	 * @return {@code true} if audio is present, or {@code null} if unspecified.
-	 */
-	@JsonProperty("audio")
-	public Boolean getAudio() {
-		return audio;
-	}
+    MemberMedia(Builder builder) {
+        audio = builder.audio;
+        audioSettings = builder.audioSettings;
+    }
 
-	/**
-	 * Audio-related properties.
-	 * 
-	 * @return The audio settings object, or {@code null} if not applicable.
-	 */
-	@JsonProperty("audio_settings")
-	public MediaAudioSettings getAudioSettings() {
-		return audioSettings;
-	}
+    MemberMedia() {
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * Whether the media has audio.
+     *
+     * @return {@code true} if audio is present, or {@code null} if unspecified.
+     */
+    @JsonProperty("audio")
+    public Boolean getAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder for constructing MemberMedia. All fields are optional.
-	 */
-	public static final class Builder {
-		private Boolean audio;
-		private MediaAudioSettings audioSettings;
+    /**
+     * Audio-related properties.
+     *
+     * @return The audio settings object, or {@code null} if not applicable.
+     */
+    @JsonProperty("audio_settings")
+    public MediaAudioSettings getAudioSettings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private Builder() {}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private MediaAudioSettings initAudioSettings() {
-			if (audioSettings == null) {
-				audioSettings = new MediaAudioSettings();
-			}
-			return audioSettings;
-		}
+    /**
+     * Builder for constructing MemberMedia. All fields are optional.
+     */
+    public static final class Builder {
 
-		/**
-		 * Sets the audio property.
-		 *
-		 * @param audio Whether the event is audio.
-		 *
-		 * @return This builder.
-		 */
-		public Builder audio(boolean audio) {
-			this.audio = audio;
-			return this;
-		}
+        private Boolean audio;
 
-		/**
-		 * Sets the media audio enabled property.
-		 *
-		 * @param enabled Whether the media audio is enabled.
-		 *
-		 * @return This builder.
-		 */
-		public Builder audioEnabled(boolean enabled) {
-			initAudioSettings().enabled = enabled;
-			return this;
-		}
+        private MediaAudioSettings audioSettings;
 
-		/**
-		 * Sets the media audio earmuffed property.
-		 *
-		 * @param earmuffed Whether the media audio is earmuffed.
-		 *
-		 * @return This builder.
-		 */
-		public Builder earmuffed(boolean earmuffed) {
-			initAudioSettings().earmuffed = earmuffed;
-			return this;
-		}
+        private Builder() {
+        }
 
-		/**
-		 * Sets the media audio muted property.
-		 *
-		 * @param muted Whether the media audio is muted.
-		 *
-		 * @return This builder.
-		 */
-		public Builder muted(boolean muted) {
-			initAudioSettings().muted = muted;
-			return this;
-		}
+        private MediaAudioSettings initAudioSettings() {
+            if (audioSettings == null) {
+                audioSettings = new MediaAudioSettings();
+            }
+            return audioSettings;
+        }
 
-		/**
-		 * Builds the {@linkplain MemberMedia}.
-		 *
-		 * @return An instance of MemberMedia, populated with all fields from this builder.
-		 */
-		public MemberMedia build() {
-			return new MemberMedia(this);
-		}
-	}
+        /**
+         * Sets the audio property.
+         *
+         * @param audio Whether the event is audio.
+         *
+         * @return This builder.
+         */
+        public Builder audio(boolean audio) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Sets the media audio enabled property.
+         *
+         * @param enabled Whether the media audio is enabled.
+         *
+         * @return This builder.
+         */
+        public Builder audioEnabled(boolean enabled) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Sets the media audio earmuffed property.
+         *
+         * @param earmuffed Whether the media audio is earmuffed.
+         *
+         * @return This builder.
+         */
+        public Builder earmuffed(boolean earmuffed) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Sets the media audio muted property.
+         *
+         * @param muted Whether the media audio is muted.
+         *
+         * @return This builder.
+         */
+        public Builder muted(boolean muted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain MemberMedia}.
+         *
+         * @return An instance of MemberMedia, populated with all fields from this builder.
+         */
+        public MemberMedia build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

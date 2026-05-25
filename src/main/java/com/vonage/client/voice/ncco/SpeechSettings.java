@@ -25,16 +25,22 @@ import java.util.Collections;
  * ASR (Automatic Speech Recognition) settings for Input Actions that will be added to a NCCO object.
  */
 public class SpeechSettings extends JsonableBaseObject {
+
     private Collection<String> uuid, context;
+
     private Double endOnSilence;
+
     private Integer startTimeout, maxDuration, sensitivity;
+
     private Language language;
+
     private Boolean saveAudio;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    SpeechSettings() {}
+    SpeechSettings() {
+    }
 
     private SpeechSettings(Builder builder) {
         if (builder.uuid != null) {
@@ -64,7 +70,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("uuid")
     public Collection<String> getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +80,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("language")
     public Language getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +90,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("context")
     public Collection<String> getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +100,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("endOnSilence")
     public Double getEndOnSilence() {
-        return endOnSilence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +110,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("startTimeout")
     public Integer getStartTimeout() {
-        return startTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +120,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("maxDuration")
     public Integer getMaxDuration() {
-        return maxDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +130,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("sensitivity")
     public Integer getSensitivity() {
-        return sensitivity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +140,7 @@ public class SpeechSettings extends JsonableBaseObject {
      */
     @JsonProperty("saveAudio")
     public Boolean getSaveAudio() {
-        return saveAudio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +150,7 @@ public class SpeechSettings extends JsonableBaseObject {
      * @since 8.2.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,14 +159,21 @@ public class SpeechSettings extends JsonableBaseObject {
      * @since 8.2.0
      */
     public static final class Builder {
+
         private String uuid;
+
         private Collection<String> context;
+
         private Integer startTimeout, maxDuration, sensitivity;
+
         private Double endOnSilence;
+
         private Language language;
+
         private Boolean saveAudio;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * The unique ID of the Call leg for the user to capture the speech of.
@@ -170,8 +183,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder uuid(String uuid) {
-            this.uuid = uuid;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,8 +195,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @see #context(String...)
          */
         public Builder context(Collection<String> context) {
-            this.context = context;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,7 +206,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @see #context(Collection)
          */
         public Builder context(String... context) {
-            return context(Arrays.asList(context));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -206,8 +217,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder endOnSilence(double endOnSilence) {
-            this.endOnSilence = endOnSilence;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -218,20 +228,18 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder startTimeout(int startTimeout) {
-            this.startTimeout = startTimeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Controls maximum speech duration (from the moment user starts speaking). The default value is
          * 60 (seconds). The range of possible values is between 1 and 60 seconds.
-         * 
+         *
          * @param maxDuration The maximum speech duration in seconds as an integer.
          * @return This builder.
          */
         public Builder maxDuration(int maxDuration) {
-            this.maxDuration = maxDuration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -242,8 +250,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder sensitivity(int sensitivity) {
-            this.sensitivity = sensitivity;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -253,8 +260,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder language(Language language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -265,8 +271,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder saveAudio(boolean saveAudio) {
-            this.saveAudio = saveAudio;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -275,7 +280,7 @@ public class SpeechSettings extends JsonableBaseObject {
          * @return A new SpeechSettings instance.
          */
         public SpeechSettings build() {
-            return new SpeechSettings(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

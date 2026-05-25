@@ -21,43 +21,47 @@ import java.time.Instant;
 
 /**
  * Response containing SIM swap information for a phone number.
- * 
+ *
  * @since 9.1.0
  */
 public class SimSwapInsightResponse extends JsonableBaseObject {
+
     private Instant latestSimSwapAt;
+
     private Boolean isSwapped;
+
     private InsightStatus status;
-    
-    protected SimSwapInsightResponse() {}
-    
+
+    protected SimSwapInsightResponse() {
+    }
+
     /**
      * Gets the date and time of the latest SIM swap.
-     * 
+     *
      * @return The latest SIM swap timestamp, or {@code null} if unavailable.
      */
     @JsonProperty("latest_sim_swap_at")
     public Instant getLatestSimSwapAt() {
-        return latestSimSwapAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Indicates whether the SIM card was swapped during the specified period.
-     * 
+     *
      * @return {@code true} if swapped, {@code false} otherwise, or {@code null} if unknown.
      */
     @JsonProperty("is_swapped")
     public Boolean getIsSwapped() {
-        return isSwapped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the status of this insight.
-     * 
+     *
      * @return The insight status.
      */
     @JsonProperty("status")
     public InsightStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

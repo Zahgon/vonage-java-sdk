@@ -26,208 +26,206 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public class RcsSuggestedActionViewLocation extends JsonableBaseObject implements RcsSuggestion {
-	private String text, postbackData, latitude, longitude, pinLabel;
-	private URI fallbackUrl;
 
-	protected RcsSuggestedActionViewLocation() {
-	}
+    private String text, postbackData, latitude, longitude, pinLabel;
 
-	private RcsSuggestedActionViewLocation(Builder builder) {
-		this.text = Objects.requireNonNull(builder.text, "Text is required.");
-		if (text.length() > 25) {
-			throw new IllegalArgumentException("Text must be 25 characters or less.");
-		}
-		this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
-		this.latitude = Objects.requireNonNull(builder.latitude, "Latitude is required.");
-		this.longitude = Objects.requireNonNull(builder.longitude, "Longitude is required.");
-		this.pinLabel = Objects.requireNonNull(builder.pinLabel, "Pin label is required.");
-		this.fallbackUrl = builder.fallbackUrl;
-	}
+    private URI fallbackUrl;
 
-	@Override
-	@JsonProperty("type")
-	public String getType() {
-		return "view_location";
-	}
+    protected RcsSuggestedActionViewLocation() {
+    }
 
-	@Override
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    private RcsSuggestedActionViewLocation(Builder builder) {
+        this.text = Objects.requireNonNull(builder.text, "Text is required.");
+        if (text.length() > 25) {
+            throw new IllegalArgumentException("Text must be 25 characters or less.");
+        }
+        this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
+        this.latitude = Objects.requireNonNull(builder.latitude, "Latitude is required.");
+        this.longitude = Objects.requireNonNull(builder.longitude, "Longitude is required.");
+        this.pinLabel = Objects.requireNonNull(builder.pinLabel, "Pin label is required.");
+        this.fallbackUrl = builder.fallbackUrl;
+    }
 
-	@Override
-	@JsonProperty("postback_data")
-	public String getPostbackData() {
-		return postbackData;
-	}
+    @Override
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The latitude of the location to view.
-	 *
-	 * @return The latitude string.
-	 */
-	@JsonProperty("latitude")
-	public String getLatitude() {
-		return latitude;
-	}
+    @Override
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The longitude of the location to view.
-	 *
-	 * @return The longitude string.
-	 */
-	@JsonProperty("longitude")
-	public String getLongitude() {
-		return longitude;
-	}
+    @Override
+    @JsonProperty("postback_data")
+    public String getPostbackData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A label to display on the location pin.
-	 *
-	 * @return The pin label.
-	 */
-	@JsonProperty("pin_label")
-	public String getPinLabel() {
-		return pinLabel;
-	}
+    /**
+     * The latitude of the location to view.
+     *
+     * @return The latitude string.
+     */
+    @JsonProperty("latitude")
+    public String getLatitude() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A URL to open if the device is unable to display a map.
-	 *
-	 * @return The fallback URL, or {@code null} if not set.
-	 */
-	@JsonProperty("fallback_url")
-	public URI getFallbackUrl() {
-		return fallbackUrl;
-	}
+    /**
+     * The longitude of the location to view.
+     *
+     * @return The longitude string.
+     */
+    @JsonProperty("longitude")
+    public String getLongitude() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * A label to display on the location pin.
+     *
+     * @return The pin label.
+     */
+    @JsonProperty("pin_label")
+    public String getPinLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
-		private String text, postbackData, latitude, longitude, pinLabel;
-		private URI fallbackUrl;
+    /**
+     * A URL to open if the device is unable to display a map.
+     *
+     * @return The fallback URL, or {@code null} if not set.
+     */
+    @JsonProperty("fallback_url")
+    public URI getFallbackUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The text to display on the suggestion chip.
-		 *
-		 * @param text The suggestion text (max 25 characters).
-		 * @return This builder.
-		 */
-		public Builder text(String text) {
-			this.text = text;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The data that will be sent back in the {@code button.payload} property of a {@code button} message
-		 * via the inbound message webhook when the user taps the suggestion chip.
-		 *
-		 * @param postbackData The postback data string.
-		 * @return This builder.
-		 */
-		public Builder postbackData(String postbackData) {
-			this.postbackData = postbackData;
-			return this;
-		}
+    public static class Builder {
 
-		/**
-		 * (REQUIRED)
-		 * The latitude of the location to view.
-		 *
-		 * @param latitude The latitude as a string.
-		 * @return This builder.
-		 */
-		public Builder latitude(String latitude) {
-			this.latitude = latitude;
-			return this;
-		}
+        private String text, postbackData, latitude, longitude, pinLabel;
 
-		/**
-		 * (REQUIRED)
-		 * The latitude of the location to view.
-		 *
-		 * @param latitude The latitude as a double.
-		 * @return This builder.
-		 */
-		public Builder latitude(double latitude) {
-			return latitude(String.valueOf(latitude));
-		}
+        private URI fallbackUrl;
 
-		/**
-		 * (REQUIRED)
-		 * The longitude of the location to view.
-		 *
-		 * @param longitude The longitude as a string.
-		 * @return This builder.
-		 */
-		public Builder longitude(String longitude) {
-			this.longitude = longitude;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The text to display on the suggestion chip.
+         *
+         * @param text The suggestion text (max 25 characters).
+         * @return This builder.
+         */
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * The longitude of the location to view.
-		 *
-		 * @param longitude The longitude as a double.
-		 * @return This builder.
-		 */
-		public Builder longitude(double longitude) {
-			return longitude(String.valueOf(longitude));
-		}
+        /**
+         * (REQUIRED)
+         * The data that will be sent back in the {@code button.payload} property of a {@code button} message
+         * via the inbound message webhook when the user taps the suggestion chip.
+         *
+         * @param postbackData The postback data string.
+         * @return This builder.
+         */
+        public Builder postbackData(String postbackData) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (REQUIRED)
-		 * A label to display on the location pin.
-		 *
-		 * @param pinLabel The pin label.
-		 * @return This builder.
-		 */
-		public Builder pinLabel(String pinLabel) {
-			this.pinLabel = pinLabel;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The latitude of the location to view.
+         *
+         * @param latitude The latitude as a string.
+         * @return This builder.
+         */
+        public Builder latitude(String latitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * A URL to open if the device is unable to display a map.
-		 *
-		 * @param fallbackUrl The fallback URL as a string.
-		 * @return This builder.
-		 */
-		public Builder fallbackUrl(String fallbackUrl) {
-			return fallbackUrl(URI.create(fallbackUrl));
-		}
+        /**
+         * (REQUIRED)
+         * The latitude of the location to view.
+         *
+         * @param latitude The latitude as a double.
+         * @return This builder.
+         */
+        public Builder latitude(double latitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * A URL to open if the device is unable to display a map.
-		 *
-		 * @param fallbackUrl The fallback URL.
-		 * @return This builder.
-		 */
-		public Builder fallbackUrl(URI fallbackUrl) {
-			this.fallbackUrl = fallbackUrl;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The longitude of the location to view.
+         *
+         * @param longitude The longitude as a string.
+         * @return This builder.
+         */
+        public Builder longitude(String longitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Builds the RcsSuggestedActionViewLocation object.
-		 *
-		 * @return A new {@linkplain RcsSuggestedActionViewLocation}.
-		 */
-		public RcsSuggestedActionViewLocation build() {
-			return new RcsSuggestedActionViewLocation(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The longitude of the location to view.
+         *
+         * @param longitude The longitude as a double.
+         * @return This builder.
+         */
+        public Builder longitude(double longitude) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * A label to display on the location pin.
+         *
+         * @param pinLabel The pin label.
+         * @return This builder.
+         */
+        public Builder pinLabel(String pinLabel) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A URL to open if the device is unable to display a map.
+         *
+         * @param fallbackUrl The fallback URL as a string.
+         * @return This builder.
+         */
+        public Builder fallbackUrl(String fallbackUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A URL to open if the device is unable to display a map.
+         *
+         * @param fallbackUrl The fallback URL.
+         * @return This builder.
+         */
+        public Builder fallbackUrl(URI fallbackUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the RcsSuggestedActionViewLocation object.
+         *
+         * @return A new {@linkplain RcsSuggestedActionViewLocation}.
+         */
+        public RcsSuggestedActionViewLocation build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

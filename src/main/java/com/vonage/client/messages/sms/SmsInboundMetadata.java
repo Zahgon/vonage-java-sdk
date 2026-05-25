@@ -24,42 +24,45 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.2.0
  */
 public final class SmsInboundMetadata extends JsonableBaseObject {
-	private Integer numMessages, totalCount;
-	private String keyword;
 
-	SmsInboundMetadata() {}
+    private Integer numMessages, totalCount;
 
-	/**
-	 * The number of inbound SMS messages concatenated together to comprise this message. SMS messages are 160
-	 * characters, if an inbound message exceeds that size they are concatenated together to form a single message.
-	 * This number indicates how many messages formed this webhook.
-	 *
-	 * @return The total number of SMS messages used to create the text message.
-	 */
-	@JsonProperty("num_messages")
-	public Integer getNumMessages() {
-		return numMessages;
-	}
+    private String keyword;
 
-	/**
-	 * The number of inbound SMS messages concatenated together to comprise this message. SMS messages are 160
-	 * characters, if an inbound message exceeds that size they are concatenated together to form a single message.
-	 * This number indicates how many messages formed this webhook.
-	 *
-	 * @return The total number of SMS messages used to create the text message.
-	 */
-	@JsonProperty("total_count")
-	public Integer getTotalCount() {
-		return totalCount;
-	}
+    SmsInboundMetadata() {
+    }
 
-	/**
-	 * The first word of the message sent to uppercase.
-	 *
-	 * @return The keyword.
-	 */
-	@JsonProperty("keyword")
-	public String getKeyword() {
-		return keyword;
-	}
+    /**
+     * The number of inbound SMS messages concatenated together to comprise this message. SMS messages are 160
+     * characters, if an inbound message exceeds that size they are concatenated together to form a single message.
+     * This number indicates how many messages formed this webhook.
+     *
+     * @return The total number of SMS messages used to create the text message.
+     */
+    @JsonProperty("num_messages")
+    public Integer getNumMessages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The number of inbound SMS messages concatenated together to comprise this message. SMS messages are 160
+     * characters, if an inbound message exceeds that size they are concatenated together to form a single message.
+     * This number indicates how many messages formed this webhook.
+     *
+     * @return The total number of SMS messages used to create the text message.
+     */
+    @JsonProperty("total_count")
+    public Integer getTotalCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The first word of the message sent to uppercase.
+     *
+     * @return The keyword.
+     */
+    @JsonProperty("keyword")
+    public String getKeyword() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

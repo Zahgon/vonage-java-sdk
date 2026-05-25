@@ -25,9 +25,8 @@ import java.util.Arrays;
  * @since 8.10.0
  */
 public enum Feature {
-    SMS,
-    MMS,
-    VOICE;
+
+    SMS, MMS, VOICE;
 
     /**
      * Converts the string representation of the feature to its enum value.
@@ -38,10 +37,10 @@ public enum Feature {
      */
     @JsonCreator
     public static Feature fromString(String feature) {
-        return Jsonable.fromString(feature, Feature.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String[] getToString(Feature[] features) {
-        return features == null ? null : Arrays.stream(features).map(Feature::toString).toArray(String[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

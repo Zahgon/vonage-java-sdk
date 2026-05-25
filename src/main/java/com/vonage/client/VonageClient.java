@@ -57,6 +57,7 @@ import java.util.UUID;
  * <p>Java 8 support will end on June 30, 2026. Please upgrade your Java runtime or pin your SDK version to 9.x.</p>
  */
 public class VonageClient {
+
     /**
      * Flag to ensure the Java 8 deprecation warning is only printed once.
      */
@@ -66,24 +67,43 @@ public class VonageClient {
      * The HTTP wrapper for this client and its sub-clients.
      */
     final HttpWrapper httpWrapper;
+
     private final CustomClient custom;
+
     private final AccountClient account;
+
     private final ApplicationClient application;
+
     private final InsightClient insight;
+
     private final NumbersClient numbers;
+
     private final SmsClient sms;
+
     private final VoiceClient voice;
+
     private final VerifyClient verify;
+
     private final ConversionClient conversion;
+
     private final RedactClient redact;
+
     private final MessagesClient messages;
+
     private final Verify2Client verify2;
+
     private final SubaccountsClient subaccounts;
+
     private final UsersClient users;
+
     private final VideoClient video;
+
     private final ConversationsClient conversations;
+
     private final SimSwapClient simSwap;
+
     private final NumberVerificationClient numberVerification;
+
     private final IdentityInsightsClient identityInsights;
 
     /**
@@ -94,7 +114,6 @@ public class VonageClient {
     private VonageClient(Builder builder) {
         warnOnLegacyJava();
         httpWrapper = new HttpWrapper(builder.httpConfig, builder.authCollection, builder.httpClient);
-
         custom = new CustomClient(httpWrapper);
         account = new AccountClient(httpWrapper);
         application = new ApplicationClient(httpWrapper);
@@ -124,7 +143,6 @@ public class VonageClient {
         if (java8WarningShown) {
             return;
         }
-
         String version = System.getProperty("java.specification.version");
         if ("1.8".equals(version)) {
             synchronized (VonageClient.class) {
@@ -146,7 +164,7 @@ public class VonageClient {
      * @since 9.1.0
      */
     public CustomClient getCustomClient() {
-        return custom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +173,7 @@ public class VonageClient {
      * @return The {@linkplain AccountClient}.
      */
     public AccountClient getAccountClient() {
-        return account;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +182,7 @@ public class VonageClient {
      * @return The {@linkplain ApplicationClient}.
      */
     public ApplicationClient getApplicationClient() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +191,7 @@ public class VonageClient {
      * @return The {@linkplain InsightClient}.
      */
     public InsightClient getInsightClient() {
-        return insight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,7 +200,7 @@ public class VonageClient {
      * @return The {@linkplain NumbersClient}.
      */
     public NumbersClient getNumbersClient() {
-        return numbers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,7 +209,7 @@ public class VonageClient {
      * @return The {@linkplain SmsClient}.
      */
     public SmsClient getSmsClient() {
-        return sms;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,7 +230,7 @@ public class VonageClient {
      * @return The {@linkplain VoiceClient}.
      */
     public VoiceClient getVoiceClient() {
-        return voice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,7 +239,7 @@ public class VonageClient {
      * @return The {@linkplain ConversionClient}.
      */
     public ConversionClient getConversionClient() {
-        return conversion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +248,7 @@ public class VonageClient {
      * @return The {@linkplain RedactClient}.
      */
     public RedactClient getRedactClient() {
-        return redact;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,7 +258,7 @@ public class VonageClient {
      * @since 6.5.0
      */
     public MessagesClient getMessagesClient() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,7 +268,7 @@ public class VonageClient {
      * @since 7.4.0
      */
     public Verify2Client getVerify2Client() {
-        return verify2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,7 +278,7 @@ public class VonageClient {
      * @since 7.5.0
      */
     public SubaccountsClient getSubaccountsClient() {
-        return subaccounts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,7 +288,7 @@ public class VonageClient {
      * @since 7.7.0
      */
     public UsersClient getUsersClient() {
-        return users;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,7 +298,7 @@ public class VonageClient {
      * @since 8.0.0-beta1
      */
     public VideoClient getVideoClient() {
-        return video;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +308,7 @@ public class VonageClient {
      * @since 8.4.0
      */
     public ConversationsClient getConversationsClient() {
-        return conversations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,7 +344,7 @@ public class VonageClient {
      * @since 9.1.0
      */
     public IdentityInsightsClient getIdentityInsightsClient() {
-        return identityInsights;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,7 +355,7 @@ public class VonageClient {
      * @throws VonageUnacceptableAuthException if no {@link JWTAuthMethod} is available
      */
     public String generateJwt() throws VonageUnacceptableAuthException {
-        return httpWrapper.getAuthCollection().getAuth(JWTAuthMethod.class).generateToken();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,19 +364,26 @@ public class VonageClient {
      * @return A new Builder with default initial configuration.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the properties of the client.
      */
     public static class Builder {
+
         private AuthCollection authCollection;
+
         private HttpConfig httpConfig = HttpConfig.defaultConfig();
+
         private HttpClient httpClient;
+
         private String apiKey, apiSecret, signatureSecret;
+
         private UUID applicationId;
+
         private byte[] privateKeyContents;
+
         private HashType hashType = HashType.MD5;
 
         /**
@@ -369,8 +394,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder httpConfig(HttpConfig httpConfig) {
-            this.httpConfig = httpConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -399,8 +423,7 @@ public class VonageClient {
          * @since 7.11.0
          */
         public Builder applicationId(UUID applicationId) {
-            this.applicationId = applicationId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -411,7 +434,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder applicationId(String applicationId) {
-            return applicationId(UUID.fromString(applicationId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -423,8 +446,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder apiKey(String apiKey) {
-            this.apiKey = apiKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -435,8 +457,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder apiSecret(String apiSecret) {
-            this.apiSecret = apiSecret;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -447,8 +468,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder signatureSecret(String signatureSecret) {
-            this.signatureSecret = signatureSecret;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -459,8 +479,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder hashType(HashType hashType) {
-            this.hashType = hashType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -472,8 +491,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder privateKeyContents(byte[] privateKeyContents) {
-            this.privateKeyContents = privateKeyContents;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -485,7 +503,7 @@ public class VonageClient {
          * @return This builder.
          */
         public Builder privateKeyContents(String privateKeyContents) {
-            return privateKeyContents(privateKeyContents.getBytes());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -499,11 +517,7 @@ public class VonageClient {
          * @throws VonageUnableToReadPrivateKeyException if the private key could not be read from the file system.
          */
         public Builder privateKeyPath(Path privateKeyPath) throws VonageUnableToReadPrivateKeyException {
-            try {
-                return privateKeyContents(Files.readAllBytes(privateKeyPath));
-            } catch (IOException e) {
-                throw new VonageUnableToReadPrivateKeyException("Unable to read private key at " + privateKeyPath, e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -517,7 +531,7 @@ public class VonageClient {
          * @throws VonageUnableToReadPrivateKeyException if the private key could not be read from the file system.
          */
         public Builder privateKeyPath(String privateKeyPath) throws VonageUnableToReadPrivateKeyException {
-            return privateKeyPath(Paths.get(privateKeyPath));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -529,18 +543,7 @@ public class VonageClient {
          *                                      generating an {@link JWTAuthMethod} with the provided credentials.
          */
         public VonageClient build() {
-            try {
-                authCollection = new AuthCollection(
-                        applicationId, privateKeyContents,
-                        apiKey, apiSecret,
-                        hashType, signatureSecret
-                );
-            }
-            catch (IllegalStateException ex) {
-                throw new VonageClientCreationException("Failed to generate authentication methods.", ex);
-            }
-          
-            return new VonageClient(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

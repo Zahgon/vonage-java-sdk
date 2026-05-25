@@ -34,10 +34,15 @@ import java.util.Locale;
  */
 @Deprecated
 public class VerifyClient {
+
     final RestEndpoint<CheckRequest, CheckResponse> check;
+
     final RestEndpoint<VerifyRequest, VerifyResponse> verify;
+
     final RestEndpoint<SearchRequest, SearchVerifyResponse> search;
+
     final RestEndpoint<ControlRequest, ControlResponse> control;
+
     final RestEndpoint<Psd2Request, VerifyResponse> psd2;
 
     /**
@@ -48,31 +53,20 @@ public class VerifyClient {
     public VerifyClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(String path, boolean formEncoded, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .wrapper(wrapper).requestMethod(HttpMethod.POST)
-                        .authMethod(ApiKeyHeaderAuthMethod.class)
-                        .urlFormEncodedContentType(formEncoded)
-                        .pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig()
-                                .getApiBaseUri() + "/verify" + path + "/json"
-                        )
-                );
+                super(DynamicEndpoint.<T, R>builder(type).wrapper(wrapper).requestMethod(HttpMethod.POST).authMethod(ApiKeyHeaderAuthMethod.class).urlFormEncodedContentType(formEncoded).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/verify" + path + "/json"));
             }
         }
-
         verify = new Endpoint<>("", true);
         check = new Endpoint<>("/check", true);
         search = new Endpoint<>("/search", false);
         psd2 = new Endpoint<>("/psd2", true);
         control = new Endpoint<ControlRequest, ControlResponse>("/control", true) {
+
             @Override
             public ControlResponse postProcessParsedResponse(ControlResponse parsed) {
-                if (VerifyStatus.OK.equals(parsed.getStatus())) {
-                    return parsed;
-                }
-                else {
-                    throw new VerifyException(parsed.getStatus(), parsed.getErrorText());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -91,7 +85,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public VerifyResponse verify(final String number, final String brand) throws VonageResponseParseException, VonageClientException {
-        return verify(new VerifyRequest.Builder(number, brand).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,9 +104,8 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      * @since 5.5.0
      */
-    public VerifyResponse verify(final String number, final String brand, Workflow workflow)
-            throws VonageResponseParseException, VonageClientException {
-        return verify(new VerifyRequest.Builder(number, brand).workflow(workflow).build());
+    public VerifyResponse verify(final String number, final String brand, Workflow workflow) throws VonageResponseParseException, VonageClientException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,13 +123,8 @@ public class VerifyClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
-    public VerifyResponse verify(final String number,
-                                 final String brand,
-                                 final String from) throws VonageClientException, VonageResponseParseException {
-        return verify(new VerifyRequest.Builder(number, brand)
-                .senderId(from)
-                .build()
-        );
+    public VerifyResponse verify(final String number, final String brand, final String from) throws VonageClientException, VonageResponseParseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,12 +146,8 @@ public class VerifyClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
-    public VerifyResponse verify(final String number,
-                                 final String brand,
-                                 final String from,
-                                 final int length,
-                                 final Locale locale) throws VonageClientException, VonageResponseParseException {
-        return verify(VerifyRequest.builder(number, brand).length(length).senderId(from).locale(locale).build());
+    public VerifyResponse verify(final String number, final String brand, final String from, final int length, final Locale locale) throws VonageClientException, VonageResponseParseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,10 +158,9 @@ public class VerifyClient {
      *
      * @throws VonageClientException if there was a problem with the Vonage request or response objects.
      * @throws VonageResponseParseException if the response from the API could not be parsed.
-     *
      */
     public VerifyResponse verify(VerifyRequest request) throws VonageClientException, VonageResponseParseException {
-        return verify.execute(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +175,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public CheckResponse check(final String requestId, final String code) throws VonageClientException, VonageResponseParseException {
-        return check.execute(new CheckRequest(requestId, code));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +190,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public SearchVerifyResponse search(String requestId) throws VonageClientException, VonageResponseParseException {
-        return search.execute(new SearchRequest(requestId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,7 +204,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public SearchVerifyResponse search(String... requestIds) throws VonageClientException, VonageResponseParseException {
-        return search.execute(new SearchRequest(requestIds));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,7 +218,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public ControlResponse advanceVerification(String requestId) throws VonageClientException, VonageResponseParseException {
-        return control.execute(new ControlRequest(requestId, VerifyControlCommand.TRIGGER_NEXT_EVENT));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +232,7 @@ public class VerifyClient {
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
     public ControlResponse cancelVerification(String requestId) throws VonageClientException, VonageResponseParseException {
-        return control.execute(new ControlRequest(requestId, VerifyControlCommand.CANCEL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +250,7 @@ public class VerifyClient {
      * @since 5.5.0
      */
     public VerifyResponse psd2Verify(String number, Double amount, String payee) throws VonageClientException, VonageResponseParseException {
-        return psd2Verify(new Psd2Request.Builder(number, amount, payee).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,9 +269,8 @@ public class VerifyClient {
      *
      * @since 5.5.0
      */
-    public VerifyResponse psd2Verify(String number, Double amount, String payee, Workflow workflow)
-            throws VonageClientException, VonageResponseParseException {
-        return psd2Verify(new Psd2Request.Builder(number, amount, payee).workflow(workflow).build());
+    public VerifyResponse psd2Verify(String number, Double amount, String payee, Workflow workflow) throws VonageClientException, VonageResponseParseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,6 +286,6 @@ public class VerifyClient {
      * @since 5.5.0
      */
     public VerifyResponse psd2Verify(Psd2Request psd2Request) throws VonageClientException, VonageResponseParseException {
-        return psd2.execute(psd2Request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

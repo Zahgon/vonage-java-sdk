@@ -22,49 +22,51 @@ import com.vonage.client.messages.internal.MessagePayload;
 
 public final class MmsVcardRequest extends MmsRequest implements CaptionMediaMessageRequest {
 
-	MmsVcardRequest(Builder builder) {
-		super(builder, MessageType.VCARD);
-		media.validateUrlExtension("vcf");
-	}
+    MmsVcardRequest(Builder builder) {
+        super(builder, MessageType.VCARD);
+        media.validateUrlExtension("vcf");
+    }
 
-	@JsonProperty("vcard")
-	public MessagePayload getVcard() {
-		return media;
-	}
+    @JsonProperty("vcard")
+    public MessagePayload getVcard() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsVcardRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsVcardRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the vCard attachment. Supports only {@code .vcf} file extension.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the vCard. Must be between 1 and 2000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the vCard attachment. Supports only {@code .vcf} file extension.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MmsVcardRequest build() {
-			return new MmsVcardRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the vCard. Must be between 1 and 2000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsVcardRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

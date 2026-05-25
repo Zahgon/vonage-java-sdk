@@ -24,17 +24,24 @@ import java.util.*;
  * An NCCO input action which allows for the collection of digits and automatic speech recognition from a person.
  */
 public class InputAction extends JsonableBaseObject implements Action {
+
     private Collection<String> type;
+
     private DtmfSettings dtmf;
+
     private Collection<URI> eventUrl;
+
     private SpeechSettings speech;
+
     private EventMethod eventMethod;
+
     private InputMode mode;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    InputAction() {}
+    InputAction() {
+    }
 
     private InputAction(Builder builder) {
         eventUrl = builder.eventUrl != null ? Collections.singletonList(URI.create(builder.eventUrl)) : null;
@@ -51,7 +58,7 @@ public class InputAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "input";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +69,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("type")
     public Collection<String> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +79,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("dtmf")
     public DtmfSettings getDtmf() {
-        return dtmf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +89,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventUrl")
     public Collection<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +99,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventMethod")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +109,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("speech")
     public SpeechSettings getSpeech() {
-        return speech;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +120,7 @@ public class InputAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("mode")
     public InputMode getMode() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,21 +129,28 @@ public class InputAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the properties of an InputAction.
      */
     public static class Builder {
+
         private final Collection<String> type = new LinkedHashSet<>(2, 1f);
+
         private DtmfSettings dtmf;
+
         private String eventUrl;
+
         private EventMethod eventMethod;
+
         private SpeechSettings speech;
+
         private InputMode mode;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Enables DTMF with the default settings.
@@ -145,9 +159,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @since 8.12.0
          */
         public Builder dtmf() {
-            dtmf(null);
-            type.add("dtmf");
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -159,13 +171,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @since 6.0.0
          */
         public Builder dtmf(DtmfSettings dtmf) {
-            if ((this.dtmf = dtmf) != null) {
-                type.add("dtmf");
-            }
-            else {
-                type.remove("dtmf");
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -177,13 +183,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @since 6.0.0
          */
         public Builder speech(SpeechSettings speech) {
-            if ((this.speech = speech) != null) {
-                type.add("speech");
-            }
-            else {
-                type.remove("speech");
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,8 +197,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @since 8.12.0
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -209,8 +208,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @return This builder to keep building the input action.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -222,8 +220,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @since 8.12.0
          */
         public Builder mode(InputMode mode) {
-            this.mode = mode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -232,7 +229,7 @@ public class InputAction extends JsonableBaseObject implements Action {
          * @return A new InputAction object from the stored builder options.
          */
         public InputAction build() {
-            return new InputAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

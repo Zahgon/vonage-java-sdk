@@ -27,17 +27,23 @@ import java.util.List;
  * This will be refactored to be based on {@link com.vonage.client.common.HalPageResponse} in the next major release.
  */
 public class CallInfoPage extends HalPageResponse implements Iterable<CallInfo> {
+
     private Integer count, recordIndex;
-    @JsonProperty("_embedded") private Embedded embedded;
+
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
     static class Embedded extends JsonableBaseObject {
-        @JsonProperty("calls") private List<CallInfo> callInfos;
+
+        @JsonProperty("calls")
+        private List<CallInfo> callInfos;
     }
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    CallInfoPage() {}
+    CallInfoPage() {
+    }
 
     /**
      * Total number of results.
@@ -46,7 +52,7 @@ public class CallInfoPage extends HalPageResponse implements Iterable<CallInfo> 
      */
     @JsonProperty("count")
     public Integer getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +62,7 @@ public class CallInfoPage extends HalPageResponse implements Iterable<CallInfo> 
      */
     @JsonProperty("record_index")
     public Integer getRecordIndex() {
-        return recordIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,11 +74,11 @@ public class CallInfoPage extends HalPageResponse implements Iterable<CallInfo> 
      */
     @JsonIgnore
     public List<CallInfo> getCallInfos() {
-        return embedded.callInfos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Iterator<CallInfo> iterator() {
-        return getCallInfos().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

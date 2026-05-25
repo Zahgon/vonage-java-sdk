@@ -23,56 +23,58 @@ import com.vonage.client.JsonableBaseObject;
  * <a href=https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-07>HAL specification</a>.
  */
 public abstract class HalPageResponse extends JsonableBaseObject {
-	protected Integer page, pageSize, totalItems, totalPages;
-	private HalLinks links;
 
-	/**
-	 * Current page.
-	 *
-	 * @return The current page number, or {@code null} if not applicable.
-	 */
-	@JsonProperty("page")
-	public Integer getPage() {
-		return page;
-	}
+    protected Integer page, pageSize, totalItems, totalPages;
 
-	/**
-	 * Size of each page.
-	 *
-	 * @return Number of results per page, or {@code null} if not applicable.
-	 */
-	@JsonProperty("page_size")
-	public Integer getPageSize() {
-		return pageSize;
-	}
+    private HalLinks links;
 
-	/**
-	 * Size of this page.
-	 *
-	 * @return Number of results on this page, or {@code null} if not applicable.
-	 */
-	@JsonProperty("total_items")
-	public Integer getTotalItems() {
-		return totalItems;
-	}
+    /**
+     * Current page.
+     *
+     * @return The current page number, or {@code null} if not applicable.
+     */
+    @JsonProperty("page")
+    public Integer getPage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Number of results pages.
-	 *
-	 * @return Total number of available pages, or {@code null} if not applicable.
-	 */
-	@JsonProperty("total_pages")
-	public Integer getTotalPages() {
-		return totalPages;
-	}
+    /**
+     * Size of each page.
+     *
+     * @return Number of results per page, or {@code null} if not applicable.
+     */
+    @JsonProperty("page_size")
+    public Integer getPageSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@code _links} property in the HAL response.
-	 *
-	 * @return Navigation links wrapped in an object, or {@code null} if not applicable.
-	 */
-	@JsonProperty("_links")
-	public HalLinks getLinks() {
-		return links;
-	}
+    /**
+     * Size of this page.
+     *
+     * @return Number of results on this page, or {@code null} if not applicable.
+     */
+    @JsonProperty("total_items")
+    public Integer getTotalItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Number of results pages.
+     *
+     * @return Total number of available pages, or {@code null} if not applicable.
+     */
+    @JsonProperty("total_pages")
+    public Integer getTotalPages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code _links} property in the HAL response.
+     *
+     * @return Navigation links wrapped in an object, or {@code null} if not applicable.
+     */
+    @JsonProperty("_links")
+    public HalLinks getLinks() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

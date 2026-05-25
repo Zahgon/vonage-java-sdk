@@ -22,10 +22,13 @@ import com.vonage.client.JsonableBaseObject;
  * Details of the configured account settings.
  */
 public final class SettingsResponse extends JsonableBaseObject {
+
     private String incomingSmsUrl, deliveryReceiptUrl;
+
     private Integer maxOutboundMessagesPerSecond, maxInboundMessagesPerSecond, maxApiCallsPerSecond;
 
-    private SettingsResponse() {}
+    private SettingsResponse() {
+    }
 
     /**
      * URL where Vonage will send a webhook when an incoming SMS is received when a
@@ -35,7 +38,7 @@ public final class SettingsResponse extends JsonableBaseObject {
      */
     @JsonProperty("mo-callback-url")
     public String getIncomingSmsUrl() {
-        return incomingSmsUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +49,7 @@ public final class SettingsResponse extends JsonableBaseObject {
      */
     @JsonProperty("dr-callback-url")
     public String getDeliveryReceiptUrl() {
-        return deliveryReceiptUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +59,7 @@ public final class SettingsResponse extends JsonableBaseObject {
      */
     @JsonProperty("max-outbound-request")
     public Integer getMaxOutboundMessagesPerSecond() {
-        return maxOutboundMessagesPerSecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +69,7 @@ public final class SettingsResponse extends JsonableBaseObject {
      */
     @JsonProperty("max-inbound-request")
     public Integer getMaxInboundMessagesPerSecond() {
-        return maxInboundMessagesPerSecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,6 +79,6 @@ public final class SettingsResponse extends JsonableBaseObject {
      */
     @JsonProperty("max-calls-per-second")
     public Integer getMaxApiCallsPerSecond() {
-        return maxApiCallsPerSecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

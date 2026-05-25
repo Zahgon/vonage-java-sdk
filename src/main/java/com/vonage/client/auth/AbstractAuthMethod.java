@@ -26,14 +26,11 @@ public abstract class AbstractAuthMethod implements AuthMethod {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        return obj instanceof AuthMethod &&
-                ((AuthMethod) obj).getSortKey() == this.getSortKey() &&
-                obj.getClass().equals(this.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getSortKey(), getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

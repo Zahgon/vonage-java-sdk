@@ -29,7 +29,7 @@ public final class Vbc extends Capability {
 
     @Override
     public Type getType() {
-        return Type.VBC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,7 @@ public final class Vbc extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends Capability.Builder<Vbc, Builder> {
@@ -50,7 +50,7 @@ public final class Vbc extends Capability {
          */
         @Override
         public Vbc build() {
-            return new Vbc(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

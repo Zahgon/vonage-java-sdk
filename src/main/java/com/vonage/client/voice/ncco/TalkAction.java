@@ -23,17 +23,24 @@ import com.vonage.client.voice.TextToSpeechLanguage;
  * An NCCO talk action which allows for synthesized speech to be sent to a call.
  */
 public class TalkAction extends JsonableBaseObject implements Action {
+
     private String text;
+
     private Boolean bargeIn;
+
     private Integer loop, style;
+
     private Double level;
+
     private TextToSpeechLanguage language;
+
     private Boolean premium;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    TalkAction() {}
+    TalkAction() {
+    }
 
     private TalkAction(Builder builder) {
         this.text = builder.text;
@@ -47,7 +54,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "talk";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +65,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("text")
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +76,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("bargeIn")
     public Boolean getBargeIn() {
-        return bargeIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +86,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("loop")
     public Integer getLoop() {
-        return loop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +96,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("level")
     public Double getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +106,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("language")
     public TextToSpeechLanguage getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +118,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("style")
     public Integer getStyle() {
-        return style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +130,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("premium")
     public Boolean getPremium() {
-        return premium;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +141,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
      * @return A new {@linkplain Builder} with the text field initialised.
      */
     public static Builder builder(String text) {
-        return builder().text(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,20 +152,26 @@ public class TalkAction extends JsonableBaseObject implements Action {
      * @since 8.17.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the properties of a TalkAction. The text is mandatory, all other parameters are optional.
      */
     public static class Builder {
+
         private String text;
+
         private Boolean bargeIn, premium;
+
         private Integer loop, style;
+
         private Double level;
+
         private TextToSpeechLanguage language;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * A string of up to 1,500 characters (excluding SSML tags) containing the message to be synthesized into the
@@ -171,8 +184,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -186,8 +198,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder bargeIn(boolean bargeIn) {
-            this.bargeIn = bargeIn;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -199,8 +210,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder loop(Integer loop) {
-            this.loop = loop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -211,8 +221,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder level(double level) {
-            this.level = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -223,8 +232,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder language(TextToSpeechLanguage language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -237,8 +245,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder style(int style) {
-            this.style = style;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -252,8 +259,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder premium(boolean premium) {
-            this.premium = premium;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -262,7 +268,7 @@ public class TalkAction extends JsonableBaseObject implements Action {
          * @return A new TalkAction object from the stored builder options.
          */
         public TalkAction build() {
-            return new TalkAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

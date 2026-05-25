@@ -31,118 +31,125 @@ import java.util.UUID;
  * @since 8.13.0
  */
 public final class TemplateFragment extends JsonableBaseObject {
-	@JsonIgnore private boolean isUpdateRequest;
-	private String text;
-	private Locale locale;
-	private FragmentChannel channel;
-	private Instant dateCreated, dateUpdated;
-	UUID fragmentId, templateId;
 
-	TemplateFragment() {}
+    @JsonIgnore
+    private boolean isUpdateRequest;
 
-	TemplateFragment(String text, UUID templateId, UUID fragmentId) {
-		this.text = Objects.requireNonNull(text, "Fragment text is required.");
-		this.templateId = templateId;
-		this.fragmentId = fragmentId;
-		isUpdateRequest = true;
-	}
+    private String text;
 
-	/**
-	 * Create a new template fragment. All parameters are required.
-	 *
-	 * @param channel Channel type for the template.
-	 * @param locale BCP-47 locale for the template.
-	 * @param text Text content of the template. There are 4 reserved variables available to use:
-	 *             {@code ${code}}, {@code ${brand}}, {@code ${time-limit}} and {@code ${time-limit-unit}}.
-	 */
-	public TemplateFragment(FragmentChannel channel, String locale, String text) {
-		this(text, null, null);
-		this.channel = Objects.requireNonNull(channel, "Channel is required.");
-		this.locale = Locale.forLanguageTag(Objects.requireNonNull(locale, "Locale is required."));
-	}
+    private Locale locale;
 
-	/**
-	 * Text content of the template.
-	 *
-	 * @return The template fragment text.
-	 */
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    private FragmentChannel channel;
 
-	/**
-	 * Template Locale in IETF BCP 47 format.
-	 *
-	 * @return The locale as an object, or {@code null} if this is an update request.
-	 */
-	@JsonSerialize(converter = LocaleSerializer.class)
-	@JsonProperty("locale")
-	public Locale getLocale() {
-		return locale;
-	}
+    private Instant dateCreated, dateUpdated;
 
-	/**
-	 * Channel type for the template.
-	 *
-	 * @return The channel as an enum, or {@code null} if this is an update request.
-	 */
-	@JsonProperty("channel")
-	public FragmentChannel getChannel() {
-		return channel;
-	}
+    UUID fragmentId, templateId;
 
-	/**
-	 * Unique fragment identifier.
-	 *
-	 * @return The template fragment ID, or {@code null} if this is a request object.
-	 */
-	@JsonProperty("template_fragment_id")
-	public UUID getFragmentId() {
-		return isUpdateRequest ? null : fragmentId;
-	}
+    TemplateFragment() {
+    }
 
-	/**
-	 * Unique identifier of the template this fragment belongs to.
-	 *
-	 * @return The parent template's ID, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public UUID getTemplateId() {
-		return templateId;
-	}
+    TemplateFragment(String text, UUID templateId, UUID fragmentId) {
+        this.text = Objects.requireNonNull(text, "Fragment text is required.");
+        this.templateId = templateId;
+        this.fragmentId = fragmentId;
+        isUpdateRequest = true;
+    }
 
-	/**
-	 * Timestamp of when the template fragment was created.
-	 *
-	 * @return The creation date-time in ISO-8601 format, or {@code null} if this is a request object.
-	 */
-	@JsonProperty("date_created")
-	public Instant getDateCreated() {
-		return dateCreated;
-	}
+    /**
+     * Create a new template fragment. All parameters are required.
+     *
+     * @param channel Channel type for the template.
+     * @param locale BCP-47 locale for the template.
+     * @param text Text content of the template. There are 4 reserved variables available to use:
+     *             {@code ${code}}, {@code ${brand}}, {@code ${time-limit}} and {@code ${time-limit-unit}}.
+     */
+    public TemplateFragment(FragmentChannel channel, String locale, String text) {
+        this(text, null, null);
+        this.channel = Objects.requireNonNull(channel, "Channel is required.");
+        this.locale = Locale.forLanguageTag(Objects.requireNonNull(locale, "Locale is required."));
+    }
 
-	/**
-	 * Timestamp of when the template fragment was last updated.
-	 *
-	 * @return The latest update time in ISO-8601 format, or {@code null} if this is a request object.
-	 */
-	@JsonProperty("date_updated")
-	public Instant getDateUpdated() {
-		return dateUpdated;
-	}
+    /**
+     * Text content of the template.
+     *
+     * @return The template fragment text.
+     */
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void updateFromJson(String json) {
-		isUpdateRequest = false;
-		super.updateFromJson(json);
-	}
+    /**
+     * Template Locale in IETF BCP 47 format.
+     *
+     * @return The locale as an object, or {@code null} if this is an update request.
+     */
+    @JsonSerialize(converter = LocaleSerializer.class)
+    @JsonProperty("locale")
+    public Locale getLocale() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static final class LocaleSerializer extends StdConverter<Locale, String> {
+    /**
+     * Channel type for the template.
+     *
+     * @return The channel as an enum, or {@code null} if this is an update request.
+     */
+    @JsonProperty("channel")
+    public FragmentChannel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public String convert(Locale value) {
-			return value.toString().toLowerCase().replace('_', '-');
-		}
-	}
+    /**
+     * Unique fragment identifier.
+     *
+     * @return The template fragment ID, or {@code null} if this is a request object.
+     */
+    @JsonProperty("template_fragment_id")
+    public UUID getFragmentId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Unique identifier of the template this fragment belongs to.
+     *
+     * @return The parent template's ID, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public UUID getTemplateId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Timestamp of when the template fragment was created.
+     *
+     * @return The creation date-time in ISO-8601 format, or {@code null} if this is a request object.
+     */
+    @JsonProperty("date_created")
+    public Instant getDateCreated() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Timestamp of when the template fragment was last updated.
+     *
+     * @return The latest update time in ISO-8601 format, or {@code null} if this is a request object.
+     */
+    @JsonProperty("date_updated")
+    public Instant getDateUpdated() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void updateFromJson(String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static final class LocaleSerializer extends StdConverter<Locale, String> {
+
+        @Override
+        public String convert(Locale value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

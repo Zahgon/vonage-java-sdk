@@ -25,33 +25,34 @@ import java.util.UUID;
  * @since 7.2.0
  */
 public final class Sticker extends JsonableBaseObject {
-	private final URI url;
-	private final UUID id;
 
-	Sticker(String url, String id) {
-		boolean noId = id == null, noUrl = url == null;
-		if ((noId && noUrl) || (!noId && !noUrl)) {
-			throw new IllegalStateException("Must specify either an ID or URL for sticker, but not both.");
-		}
-		if (noId) {
-			// Add the . to get coverage
-			MessagePayload.validateExtension(url, ".webp");
-			this.url = URI.create(url);
-			this.id = null;
-		}
-		else {
-			this.id = UUID.fromString(id);
-			this.url = null;
-		}
-	}
+    private final URI url;
 
-	@JsonProperty("url")
-	public URI getUrl() {
-		return url;
-	}
+    private final UUID id;
 
-	@JsonProperty("id")
-	public UUID getId() {
-		return id;
-	}
+    Sticker(String url, String id) {
+        boolean noId = id == null, noUrl = url == null;
+        if ((noId && noUrl) || (!noId && !noUrl)) {
+            throw new IllegalStateException("Must specify either an ID or URL for sticker, but not both.");
+        }
+        if (noId) {
+            // Add the . to get coverage
+            MessagePayload.validateExtension(url, ".webp");
+            this.url = URI.create(url);
+            this.id = null;
+        } else {
+            this.id = UUID.fromString(id);
+            this.url = null;
+        }
+    }
+
+    @JsonProperty("url")
+    public URI getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("id")
+    public UUID getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

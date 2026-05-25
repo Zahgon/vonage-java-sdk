@@ -29,11 +29,21 @@ import java.util.Map;
  * Represents a Vonage User (both request and response).
  */
 public class User extends BaseUser {
-    @JsonProperty("display_name") private String displayName;
-    @JsonProperty("image_url") private URI imageUrl;
-    @JsonProperty("channels") private Channels channels;
-    @JsonProperty("properties") private Properties properties;
-    @JsonProperty("custom_data") private Map<String, ?> customData;
+
+    @JsonProperty("display_name")
+    private String displayName;
+
+    @JsonProperty("image_url")
+    private URI imageUrl;
+
+    @JsonProperty("channels")
+    private Channels channels;
+
+    @JsonProperty("properties")
+    private Properties properties;
+
+    @JsonProperty("custom_data")
+    private Map<String, ?> customData;
 
     protected User() {
     }
@@ -55,7 +65,7 @@ public class User extends BaseUser {
      * @return The user's friendly name.
      */
     public String getDisplayName() {
-        return displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +74,7 @@ public class User extends BaseUser {
      * @return The image URL, or {@code null} if not specified.
      */
     public URI getImageUrl() {
-        return imageUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +84,7 @@ public class User extends BaseUser {
      */
     @JsonIgnore
     public Map<String, ?> getCustomData() {
-        return properties != null ? properties.customData : customData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,25 +93,30 @@ public class User extends BaseUser {
      * @return The channels object, or {@code null} if unknown.
      */
     public Channels getChannels() {
-        return channels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Entry point for creating an instance of this class.
-     * 
+     *
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private String name, displayName;
+
         private URI imageUrl;
+
         private Map<String, ?> customData;
+
         private Channels channels;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Unique name for a user.
@@ -111,8 +126,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -123,8 +137,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder displayName(String displayName) {
-            this.displayName = displayName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -135,8 +148,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder imageUrl(String imageUrl) {
-            this.imageUrl = URI.create(imageUrl);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -148,8 +160,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder customData(Map<String, ?> customData) {
-            this.customData = customData;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -160,7 +171,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder channels(Channel... channels) {
-            return channels(Arrays.asList(channels));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -171,8 +182,7 @@ public class User extends BaseUser {
          * @return This builder.
          */
         public Builder channels(Collection<? extends Channel> channels) {
-            this.channels = new Channels(channels);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,7 +191,7 @@ public class User extends BaseUser {
          * @return A new Application containing the configured properties.
          */
         public User build() {
-            return new User(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -189,6 +199,8 @@ public class User extends BaseUser {
      * Represents the "properties" field of a User object.
      */
     static class Properties extends JsonableBaseObject {
-        @JsonProperty("custom_data") Map<String, ?> customData;
+
+        @JsonProperty("custom_data")
+        Map<String, ?> customData;
     }
 }

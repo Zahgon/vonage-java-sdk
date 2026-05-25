@@ -30,116 +30,119 @@ import java.net.URI;
  * @since 8.1.0
  */
 public final class Referral extends JsonableBaseObject {
-	private String body, headline, sourceId, sourceType, clickId;
-	private URI sourceUrl, imageUrl, videoUrl, thumbnailUrl;
-	private MessageType mediaType;
 
-	Referral() {}
+    private String body, headline, sourceId, sourceType, clickId;
 
-	/**
-	 * Body text of the referring advertisement or post.
-	 *
-	 * @return The referral body.
-	 */
-	@JsonProperty("body")
-	public String getBody() {
-		return body;
-	}
+    private URI sourceUrl, imageUrl, videoUrl, thumbnailUrl;
 
-	/**
-	 * Headline text of the referring advertisement or post.
-	 *
-	 * @return The referral headline.
-	 */
-	@JsonProperty("headline")
-	public String getHeadline() {
-		return headline;
-	}
+    private MessageType mediaType;
 
-	/**
-	 * The click ID of the advertisement or post.
-	 *
-	 * @return The {@code ctwa_clid}, or {@code null} if absent / unknown / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("ctwa_clid")
-	public String getClickId() {
-		return clickId;
-	}
+    Referral() {
+    }
 
-	/**
-	 * Meta/WhatsApp ID of the referring advertisement or post.
-	 *
-	 * @return The source referral ID as a String.
-	 */
-	@JsonProperty("source_id")
-	public String getSourceId() {
-		return sourceId;
-	}
+    /**
+     * Body text of the referring advertisement or post.
+     *
+     * @return The referral body.
+     */
+    @JsonProperty("body")
+    public String getBody() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The type of the referring advertisement or post.
-	 *
-	 * @return The source referral type as a String.
-	 */
-	@JsonProperty("source_type")
-	public String getSourceType() {
-		return sourceType;
-	}
+    /**
+     * Headline text of the referring advertisement or post.
+     *
+     * @return The referral headline.
+     */
+    @JsonProperty("headline")
+    public String getHeadline() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The type of media shown in the advertisement or post. Either {@linkplain MessageType#IMAGE}
-	 * or {@linkplain MessageType#VIDEO}.
-	 *
-	 * @return The media type as an enum, or {@code null} if absent / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("media_type")
-	public MessageType getMediaType() {
-		return mediaType;
-	}
+    /**
+     * The click ID of the advertisement or post.
+     *
+     * @return The {@code ctwa_clid}, or {@code null} if absent / unknown / not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("ctwa_clid")
+    public String getClickId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A URL referencing the content of the media shown in the advertisement when the user clicked to send a message.
-	 *
-	 * @return Link to the advertised content.
-	 */
-	@JsonProperty("source_url")
-	public URI getSourceUrl() {
-		return sourceUrl;
-	}
+    /**
+     * Meta/WhatsApp ID of the referring advertisement or post.
+     *
+     * @return The source referral ID as a String.
+     */
+    @JsonProperty("source_id")
+    public String getSourceId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * URL of the image shown in the advertisement or post.
-	 *
-	 * @return The image URL, or {@code null} if absent / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("image_url")
-	public URI getImageUrl() {
-		return imageUrl;
-	}
+    /**
+     * The type of the referring advertisement or post.
+     *
+     * @return The source referral type as a String.
+     */
+    @JsonProperty("source_type")
+    public String getSourceType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * URL of the video shown in the advertisement or post.
-	 *
-	 * @return The video URL, or {@code null} if absent / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("video_url")
-	public URI getVideoUrl() {
-		return videoUrl;
-	}
+    /**
+     * The type of media shown in the advertisement or post. Either {@linkplain MessageType#IMAGE}
+     * or {@linkplain MessageType#VIDEO}.
+     *
+     * @return The media type as an enum, or {@code null} if absent / not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("media_type")
+    public MessageType getMediaType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * A URL referencing the content of the media shown in the advertisement when the user clicked to send a message.
+     *
+     * @return Link to the advertised content.
+     */
+    @JsonProperty("source_url")
+    public URI getSourceUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * URL of the thumbnail image shown in the advertisement or post.
-	 *
-	 * @return The thumbnail URL, or {@code null} if absent / not applicable.
-	 * @since 8.11.0
-	 */
-	@JsonProperty("thumbnail_url")
-	public URI getThumbnailUrl() {
-		return thumbnailUrl;
-	}
+    /**
+     * URL of the image shown in the advertisement or post.
+     *
+     * @return The image URL, or {@code null} if absent / not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("image_url")
+    public URI getImageUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * URL of the video shown in the advertisement or post.
+     *
+     * @return The video URL, or {@code null} if absent / not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("video_url")
+    public URI getVideoUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * URL of the thumbnail image shown in the advertisement or post.
+     *
+     * @return The thumbnail URL, or {@code null} if absent / not applicable.
+     * @since 8.11.0
+     */
+    @JsonProperty("thumbnail_url")
+    public URI getThumbnailUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

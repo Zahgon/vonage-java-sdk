@@ -36,14 +36,19 @@ import java.util.logging.Logger;
  * A helper class for generating or verifying MD5 signatures when signing REST requests for submission to Vonage.
  */
 public class RequestSigning {
+
     private static final Logger LOGGER = Logger.getLogger(RequestSigning.class.getName());
 
     public static final int MAX_ALLOWABLE_TIME_DELTA = 5 * 60 * 1000;
+
     public static final String PARAM_SIGNATURE = "sig";
+
     public static final String PARAM_TIMESTAMP = "timestamp";
+
     public static final String APPLICATION_JSON = "application/json";
 
-    private RequestSigning() {}
+    private RequestSigning() {
+    }
 
     /**
      * Signs a set of request parameters.
@@ -59,7 +64,7 @@ public class RequestSigning {
      * @return A new Map with the signature query parameters.
      */
     public static Map<String, String> getSignatureForRequestParameters(Map<String, String> params, String secretKey, HashType hashType) {
-        return constructSignatureForRequestParameters(params, secretKey, Instant.now().getEpochSecond(), hashType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String clean(String str) {
@@ -67,15 +72,7 @@ public class RequestSigning {
     }
 
     static String generateParamsString(SortedMap<String, String> sortedParams) {
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry<String, String> param : sortedParams.entrySet()) {
-            String name = param.getKey(), value = param.getValue();
-            if (PARAM_SIGNATURE.equals(name) || value == null || value.trim().isEmpty()) {
-                continue;
-            }
-            sb.append("&").append(clean(name)).append("=").append(clean(value));
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,33 +85,9 @@ public class RequestSigning {
      * @param secretKey the pre-shared secret key held by the client.
      * @param currentTimeSeconds the current time in seconds since 1970-01-01.
      * @param hashType Hash type to be used to construct request parameters.
-     *
      */
-    static Map<String, String> constructSignatureForRequestParameters(Map<String, String> inputParams,
-                                                                 String secretKey,
-                                                                 long currentTimeSeconds,
-                                                                 HashType hashType) {
-
-        // First, inject a 'timestamp=' parameter containing the current time in seconds since Jan 1st 1970
-        String timestampStr = Long.toString(currentTimeSeconds);
-        SortedMap<String, String> tempParams = new TreeMap<>(inputParams);
-        tempParams.put(PARAM_TIMESTAMP, timestampStr);
-
-        String str = generateParamsString(tempParams), hashed;
-        try {
-            hashed = HashUtil.calculate(str, secretKey, hashType);
-        }
-        catch (Exception ex) {
-            LOGGER.log(Level.WARNING, "error...", ex);
-            hashed = "no signature";
-        }
-
-        LOGGER.info("SECURITY-KEY-GENERATION -- String [ " + str + " ] Signature [ " + hashed + " ] ");
-
-        Map<String, String> outputParams = new LinkedHashMap<>(4);
-        outputParams.put(PARAM_TIMESTAMP, timestampStr);
-        outputParams.put(PARAM_SIGNATURE, hashed);
-        return outputParams;
+    static Map<String, String> constructSignatureForRequestParameters(Map<String, String> inputParams, String secretKey, long currentTimeSeconds, HashType hashType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,11 +102,8 @@ public class RequestSigning {
      *
      * @since 8.0.0
      */
-    public static boolean verifyRequestSignature(InputStream inputStream,
-                                                    String contentType,
-                                                    Map<String, String[]> parameterMap,
-                                                    String secretKey) {
-        return verifyRequestSignature(contentType, inputStream, parameterMap, secretKey, System.currentTimeMillis());
+    public static boolean verifyRequestSignature(InputStream inputStream, String contentType, Map<String, String[]> parameterMap, String secretKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,14 +117,8 @@ public class RequestSigning {
      *
      * @return true if the signature is correct for this request and secret key.
      */
-     protected static boolean verifyRequestSignature(String contentType,
-                                                     InputStream inputStream,
-                                                     Map<String, String[]> parameterMap,
-                                                     String secretKey,
-                                                     long currentTimeMillis) {
-        return verifyRequestSignature(contentType, inputStream, parameterMap,
-                secretKey, currentTimeMillis, HashType.MD5
-        );
+    protected static boolean verifyRequestSignature(String contentType, InputStream inputStream, Map<String, String[]> parameterMap, String secretKey, long currentTimeMillis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,94 +133,7 @@ public class RequestSigning {
      *
      * @return true if the signature is correct for this request and secret key.
      */
-    static boolean verifyRequestSignature(String contentType,
-                                                    InputStream inputStream,
-                                                    Map<String, String[]> parameterMap,
-                                                    String secretKey,
-                                                    long currentTimeMillis,
-                                                    HashType hashType) {
-
-        // Construct a sorted list of the name-value pair parameters supplied in the request, excluding the signature parameter
-        Map<String, String> sortedParams = new TreeMap<>();
-        if (APPLICATION_JSON.equals(contentType) && inputStream != null) {
-            ObjectMapper mapper = new ObjectMapper();
-            try {
-                Map<String,String> params = mapper.readValue(inputStream, new TypeReference<Map<String,String>>(){});
-                for (Map.Entry<String, String> entry : params.entrySet()) {
-                    String name = entry.getKey();
-                    String value = entry.getValue();
-                    LOGGER.info(name + " = " + value);
-                    sortedParams.put(name, value);
-                }
-            }
-            catch (IOException ex) {
-                throw new VonageUnexpectedException("Unexpected issue when parsing JSON", ex);
-            }
-        }
-        else {
-            for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
-                String name = entry.getKey();
-                String value = entry.getValue()[0];
-                LOGGER.info(name + " = " + value);
-                if (value == null || value.trim().isEmpty()) {
-                    continue;
-                }
-                sortedParams.put(name, value);
-            }
-        }
-
-        // identify the signature supplied in the request ...
-        String suppliedSignature = sortedParams.get(PARAM_SIGNATURE);
-        if (suppliedSignature == null) return false;
-
-        // Extract the timestamp parameter and verify that it is within 5 minutes of 'current time'
-        String timeString = sortedParams.get(PARAM_TIMESTAMP);
-        long time = -1;
-        if (timeString != null) {
-            try {
-                time = Long.parseLong(timeString) * 1000;
-            }
-            catch (NumberFormatException e) {
-                LOGGER.log(Level.WARNING, "Error parsing 'time' parameter [ " + timeString + " ]", e);
-                time = 0;
-            }
-        }
-
-        long diff = currentTimeMillis - time;
-        if (diff > MAX_ALLOWABLE_TIME_DELTA || diff < -MAX_ALLOWABLE_TIME_DELTA) {
-            LOGGER.log(Level.WARNING, "SECURITY-KEY-VERIFICATION -- BAD-TIMESTAMP ... Timestamp [ " +
-                    time + " ] delta [ " + diff + " ] max allowed delta [ " + -MAX_ALLOWABLE_TIME_DELTA + " ] "
-            );
-            return false;
-        }
-
-        // Walk this sorted list of parameters and construct a string
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry<String, String> param : sortedParams.entrySet()) {
-            if (param.getKey().equals(PARAM_SIGNATURE)) continue;
-            String name = param.getKey();
-            String value = param.getValue();
-            sb.append("&").append(clean(name)).append("=").append(clean(value));
-        }
-
-        String str = sb.toString(), hashed;
-        try {
-            hashed = HashUtil.calculate(str, secretKey, hashType);
-        }
-        catch (Exception ex) {
-            LOGGER.log(Level.WARNING, "error...", ex);
-            return false;
-        }
-
-        LOGGER.info("SECURITY-KEY-VERIFICATION -- String [ " + str + " ] Signature [ " + hashed +
-                " ] SUPPLIED SIGNATURE [ " + suppliedSignature + " ] "
-        );
-
-        // verify that the supplied signature matches generated one
-        // use MessageDigest.isEqual as an alternative to String.equals() to defend against timing based attacks
-        return MessageDigest.isEqual(
-                hashed.toLowerCase().getBytes(StandardCharsets.UTF_8),
-                suppliedSignature.toLowerCase().getBytes(StandardCharsets.UTF_8)
-        );
+    static boolean verifyRequestSignature(String contentType, InputStream inputStream, Map<String, String[]> parameterMap, String secretKey, long currentTimeMillis, HashType hashType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

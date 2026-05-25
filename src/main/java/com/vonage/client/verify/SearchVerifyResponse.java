@@ -27,8 +27,11 @@ import java.text.SimpleDateFormat;
 import java.util.List;
 
 public class SearchVerifyResponse extends JsonableBaseObject {
+
     private VerifyStatus status;
+
     private List<VerifyDetails> verificationRequests;
+
     private String errorText;
 
     @JsonCreator
@@ -48,12 +51,12 @@ public class SearchVerifyResponse extends JsonableBaseObject {
 
     @JsonProperty("status")
     public VerifyStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonProperty("verification_requests")
     public List<VerifyDetails> getVerificationRequests() {
-        return verificationRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,24 +66,11 @@ public class SearchVerifyResponse extends JsonableBaseObject {
      */
     @JsonProperty("error_text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateFromJson(String json) {
-        try {
-            ObjectMapper mapper = Jsonable.createDefaultObjectMapper();
-            mapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
-            SimpleModule module = new SimpleModule();
-            module.addDeserializer(SearchVerifyResponse.class, new SearchVerifyResponseDeserializer());
-            mapper.registerModule(module);
-            SearchVerifyResponse parsed = mapper.readValue(json, SearchVerifyResponse.class);
-            status = parsed.status;
-            verificationRequests = parsed.verificationRequests;
-            errorText = parsed.errorText;
-        }
-        catch (IOException jme) {
-            throw new VonageResponseParseException("Failed to produce SearchVerifyResponse from json.", jme);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

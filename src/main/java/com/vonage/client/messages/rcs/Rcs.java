@@ -24,156 +24,162 @@ import com.vonage.client.JsonableBaseObject;
  * @since 9.6.0
  */
 public final class Rcs extends JsonableBaseObject {
-	String category;
-	CardOrientation cardOrientation;
-	ImageAlignment imageAlignment;
-	CardWidth cardWidth;
 
-	Rcs() {}
+    String category;
 
-	private Rcs(Builder builder) {
-		this.category = builder.category;
-		this.cardOrientation = builder.cardOrientation;
-		this.imageAlignment = builder.imageAlignment;
-		this.cardWidth = builder.cardWidth;
-	}
+    CardOrientation cardOrientation;
 
-	/**
-	 * Creates an RCS options object with the specified category.
-	 *
-	 * @param category The RCS message category.
-	 */
-	public Rcs(String category) {
-		this.category = category;
-	}
+    ImageAlignment imageAlignment;
 
-	/**
-	 * The RCS message category.
-	 *
-	 * @return The category as a string, or {@code null} if not set.
-	 */
-	@JsonProperty("category")
-	public String getCategory() {
-		return category;
-	}
+    CardWidth cardWidth;
 
-	/**
-	 * The orientation of the rich card.
-	 *
-	 * @return The card orientation, or {@code null} if not set.
-	 *
-	 * @since 9.9.0
-	 */
-	@JsonProperty("card_orientation")
-	public CardOrientation getCardOrientation() {
-		return cardOrientation;
-	}
+    Rcs() {
+    }
 
-	/**
-	 * The alignment of the thumbnail image in the rich card.
-	 * This property only applies when sending rich cards with a card_orientation of HORIZONTAL.
-	 *
-	 * @return The image alignment, or {@code null} if not set.
-	 *
-	 * @since 9.9.0
-	 */
-	@JsonProperty("image_alignment")
-	public ImageAlignment getImageAlignment() {
-		return imageAlignment;
-	}
+    private Rcs(Builder builder) {
+        this.category = builder.category;
+        this.cardOrientation = builder.cardOrientation;
+        this.imageAlignment = builder.imageAlignment;
+        this.cardWidth = builder.cardWidth;
+    }
 
-	/**
-	 * The width of the rich cards displayed in the carousel.
-	 *
-	 * @return The card width, or {@code null} if not set.
-	 *
-	 * @since 9.9.0
-	 */
-	@JsonProperty("card_width")
-	public CardWidth getCardWidth() {
-		return cardWidth;
-	}
+    /**
+     * Creates an RCS options object with the specified category.
+     *
+     * @param category The RCS message category.
+     */
+    public Rcs(String category) {
+        this.category = category;
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 *
-	 * @since 9.9.0
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * The RCS message category.
+     *
+     * @return The category as a string, or {@code null} if not set.
+     */
+    @JsonProperty("category")
+    public String getCategory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder for constructing an Rcs object with fluent API.
-	 *
-	 * @since 9.9.0
-	 */
-	public static final class Builder {
-		private String category;
-		private CardOrientation cardOrientation;
-		private ImageAlignment imageAlignment;
-		private CardWidth cardWidth;
+    /**
+     * The orientation of the rich card.
+     *
+     * @return The card orientation, or {@code null} if not set.
+     *
+     * @since 9.9.0
+     */
+    @JsonProperty("card_orientation")
+    public CardOrientation getCardOrientation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    /**
+     * The alignment of the thumbnail image in the rich card.
+     * This property only applies when sending rich cards with a card_orientation of HORIZONTAL.
+     *
+     * @return The image alignment, or {@code null} if not set.
+     *
+     * @since 9.9.0
+     */
+    @JsonProperty("image_alignment")
+    public ImageAlignment getImageAlignment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the RCS message category.
-		 *
-		 * @param category The RCS category.
-		 * @return This builder.
-		 */
-		public Builder category(String category) {
-			this.category = category;
-			return this;
-		}
+    /**
+     * The width of the rich cards displayed in the carousel.
+     *
+     * @return The card width, or {@code null} if not set.
+     *
+     * @since 9.9.0
+     */
+    @JsonProperty("card_width")
+    public CardWidth getCardWidth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the orientation of the rich card.
-		 *
-		 * @param cardOrientation The card orientation.
-		 * @return This builder.
-		 */
-		public Builder cardOrientation(CardOrientation cardOrientation) {
-			this.cardOrientation = cardOrientation;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     *
+     * @since 9.9.0
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the alignment of the thumbnail image in the rich card.
-		 * This property only applies when sending rich cards with a card_orientation of HORIZONTAL.
-		 *
-		 * @param imageAlignment The image alignment.
-		 * @return This builder.
-		 */
-		public Builder imageAlignment(ImageAlignment imageAlignment) {
-			this.imageAlignment = imageAlignment;
-			return this;
-		}
+    /**
+     * Builder for constructing an Rcs object with fluent API.
+     *
+     * @since 9.9.0
+     */
+    public static final class Builder {
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the width of the rich cards displayed in the carousel.
-		 *
-		 * @param cardWidth The card width.
-		 * @return This builder.
-		 */
-		public Builder cardWidth(CardWidth cardWidth) {
-			this.cardWidth = cardWidth;
-			return this;
-		}
+        private String category;
 
-		/**
-		 * Builds the Rcs object.
-		 *
-		 * @return A new Rcs instance.
-		 */
-		public Rcs build() {
-			return new Rcs(this);
-		}
-	}
+        private CardOrientation cardOrientation;
+
+        private ImageAlignment imageAlignment;
+
+        private CardWidth cardWidth;
+
+        Builder() {
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the RCS message category.
+         *
+         * @param category The RCS category.
+         * @return This builder.
+         */
+        public Builder category(String category) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the orientation of the rich card.
+         *
+         * @param cardOrientation The card orientation.
+         * @return This builder.
+         */
+        public Builder cardOrientation(CardOrientation cardOrientation) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the alignment of the thumbnail image in the rich card.
+         * This property only applies when sending rich cards with a card_orientation of HORIZONTAL.
+         *
+         * @param imageAlignment The image alignment.
+         * @return This builder.
+         */
+        public Builder imageAlignment(ImageAlignment imageAlignment) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the width of the rich cards displayed in the carousel.
+         *
+         * @param cardWidth The card width.
+         * @return This builder.
+         */
+        public Builder cardWidth(CardWidth cardWidth) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the Rcs object.
+         *
+         * @return A new Rcs instance.
+         */
+        public Rcs build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

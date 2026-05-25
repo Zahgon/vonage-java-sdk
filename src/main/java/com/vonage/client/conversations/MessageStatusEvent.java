@@ -21,7 +21,8 @@ import com.vonage.client.JsonableBaseObject;
 
 abstract class MessageStatusEvent extends EventWithBody<MessageStatusEvent.Body> {
 
-    MessageStatusEvent() {}
+    MessageStatusEvent() {
+    }
 
     MessageStatusEvent(Builder<?, ?> builder) {
         super(builder);
@@ -29,7 +30,9 @@ abstract class MessageStatusEvent extends EventWithBody<MessageStatusEvent.Body>
     }
 
     static class Body extends JsonableBaseObject {
-        @JsonProperty("event_id") private Integer eventId;
+
+        @JsonProperty("event_id")
+        private Integer eventId;
     }
 
     /**
@@ -40,13 +43,11 @@ abstract class MessageStatusEvent extends EventWithBody<MessageStatusEvent.Body>
      */
     @JsonIgnore
     public Integer getEventId() {
-        return body != null ? body.eventId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    static abstract class Builder<E extends MessageStatusEvent,
-            B extends Builder<? extends E, ? extends  B>>
-            extends EventWithBody.Builder<E, Builder<E, B>> {
+    static abstract class Builder<E extends MessageStatusEvent, B extends Builder<? extends E, ? extends B>> extends EventWithBody.Builder<E, Builder<E, B>> {
 
         private Integer eventId;
 
@@ -61,8 +62,7 @@ abstract class MessageStatusEvent extends EventWithBody<MessageStatusEvent.Body>
          * @return This builder.
          */
         public B eventId(int eventId) {
-            this.eventId = eventId;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

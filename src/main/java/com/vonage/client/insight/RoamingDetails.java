@@ -24,7 +24,9 @@ import com.vonage.client.JsonableBaseObject;
  */
 @JsonDeserialize(using = RoamingDeserializer.class)
 public class RoamingDetails extends JsonableBaseObject {
+
     private final RoamingStatus status;
+
     private final String roamingCountryCode, roamingNetworkCode, roamingNetworkName;
 
     RoamingDetails(RoamingStatus status, String roamingCountryCode, String roamingNetworkCode, String roamingNetworkName) {
@@ -39,7 +41,7 @@ public class RoamingDetails extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public RoamingStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +49,7 @@ public class RoamingDetails extends JsonableBaseObject {
      */
     @JsonProperty("roaming_country_code")
     public String getRoamingCountryCode() {
-        return roamingCountryCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +57,7 @@ public class RoamingDetails extends JsonableBaseObject {
      */
     @JsonProperty("roaming_network_code")
     public String getRoamingNetworkCode() {
-        return roamingNetworkCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,6 +65,6 @@ public class RoamingDetails extends JsonableBaseObject {
      */
     @JsonProperty("roaming_network_name")
     public String getRoamingNetworkName() {
-        return roamingNetworkName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,7 +24,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  */
 public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBody> {
 
-    AudioDtmfEvent() {}
+    AudioDtmfEvent() {
+    }
 
     private AudioDtmfEvent(Builder builder) {
         super(builder);
@@ -38,7 +39,7 @@ public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBod
      */
     @JsonIgnore
     public String getDigits() {
-        return body != null ? body.digits : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +49,7 @@ public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBod
      */
     @JsonIgnore
     public Integer getDtmfSeq() {
-        return body != null ? body.dtmfSeq : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,14 +58,16 @@ public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBod
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for setting the Audio DTMF event parameters.
      */
     public static final class Builder extends AbstractChannelEvent.Builder<AudioDtmfEvent, AudioDtmfEventBody, Builder> {
+
         String digits;
+
         Integer dtmfSeq;
 
         Builder() {
@@ -79,8 +82,7 @@ public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBod
          * @return This builder.
          */
         public Builder digits(String digits) {
-            this.digits = digits;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -91,13 +93,12 @@ public final class AudioDtmfEvent extends AbstractChannelEvent<AudioDtmfEventBod
          * @return This builder.
          */
         public Builder dtmfSeq(int dtmfSeq) {
-            this.dtmfSeq = dtmfSeq;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AudioDtmfEvent build() {
-            return new AudioDtmfEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

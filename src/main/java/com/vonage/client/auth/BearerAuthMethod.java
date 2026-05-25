@@ -26,6 +26,6 @@ public abstract class BearerAuthMethod extends AbstractAuthMethod implements Hea
 
     @Override
     public final String getHeaderValue() {
-        return "Bearer " + getBearerToken();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

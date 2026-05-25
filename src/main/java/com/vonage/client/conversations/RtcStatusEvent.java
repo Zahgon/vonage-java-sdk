@@ -25,74 +25,88 @@ import java.time.Instant;
  * @since 8.19.0
  */
 public final class RtcStatusEvent extends AbstractChannelEvent<RtcStatusEvent.Body> {
-	RtcStatusEvent() {}
 
-	static class Body extends AbstractChannelEvent.Body {
-		@JsonProperty("duration") String duration;
-		@JsonProperty("start_time") Instant startTime;
-		@JsonProperty("end_time") Instant endTime;
-		@JsonProperty("price_currency") String priceCurrency;
-		@JsonProperty("price") String price;
-		@JsonProperty("mos") Integer mos;
-	}
+    RtcStatusEvent() {
+    }
 
-	/**
-	 * Returns the duration.
-	 *
-	 * @return the duration, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public String getDuration() {
-	    return body != null ? body.duration : null;
-	}
+    static class Body extends AbstractChannelEvent.Body {
 
-	/**
-	 * Returns the start time.
-	 *
-	 * @return the start time, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Instant getStartTime() {
-	    return body != null ? body.startTime : null;
-	}
+        @JsonProperty("duration")
+        String duration;
 
-	/**
-	 * Returns the end time.
-	 *
-	 * @return the end time, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Instant getEndTime() {
-	    return body != null ? body.endTime : null;
-	}
+        @JsonProperty("start_time")
+        Instant startTime;
 
-	/**
-	 * Returns the price currency.
-	 *
-	 * @return the price currency, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public String getPriceCurrency() {
-	    return body != null ? body.priceCurrency : null;
-	}
+        @JsonProperty("end_time")
+        Instant endTime;
 
-	/**
-	 * Returns the price.
-	 *
-	 * @return the price, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public String getPrice() {
-	    return body != null ? body.price : null;
-	}
+        @JsonProperty("price_currency")
+        String priceCurrency;
 
-	/**
-	 * Returns the mean opinion score.
-	 *
-	 * @return the mean opinion score, or {@code null} if unknown.
-	 */
-	@JsonIgnore
-	public Integer getMos() {
-	    return body != null ? body.mos : null;
-	}
+        @JsonProperty("price")
+        String price;
+
+        @JsonProperty("mos")
+        Integer mos;
+    }
+
+    /**
+     * Returns the duration.
+     *
+     * @return the duration, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public String getDuration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the start time.
+     *
+     * @return the start time, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Instant getStartTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the end time.
+     *
+     * @return the end time, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Instant getEndTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the price currency.
+     *
+     * @return the price currency, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public String getPriceCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the price.
+     *
+     * @return the price, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public String getPrice() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the mean opinion score.
+     *
+     * @return the mean opinion score, or {@code null} if unknown.
+     */
+    @JsonIgnore
+    public Integer getMos() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

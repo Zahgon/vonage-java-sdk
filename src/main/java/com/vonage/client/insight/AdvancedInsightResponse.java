@@ -21,21 +21,28 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Response object constructed from the JSON payload returned for Advanced number insight requests.
  */
 public class AdvancedInsightResponse extends StandardInsightResponse {
+
     private Validity validNumber;
+
     private Reachability reachability;
+
     private LookupOutcome lookupOutcome;
+
     private String lookupOutcomeMessage;
+
     private RoamingDetails roaming;
+
     private String errorText;
 
-    AdvancedInsightResponse() {}
+    AdvancedInsightResponse() {
+    }
 
     /**
      * @return Whether the number exists, as an enum.
      */
     @JsonProperty("valid_number")
     public Validity getValidNumber() {
-        return validNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +50,7 @@ public class AdvancedInsightResponse extends StandardInsightResponse {
      */
     @JsonProperty("reachable")
     public Reachability getReachability() {
-        return reachability;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +58,7 @@ public class AdvancedInsightResponse extends StandardInsightResponse {
      */
     @JsonProperty("lookup_outcome")
     public LookupOutcome getLookupOutcome() {
-        return lookupOutcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +66,7 @@ public class AdvancedInsightResponse extends StandardInsightResponse {
      */
     @JsonProperty("lookup_outcome_message")
     public String getLookupOutcomeMessage() {
-        return lookupOutcomeMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +74,7 @@ public class AdvancedInsightResponse extends StandardInsightResponse {
      */
     @JsonProperty("roaming")
     public RoamingDetails getRoaming() {
-        return roaming;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,6 +83,6 @@ public class AdvancedInsightResponse extends StandardInsightResponse {
      */
     @JsonProperty("error_text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

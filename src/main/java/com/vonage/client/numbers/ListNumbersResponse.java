@@ -23,8 +23,12 @@ import java.util.List;
  * Response from a request to list the numbers currently being rented buy an account.
  */
 class ListNumbersResponse extends JsonableBaseObject {
-    @JsonProperty("count") private Integer count;
-    @JsonProperty("numbers") private List<OwnedNumber> numbers;
+
+    @JsonProperty("count")
+    private Integer count;
+
+    @JsonProperty("numbers")
+    private List<OwnedNumber> numbers;
 
     /**
      * A paginated array of owned numbers and their details.
@@ -33,6 +37,6 @@ class ListNumbersResponse extends JsonableBaseObject {
      * @return The owned numbers as an array.
      */
     public List<OwnedNumber> getNumbers() {
-        return numbers != null ? numbers : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,42 +22,42 @@ import com.vonage.client.common.MessageType;
 
 public final class MessengerAudioRequest extends MessengerRequest implements MediaMessageRequest {
 
-	MessengerAudioRequest(Builder builder) {
-		super(builder, MessageType.AUDIO);
-		media.validateUrlExtension("mp3");
-		media.validateUrlLength(10, 2000);
-	}
+    MessengerAudioRequest(Builder builder) {
+        super(builder, MessageType.AUDIO);
+        media.validateUrlExtension("mp3");
+        media.validateUrlLength(10, 2000);
+    }
 
-	@JsonProperty("audio")
-	public MessagePayload getAudio() {
-		return media;
-	}
+    @JsonProperty("audio")
+    public MessagePayload getAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MessengerRequest.Builder<MessengerAudioRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends MessengerRequest.Builder<MessengerAudioRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the audio attachment. Supports only {@code .mp3} file extension.
-		 * The URL must be between 10 and 2000 characters.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the audio attachment. Supports only {@code .mp3} file extension.
+         * The URL must be between 10 and 2000 characters.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MessengerAudioRequest build() {
-			return new MessengerAudioRequest(this);
-		}
-	}
-
+        @Override
+        public MessengerAudioRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

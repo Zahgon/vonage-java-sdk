@@ -23,6 +23,7 @@ import java.util.UUID;
  * Represents a Vonage Video SIP call.
  */
 public class SipDialResponse extends JsonableBaseObject {
+
     private UUID id, connectionId, streamId;
 
     protected SipDialResponse() {
@@ -35,7 +36,7 @@ public class SipDialResponse extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public UUID getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +47,7 @@ public class SipDialResponse extends JsonableBaseObject {
      */
     @JsonProperty("connectionId")
     public UUID getConnectionId() {
-        return connectionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +57,6 @@ public class SipDialResponse extends JsonableBaseObject {
      */
     @JsonProperty("streamId")
     public UUID getStreamId() {
-        return streamId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

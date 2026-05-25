@@ -27,39 +27,41 @@ import com.vonage.client.messages.internal.MessagePayload;
  */
 public final class RcsVideoRequest extends RcsRequest implements MediaMessageRequest {
 
-	RcsVideoRequest(Builder builder) {
-		super(builder, MessageType.VIDEO);
-		media.validateUrlExtension("mp4", "3gpp");
-	}
+    RcsVideoRequest(Builder builder) {
+        super(builder, MessageType.VIDEO);
+        media.validateUrlExtension("mp4", "3gpp");
+    }
 
-	@JsonProperty("video")
-	public MessagePayload getVideo() {
-		return media;
-	}
+    @JsonProperty("video")
+    public MessagePayload getVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsVideoRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsVideoRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Publicly accessible URL of the video attachment. Supported file types are
-		 * {@code .mp4} and {@code .3gpp} with H.264 and AAC codecs only.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		@Override
-		public RcsVideoRequest build() {
-			return new RcsVideoRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * Publicly accessible URL of the video attachment. Supported file types are
+         * {@code .mp4} and {@code .3gpp} with H.264 and AAC codecs only.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsVideoRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

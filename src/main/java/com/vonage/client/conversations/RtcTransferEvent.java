@@ -24,41 +24,49 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @since 8.19.0
  */
 public final class RtcTransferEvent extends AbstractChannelEvent<RtcTransferEvent.Body> {
-	RtcTransferEvent() {}
 
-	static class Body extends AbstractChannelEvent.Body {
-		@JsonProperty("was_member") String wasMember;
-		@JsonProperty("user_id") String userId;
-		@JsonProperty("transferred_from") String transferredFrom;
-	}
+    RtcTransferEvent() {
+    }
 
-	/**
-	 * The {@code was_member} field in the event response body.
-	 *
-	 * @return The was member as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getWasMember() {
-		return body != null ? body.wasMember : null;
-	}
+    static class Body extends AbstractChannelEvent.Body {
 
-	/**
-	 * The {@code user_id} field in the event response body.
-	 *
-	 * @return The user ID as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getUserId() {
-		return body != null ? body.userId : null;
-	}
+        @JsonProperty("was_member")
+        String wasMember;
 
-	/**
-	 * The {@code transferred_from} field in the event response body.
-	 *
-	 * @return The transferred from as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getTransferredFrom() {
-		return body != null ? body.transferredFrom : null;
-	}
+        @JsonProperty("user_id")
+        String userId;
+
+        @JsonProperty("transferred_from")
+        String transferredFrom;
+    }
+
+    /**
+     * The {@code was_member} field in the event response body.
+     *
+     * @return The was member as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getWasMember() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code user_id} field in the event response body.
+     *
+     * @return The user ID as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getUserId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code transferred_from} field in the event response body.
+     *
+     * @return The transferred from as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getTransferredFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

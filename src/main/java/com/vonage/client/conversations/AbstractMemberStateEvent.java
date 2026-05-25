@@ -23,15 +23,17 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  * @since 8.20.0
  */
 abstract class AbstractMemberStateEvent extends EventWithBody<Member> {
-	AbstractMemberStateEvent() {}
 
-	/**
-	 * Get the member that the event is related to.
-	 *
-	 * @return The event body.
-	 */
-	@JsonIgnore
-	public Member getMember() {
-		return body;
-	}
+    AbstractMemberStateEvent() {
+    }
+
+    /**
+     * Get the member that the event is related to.
+     *
+     * @return The event body.
+     */
+    @JsonIgnore
+    public Member getMember() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

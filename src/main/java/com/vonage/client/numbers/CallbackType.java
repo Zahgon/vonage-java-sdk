@@ -24,15 +24,12 @@ import com.vonage.client.Jsonable;
  * @since 9.0.0 Moved from {@linkplain UpdateNumberRequest}.
  */
 public enum CallbackType {
-    SIP,
 
-    TEL,
-
-    APP;
+    SIP, TEL, APP;
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,6 +43,6 @@ public enum CallbackType {
      */
     @JsonCreator
     public static CallbackType fromString(String type) {
-        return Jsonable.fromString(type, CallbackType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

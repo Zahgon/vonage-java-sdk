@@ -28,73 +28,58 @@ import java.util.stream.Stream;
  * This class also validates the fields.
  */
 public class MessagePayload extends JsonableBaseObject {
-	protected URI url;
-	protected String caption, name;
 
-	public MessagePayload(String url) {
-		if (Objects.requireNonNull(url, "URL is required.").trim().isEmpty()) {
-			throw new IllegalArgumentException("URL cannot be blank.");
-		}
-		this.url = URI.create(url);
-	}
+    protected URI url;
 
-	public MessagePayload(String url, String caption) {
-		this(url);
-		if ((this.caption = caption) != null && caption.isEmpty()) {
-			throw new IllegalArgumentException("Caption cannot be blank.");
-		}
-	}
+    protected String caption, name;
 
-	public MessagePayload(String url, String caption, String name) {
-		this(url, caption);
-		this.name = name;
-	}
+    public MessagePayload(String url) {
+        if (Objects.requireNonNull(url, "URL is required.").trim().isEmpty()) {
+            throw new IllegalArgumentException("URL cannot be blank.");
+        }
+        this.url = URI.create(url);
+    }
 
-	@JsonProperty("url")
-	public URI getUrl() {
-		return url;
-	}
+    public MessagePayload(String url, String caption) {
+        this(url);
+        if ((this.caption = caption) != null && caption.isEmpty()) {
+            throw new IllegalArgumentException("Caption cannot be blank.");
+        }
+    }
 
-	@JsonProperty("caption")
-	public String getCaption() {
-		return caption;
-	}
+    public MessagePayload(String url, String caption, String name) {
+        this(url, caption);
+        this.name = name;
+    }
 
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    @JsonProperty("url")
+    public URI getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static void validateExtension(String path, String... allowed) {
-		int lastDot = path.lastIndexOf('.');
-		if (lastDot < 1) return;
-		String ext = path.substring(lastDot+1);
-		Collection<String> extensions = Stream.of(allowed)
-				.map(s -> s.startsWith(".") ? s.substring(1) : s)
-				.collect(Collectors.toSet());
-		if (!extensions.contains(ext)) {
-			throw new IllegalArgumentException("Invalid extension: '"+ext+"'. Should be one of "+extensions+'.');
-		}
-	}
+    @JsonProperty("caption")
+    public String getCaption() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void validateUrlExtension(String... allowed) {
-		validateExtension(url.getPath(), allowed);
-	}
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void validateCaptionLength(int max) {
-		if (caption == null) return;
-		if (caption.length() > max) {
-			throw new IllegalArgumentException("Caption must be less than "+max+" characters.");
-		}
-	}
+    public static void validateExtension(String path, String... allowed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void validateUrlLength(int min, int max) {
-		int length = getUrl().toString().length();
-		if (length < min) {
-			throw new IllegalArgumentException("URL must be longer than "+min+" characters.");
-		}
-		if (length > max) {
-			throw new IllegalArgumentException("URL must be less than "+max+" characters.");
-		}
-	}
+    public void validateUrlExtension(String... allowed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void validateCaptionLength(int max) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void validateUrlLength(int min, int max) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

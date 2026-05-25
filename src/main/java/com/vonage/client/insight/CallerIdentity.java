@@ -19,7 +19,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public class CallerIdentity extends JsonableBaseObject {
+
     private CallerType type;
+
     private String name, firstName, lastName;
 
     /**
@@ -27,7 +29,7 @@ public class CallerIdentity extends JsonableBaseObject {
      */
     @JsonProperty("caller_type")
     public CallerType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +39,7 @@ public class CallerIdentity extends JsonableBaseObject {
      */
     @JsonProperty("caller_name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +48,7 @@ public class CallerIdentity extends JsonableBaseObject {
      */
     @JsonProperty("first_name")
     public String getFirstName() {
-        return firstName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +57,6 @@ public class CallerIdentity extends JsonableBaseObject {
      */
     @JsonProperty("last_name")
     public String getLastName() {
-        return lastName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

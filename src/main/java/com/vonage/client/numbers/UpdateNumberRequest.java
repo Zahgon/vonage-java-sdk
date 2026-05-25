@@ -22,9 +22,13 @@ import java.util.*;
  * Defines properties for updating an existing owned number.
  */
 public class UpdateNumberRequest extends BaseNumberRequest {
+
     private final UUID applicationId;
+
     private final CallbackType voiceCallbackType;
+
     private final URI moHttpUrl, voiceStatusCallback;
+
     private final String moSmppSysType, voiceCallbackValue;
 
     private UpdateNumberRequest(Builder builder) {
@@ -43,7 +47,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The application ID, or {@code null} if unspecified.
      */
     public UUID getApplicationId() {
-        return applicationId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +58,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The inbound message webhook URL as a string, or {@code null} if unspecified.
      */
     public String getMoHttpUrl() {
-        return moHttpUrl != null ? moHttpUrl.toString() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +67,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The SMPP system type as a string, or {@code null} if unspecified.
      */
     public String getMoSmppSysType() {
-        return moSmppSysType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +77,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The voice callback type as an enum, or {@code null} if unspecified.
      */
     public CallbackType getVoiceCallbackType() {
-        return voiceCallbackType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +86,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The voice callback value as a string, or {@code null} if unspecified.
      */
     public String getVoiceCallbackValue() {
-        return voiceCallbackValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,19 +95,12 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @return The voice status callback URL as a string, or {@code null} if unspecified.
      */
     public String getVoiceStatusCallback() {
-        return voiceStatusCallback != null ? voiceStatusCallback.toString() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("app_id", applicationId);
-        conditionalAdd("moHttpUrl", moHttpUrl);
-        conditionalAdd("moSmppSysType", moSmppSysType);
-        conditionalAdd("voiceCallbackType", voiceCallbackType);
-        conditionalAdd("voiceCallbackValue", voiceCallbackValue);
-        conditionalAdd("voiceStatusCallback", voiceStatusCallback);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +114,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @since 8.10.0
      */
     public static Builder builder(String msisdn, String country) {
-        return new Builder(msisdn, country);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,10 +123,15 @@ public class UpdateNumberRequest extends BaseNumberRequest {
      * @since 8.10.0
      */
     public static class Builder {
+
         private final String country, msisdn;
+
         private String moSmppSysType, voiceCallbackValue;
+
         private CallbackType voiceCallbackType;
+
         private UUID appId;
+
         private URI moHttpUrl, voiceStatusCallback;
 
         private Builder(String msisdn, String country) {
@@ -144,8 +146,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder moSmppSysType(String moSmppSysType) {
-            this.moSmppSysType = moSmppSysType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -160,9 +161,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder voiceCallback(CallbackType type, String voiceCallbackValue) {
-            this.voiceCallbackType = Objects.requireNonNull(type, "Voice callback type is required.)");
-            this.voiceCallbackValue = Objects.requireNonNull(voiceCallbackValue, "Voice callback value is required.");
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -172,7 +171,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder applicationId(String appId) {
-            return applicationId(UUID.fromString(appId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -182,8 +181,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder applicationId(UUID appId) {
-            this.appId = appId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,7 +193,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder moHttpUrl(String moHttpUrl) {
-            return moHttpUrl(URI.create(moHttpUrl));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,8 +205,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder moHttpUrl(URI moHttpUrl) {
-            this.moHttpUrl = moHttpUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -218,7 +215,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder voiceStatusCallback(String voiceStatusCallback) {
-            return voiceStatusCallback(URI.create(voiceStatusCallback));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -228,8 +225,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return This builder.
          */
         public Builder voiceStatusCallback(URI voiceStatusCallback) {
-            this.voiceStatusCallback = voiceStatusCallback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -238,7 +234,7 @@ public class UpdateNumberRequest extends BaseNumberRequest {
          * @return A new UpdateNumberRequest with this builder's properties.
          */
         public UpdateNumberRequest build() {
-            return new UpdateNumberRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

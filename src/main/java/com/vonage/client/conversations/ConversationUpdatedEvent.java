@@ -22,7 +22,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public final class ConversationUpdatedEvent extends EventWithBody<BaseConversationWithState> {
 
-    ConversationUpdatedEvent() {}
+    ConversationUpdatedEvent() {
+    }
 
     /**
      * Basic details of the updated conversation.
@@ -31,6 +32,6 @@ public final class ConversationUpdatedEvent extends EventWithBody<BaseConversati
      */
     @JsonProperty("body")
     public BaseConversationWithState getConversation() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

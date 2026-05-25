@@ -25,52 +25,62 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.19.0
  */
 public final class RtcAnswerEvent extends EventWithBody<RtcAnswerEvent.Body> {
-	RtcAnswerEvent() {}
 
-	static class Body extends JsonableBaseObject {
-		@JsonProperty("answer") String answer;
-		@JsonProperty("rtc_id") String rtcId;
-		@JsonProperty("session_destination") String sessionDestination;
-		@JsonProperty("isFromMb") Boolean isFromMb;
-	}
+    RtcAnswerEvent() {
+    }
 
-	/**
-	 * The {@code answer} field in the event response body.
-	 *
-	 * @return The answer as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getAnswer() {
-		return body != null ? body.answer : null;
-	}
+    static class Body extends JsonableBaseObject {
 
-	/**
-	 * The {@code rtc_id} field in the event response body.
-	 *
-	 * @return The RTC ID as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getRtcId() {
-		return body != null ? body.rtcId : null;
-	}
+        @JsonProperty("answer")
+        String answer;
 
-	/**
-	 * The {@code session_destination} field in the event response body.
-	 *
-	 * @return The session destination as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getSessionDestination() {
-		return body != null ? body.sessionDestination : null;
-	}
+        @JsonProperty("rtc_id")
+        String rtcId;
 
-	/**
-	 * The {@code isFromMb} field in the event response body.
-	 *
-	 * @return The isFromMb as a boolean, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public Boolean getIsFromMb() {
-		return body != null ? body.isFromMb : null;
-	}
+        @JsonProperty("session_destination")
+        String sessionDestination;
+
+        @JsonProperty("isFromMb")
+        Boolean isFromMb;
+    }
+
+    /**
+     * The {@code answer} field in the event response body.
+     *
+     * @return The answer as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getAnswer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code rtc_id} field in the event response body.
+     *
+     * @return The RTC ID as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getRtcId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code session_destination} field in the event response body.
+     *
+     * @return The session destination as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getSessionDestination() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code isFromMb} field in the event response body.
+     *
+     * @return The isFromMb as a boolean, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public Boolean getIsFromMb() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

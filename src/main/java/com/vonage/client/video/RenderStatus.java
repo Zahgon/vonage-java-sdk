@@ -26,45 +26,42 @@ import com.vonage.client.Jsonable;
  */
 public enum RenderStatus {
 
-	/**
-	 * The Vonage Video API platform is in the process of connecting to the remote application at the URL provided.
-	 * This is the initial state.
-	 */
-	STARTING,
+    /**
+     * The Vonage Video API platform is in the process of connecting to the remote application at the URL provided.
+     * This is the initial state.
+     */
+    STARTING,
+    /**
+     * The Vonage Video API platform has successfully connected to the remote application server, and is
+     * publishing the web view to a Vonage Video stream.
+     */
+    STARTED,
+    /**
+     * The Experience Composer has stopped.
+     */
+    STOPPED,
+    /**
+     * An error occurred and the Experience Composer could not proceed. It may occur at startup if the Vonage server
+     * cannot connect to the remote application server or republish the stream. It may also occur at any point during
+     * the process due to an error in the Vonage Video API platform.
+     */
+    FAILED;
 
-	/**
-	 * The Vonage Video API platform has successfully connected to the remote application server, and is
-	 * publishing the web view to a Vonage Video stream.
-	 */
-	STARTED,
+    /**
+     * Convert a string to a RenderStatus enum.
+     *
+     * @param status The string to convert.
+     *
+     * @return The RenderStatus as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static RenderStatus fromString(String status) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The Experience Composer has stopped.
-	 */
-	STOPPED,
-
-	/**
-	 * An error occurred and the Experience Composer could not proceed. It may occur at startup if the Vonage server
-	 * cannot connect to the remote application server or republish the stream. It may also occur at any point during
-	 * the process due to an error in the Vonage Video API platform.
-	 */
-	FAILED;
-
-	/**
-	 * Convert a string to a RenderStatus enum.
-	 *
-	 * @param status The string to convert.
-	 *
-	 * @return The RenderStatus as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static RenderStatus fromString(String status) {
-		return Jsonable.fromString(status, RenderStatus.class);
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

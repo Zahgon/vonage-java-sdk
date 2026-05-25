@@ -23,18 +23,19 @@ import java.net.URI;
  * Represents a link under the {@code _links} section of a HAL response.
  */
 public class UrlContainer extends JsonableBaseObject {
-	protected URI href;
 
-	protected UrlContainer() {
-	}
+    protected URI href;
 
-	/**
-	 * {@code href} property of the link.
-	 *
-	 * @return The URL.
-	 */
-	@JsonProperty("href")
-	public URI getHref() {
-		return href;
-	}
+    protected UrlContainer() {
+    }
+
+    /**
+     * {@code href} property of the link.
+     *
+     * @return The URL.
+     */
+    @JsonProperty("href")
+    public URI getHref() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

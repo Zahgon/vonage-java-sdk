@@ -21,16 +21,15 @@ package com.vonage.client.sms.messages;
  * @since 9.0.0 Moved from {@linkplain Message} to its own file.
  */
 public enum MessageType {
+
     /**
      * Regular text SMS message.
      */
     TEXT,
-
     /**
      * Binary SMS message with a custom UDH and binary payload.
      */
     BINARY,
-
     /**
      * Unicode message, for sending messages in non-latin script to a supported handset.
      */
@@ -38,6 +37,6 @@ public enum MessageType {
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

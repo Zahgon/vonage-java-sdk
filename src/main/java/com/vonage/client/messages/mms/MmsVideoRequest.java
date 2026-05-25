@@ -22,49 +22,51 @@ import com.vonage.client.messages.internal.MessagePayload;
 
 public final class MmsVideoRequest extends MmsRequest implements CaptionMediaMessageRequest {
 
-	MmsVideoRequest(Builder builder) {
-		super(builder, MessageType.VIDEO);
-	}
+    MmsVideoRequest(Builder builder) {
+        super(builder, MessageType.VIDEO);
+    }
 
-	@JsonProperty("video")
-	public MessagePayload getVideo() {
-		return media;
-	}
+    @JsonProperty("video")
+    public MessagePayload getVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsVideoRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsVideoRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the video attachment.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the video. Must be between 1 and 2000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the video attachment.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MmsVideoRequest build() {
-			return new MmsVideoRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the video. Must be between 1 and 2000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsVideoRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

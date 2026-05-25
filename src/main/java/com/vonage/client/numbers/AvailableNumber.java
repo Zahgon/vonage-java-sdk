@@ -21,9 +21,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Represents a number that is available to buy.
  */
 public class AvailableNumber extends JsonableNumber {
+
     private String cost;
 
-    AvailableNumber() {}
+    AvailableNumber() {
+    }
 
     /**
      * The monthly rental cost for this number, in Euros.
@@ -32,6 +34,6 @@ public class AvailableNumber extends JsonableNumber {
      */
     @JsonProperty("cost")
     public String getCost() {
-        return cost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

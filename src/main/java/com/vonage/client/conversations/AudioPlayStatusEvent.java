@@ -20,7 +20,8 @@ import java.util.UUID;
 
 abstract class AudioPlayStatusEvent extends EventWithBody<AudioPlayEventBody> {
 
-    AudioPlayStatusEvent() {}
+    AudioPlayStatusEvent() {
+    }
 
     AudioPlayStatusEvent(Builder<?, ?> builder) {
         super(builder);
@@ -34,14 +35,11 @@ abstract class AudioPlayStatusEvent extends EventWithBody<AudioPlayEventBody> {
      */
     @JsonIgnore
     public UUID getPlayId() {
-        return body != null ? body.playId : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     @SuppressWarnings("unchecked")
-    static abstract class Builder<E extends AudioPlayStatusEvent,
-            B extends AudioPlayStatusEvent.Builder<? extends E, ? extends  B>>
-            extends EventWithBody.Builder<E, B> {
+    static abstract class Builder<E extends AudioPlayStatusEvent, B extends AudioPlayStatusEvent.Builder<? extends E, ? extends B>> extends EventWithBody.Builder<E, B> {
 
         UUID playId;
 
@@ -57,7 +55,7 @@ abstract class AudioPlayStatusEvent extends EventWithBody<AudioPlayEventBody> {
          * @return This builder.
          */
         public B playId(String playId) {
-            return playId(UUID.fromString(playId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -68,8 +66,7 @@ abstract class AudioPlayStatusEvent extends EventWithBody<AudioPlayEventBody> {
          * @return This builder.
          */
         public B playId(UUID playId) {
-            this.playId = playId;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

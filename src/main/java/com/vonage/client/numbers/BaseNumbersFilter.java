@@ -25,8 +25,11 @@ import java.util.Objects;
  * @since 8.10.0
  */
 abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
+
     private final Integer index, size;
+
     private final String pattern, country;
+
     private final SearchPattern searchPattern;
 
     BaseNumbersFilter(Builder<?, ?> builder) {
@@ -47,7 +50,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
      * @return The cursor index, or {@code null} if unspecified.
      */
     public Integer getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +59,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
      * @return The number of results to return, or {@code null} if unspecified.
      */
     public Integer getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +68,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
      * @return The number's country code.
      */
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +77,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
      * @return The number pattern, or {@code null} if unspecified.
      */
     public String getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,30 +86,25 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
      * @return The pattern matching strategy as an enum, or {@code null} if unspecified.
      */
     public SearchPattern getSearchPattern() {
-        return searchPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("index", index);
-        conditionalAdd("size", size);
-        conditionalAdd("pattern", pattern);
-        if (searchPattern != null) {
-            conditionalAdd("search_pattern", searchPattern.getValue());
-        }
-        conditionalAdd("country", country);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static abstract class Builder<F extends BaseNumbersFilter, B extends Builder<F, B>> {
+
         private Integer index, size;
+
         private String pattern, country;
+
         private SearchPattern searchPattern;
 
-        Builder() {}
-
+        Builder() {
+        }
 
         /**
          * Two character country code in ISO 3166-1 alpha-2 format.
@@ -115,8 +113,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public B country(String country) {
-            this.country = country;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -126,8 +123,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public B index(int index) {
-            this.index = index;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -137,8 +133,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public B size(int size) {
-            this.size = size;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -151,9 +146,7 @@ abstract class BaseNumbersFilter extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public B pattern(SearchPattern strategy, String pattern) {
-            this.searchPattern = Objects.requireNonNull(strategy, "Matching strategy is required.");
-            this.pattern = Objects.requireNonNull(pattern, "Pattern is required");
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

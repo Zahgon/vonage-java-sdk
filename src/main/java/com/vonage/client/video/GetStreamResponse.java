@@ -21,25 +21,27 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Represents details of a stream, as returned from {@link VideoClient#getStream(String, String)}.
  */
 public class GetStreamResponse extends SessionStream {
-	private VideoType videoType;
-	private String name;
 
-	protected GetStreamResponse() {
-	}
+    private VideoType videoType;
 
-	/**
-	 * @return The video source for the stream.
-	 */
-	@JsonProperty("videoType")
-	public VideoType getVideoType() {
-		return videoType;
-	}
+    private String name;
 
-	/**
-	 * @return The name of the stream (if one was set when the client published the stream).
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    protected GetStreamResponse() {
+    }
+
+    /**
+     * @return The video source for the stream.
+     */
+    @JsonProperty("videoType")
+    public VideoType getVideoType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The name of the stream (if one was set when the client published the stream).
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

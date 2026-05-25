@@ -28,6 +28,7 @@ import java.util.Map;
  */
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public abstract class Capability extends JsonableBaseObject {
+
     protected Map<Webhook.Type, Webhook> webhooks;
 
     protected Capability() {
@@ -52,7 +53,7 @@ public abstract class Capability extends JsonableBaseObject {
      */
     @JsonProperty("webhooks")
     public Map<Webhook.Type, Webhook> getWebhooks() {
-        return webhooks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,29 +65,24 @@ public abstract class Capability extends JsonableBaseObject {
          * Voice API
          */
         VOICE,
-
         /**
          * RTC
          */
         RTC,
-
         /**
          * Messages API
          */
         MESSAGES,
-
         /**
          * VBC
          */
         VBC,
-
         /**
          * Verify API
          *
          * @since 8.6.0
          */
         VERIFY,
-
         /**
          * Network APIs
          *
@@ -97,6 +93,7 @@ public abstract class Capability extends JsonableBaseObject {
 
     @SuppressWarnings("unchecked")
     protected static abstract class Builder<C extends Capability, B extends Builder<C, B>> {
+
         Map<Webhook.Type, Webhook> webhooks;
 
         /**
@@ -110,19 +107,7 @@ public abstract class Capability extends JsonableBaseObject {
          * @since 9.0.0 Refactored to include removal if {@code webhook} is {@code null}.
          */
         final B webhook(Webhook.Type type, Webhook webhook) {
-            if (webhooks == null) {
-                webhooks = new LinkedHashMap<>();
-            }
-            if (webhook != null) {
-                webhooks.put(type, webhook);
-            }
-            else {
-                webhooks.remove(type);
-                if (webhooks.isEmpty()) {
-                    webhooks = null;
-                }
-            }
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

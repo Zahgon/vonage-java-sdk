@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.0.0 Moved to its own file.
  */
 public enum Product {
+
     SMS("sms"),
     VOICE("voice"),
     NUMBER_INSIGHTS("number-insight"),
@@ -39,6 +40,6 @@ public enum Product {
 
     @JsonValue
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

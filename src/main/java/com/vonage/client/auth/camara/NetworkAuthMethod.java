@@ -21,8 +21,11 @@ import com.vonage.client.auth.BearerAuthMethod;
  * Auth method for Vonage Network APIs. Designed to be replaced on each request.
  */
 public final class NetworkAuthMethod extends BearerAuthMethod {
+
     private final NetworkAuthClient networkAuthClient;
+
     private TokenRequest tokenRequest;
+
     private BackendAuthRequest backendParams;
 
     /**
@@ -50,14 +53,11 @@ public final class NetworkAuthMethod extends BearerAuthMethod {
 
     @Override
     protected String getBearerToken() {
-        if (backendParams != null) {
-            tokenRequest = new TokenRequest(networkAuthClient.buildOidcUrl(backendParams).getAuthReqId());
-        }
-        return networkAuthClient.getCamaraToken(tokenRequest).getAccessToken();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSortKey() {
-        return 5;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

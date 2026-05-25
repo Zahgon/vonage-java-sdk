@@ -21,49 +21,52 @@ import java.time.Instant;
  * Filters results for {@link ConversationsClient#listConversations(ListConversationsRequest)}.
  */
 public final class ListConversationsRequest extends AbstractConversationsFilterRequest {
-	ListConversationsRequest(Builder builder) {
-		super(builder);
-	}
 
-	@Override
-	public Instant getStartDate() {
-		return super.getStartDate();
-	}
+    ListConversationsRequest(Builder builder) {
+        super(builder);
+    }
 
-	@Override
-	public Instant getEndDate() {
-		return super.getEndDate();
-	}
+    @Override
+    public Instant getStartDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListConversationsRequest, Builder> {
-		Builder() {}
+    @Override
+    public Instant getEndDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public Builder startDate(Instant startDate) {
-			return super.startDate(startDate);
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public Builder endDate(Instant endDate) {
-			return super.endDate(endDate);
-		}
+    public static final class Builder extends AbstractConversationsFilterRequest.Builder<ListConversationsRequest, Builder> {
 
-		/**
-		 * Builds the {@linkplain ListConversationsRequest}.
-		 *
-		 * @return An instance of ListConversationsRequest, populated with all fields from this builder.
-		 */
-		public ListConversationsRequest build() {
-			return new ListConversationsRequest(this);
-		}
-	}
+        Builder() {
+        }
+
+        @Override
+        public Builder startDate(Instant startDate) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Builder endDate(Instant endDate) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain ListConversationsRequest}.
+         *
+         * @return An instance of ListConversationsRequest, populated with all fields from this builder.
+         */
+        public ListConversationsRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

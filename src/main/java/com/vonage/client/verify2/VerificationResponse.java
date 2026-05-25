@@ -24,34 +24,36 @@ import java.util.UUID;
  * Metadata about an outbound verification request.
  */
 public class VerificationResponse extends JsonableBaseObject {
-	protected UUID requestId;
-	protected URI checkUrl;
 
-	/**
-	 * Protected to prevent users from explicitly creating this object.
-	 */
-	protected VerificationResponse() {
-	}
+    protected UUID requestId;
 
-	/**
-	 * Returns the UUID of the request that was sent.
-	 *
-	 * @return The unique request ID.
-	 */
-	@JsonProperty("request_id")
-	public UUID getRequestId() {
-		return requestId;
-	}
+    protected URI checkUrl;
 
-	/**
-	 * URL for Silent Auth Verify workflow completion (only present if using Silent Auth).
-	 *
-	 * @return The URL to check for Silent Authentication, or {@code null} if not applicable.
-	 *
-	 * @since 7.10.0
-	 */
-	@JsonProperty("check_url")
-	public URI getCheckUrl() {
-		return checkUrl;
-	}
+    /**
+     * Protected to prevent users from explicitly creating this object.
+     */
+    protected VerificationResponse() {
+    }
+
+    /**
+     * Returns the UUID of the request that was sent.
+     *
+     * @return The unique request ID.
+     */
+    @JsonProperty("request_id")
+    public UUID getRequestId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * URL for Silent Auth Verify workflow completion (only present if using Silent Auth).
+     *
+     * @return The URL to check for Silent Authentication, or {@code null} if not applicable.
+     *
+     * @since 7.10.0
+     */
+    @JsonProperty("check_url")
+    public URI getCheckUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

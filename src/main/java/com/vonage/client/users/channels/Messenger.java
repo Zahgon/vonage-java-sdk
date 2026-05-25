@@ -23,26 +23,28 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, visible = true)
 public class Messenger extends Channel {
-	private String id;
 
-	protected Messenger() {}
+    private String id;
 
-	/**
-	 * Creates a new Messenger channel.
-	 *
-	 * @param id The Facebook Messenger user ID.
-	 */
-	public Messenger(String id) {
-		this.id = id;
-	}
+    protected Messenger() {
+    }
 
-	/**
-	 * Facebook Messenger ID.
-	 * 
-	 * @return The Facebook user ID.
-	 */
-	@JsonProperty("id")
-	public String getId() {
-		return id;
-	}
+    /**
+     * Creates a new Messenger channel.
+     *
+     * @param id The Facebook Messenger user ID.
+     */
+    public Messenger(String id) {
+        this.id = id;
+    }
+
+    /**
+     * Facebook Messenger ID.
+     *
+     * @return The Facebook user ID.
+     */
+    @JsonProperty("id")
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

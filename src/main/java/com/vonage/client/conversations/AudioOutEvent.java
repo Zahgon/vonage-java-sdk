@@ -24,18 +24,26 @@ import com.vonage.client.JsonableBaseObject;
  */
 abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody<T> {
 
-    AudioOutEvent() {}
+    AudioOutEvent() {
+    }
 
     AudioOutEvent(Builder<? extends AudioOutEvent<? extends T>, ?> builder) {
         super(builder);
     }
 
     public static class Body extends JsonableBaseObject {
-        @JsonProperty("queue") Boolean queue;
-        @JsonProperty("level") Double level;
-        @JsonProperty("loop") Integer loop;
 
-        Body() {}
+        @JsonProperty("queue")
+        Boolean queue;
+
+        @JsonProperty("level")
+        Double level;
+
+        @JsonProperty("loop")
+        Integer loop;
+
+        Body() {
+        }
 
         Body(Builder<?, ?> builder) {
             queue = builder.queue;
@@ -55,7 +63,7 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
      */
     @JsonIgnore
     public Boolean getQueue() {
-        return body != null ? body.queue : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +73,7 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
      */
     @JsonIgnore
     public Double getLevel() {
-        return body != null ? body.level : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,19 +83,20 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
      */
     @JsonIgnore
     public Integer getLoop() {
-        return body != null ? body.loop : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    static abstract class Builder<E extends AudioOutEvent<?>, B extends Builder<? extends E, ? extends B>>
-            extends EventWithBody.Builder<E, B> {
+    static abstract class Builder<E extends AudioOutEvent<?>, B extends Builder<? extends E, ? extends B>> extends EventWithBody.Builder<E, B> {
 
         Builder(EventType type) {
             super(type);
         }
 
         Boolean queue;
+
         Double level;
+
         Integer loop;
 
         /**
@@ -98,8 +107,7 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
          * @return This builder.
          */
         public B queue(boolean queue) {
-            this.queue = queue;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -110,8 +118,7 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
          * @return This builder.
          */
         public B level(double level) {
-            this.level = level;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -122,8 +129,7 @@ abstract class AudioOutEvent<T extends AudioOutEvent.Body> extends EventWithBody
          * @return This builder.
          */
         public B loop(int loop) {
-            this.loop = loop;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

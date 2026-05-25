@@ -22,22 +22,24 @@ import com.vonage.client.JsonableBaseObject;
 
 /**
  * Request for SIM swap insight.
- * 
+ *
  * @since 9.1.0
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SimSwapInsightRequest extends JsonableBaseObject {
+
     private Integer period;
-    
+
     /**
      * Creates a new SIM swap insight request with default period (240 hours).
      */
-    public SimSwapInsightRequest() {}
-    
+    public SimSwapInsightRequest() {
+    }
+
     /**
      * Creates a new SIM swap insight request with specified period.
-     * 
+     *
      * @param period Period in hours to check for SIM swap (1-2400).
      */
     public SimSwapInsightRequest(Integer period) {
@@ -46,28 +48,24 @@ public class SimSwapInsightRequest extends JsonableBaseObject {
         }
         this.period = period;
     }
-    
+
     /**
      * Gets the period to check for SIM swap.
-     * 
+     *
      * @return The period in hours, or {@code null} for default (240).
      */
     @JsonProperty("period")
     public Integer getPeriod() {
-        return period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the period to check for SIM swap.
-     * 
+     *
      * @param period Period in hours (1-2400).
      * @return This request for method chaining.
      */
     public SimSwapInsightRequest period(Integer period) {
-        if (period != null && (period < 1 || period > 2400)) {
-            throw new IllegalArgumentException("Period must be between 1 and 2400 hours.");
-        }
-        this.period = period;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

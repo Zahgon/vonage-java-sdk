@@ -24,6 +24,7 @@ import java.util.Map;
  * @since 8.10.0
  */
 class BuyCancelNumberRequest extends BaseNumberRequest {
+
     private final String targetApiKey;
 
     BuyCancelNumberRequest(String country, String msisdn, String targetApiKey) {
@@ -38,13 +39,11 @@ class BuyCancelNumberRequest extends BaseNumberRequest {
      * @since 8.10.0
      */
     public String getTargetApiKey() {
-        return targetApiKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("target_api_key", targetApiKey);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,6 +23,7 @@ import java.util.Base64;
  * @since 8.8.0
  */
 public class ApiKeyHeaderAuthMethod extends BasicAuthMethod implements ApiKeyAuthMethod {
+
     private static final int SORT_KEY = 40;
 
     private final String apiKey, apiSecret;
@@ -34,7 +35,7 @@ public class ApiKeyHeaderAuthMethod extends BasicAuthMethod implements ApiKeyAut
 
     @Override
     public String getApiKey() {
-        return apiKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,16 +44,16 @@ public class ApiKeyHeaderAuthMethod extends BasicAuthMethod implements ApiKeyAut
      * @return A new {@linkplain ApiKeyQueryParamsAuthMethod} with this object's API key and secret.
      */
     QueryParamsAuthMethod asQueryParams() {
-        return new ApiKeyQueryParamsAuthMethod(apiKey, apiSecret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getBasicToken() {
-        return Base64.getEncoder().encodeToString((apiKey + ":" + apiSecret).getBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSortKey() {
-        return SORT_KEY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

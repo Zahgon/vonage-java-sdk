@@ -29,315 +29,323 @@ import java.util.Objects;
  * Represents properties of a live-streaming broadcast.
  */
 public class Broadcast extends StreamComposition {
-	private String multiBroadcastTag;
-	@JsonProperty("updatedAt") private Long updatedAt;
-	@JsonProperty("maxDuration") private Integer maxDuration;
-	private BroadcastStatus status;
-	private BroadcastUrls broadcastUrls;
-	private Settings settings;
-	private Outputs outputs;
 
-	protected Broadcast() {
-	}
+    private String multiBroadcastTag;
 
-	protected Broadcast(Builder builder) {
-		super(builder);
-		outputs = new Outputs();
-		outputs.rtmp = builder.rtmps.isEmpty() ? null : builder.rtmps;
-		if ((outputs.hls = builder.hls) == null && outputs.rtmp == null) {
-			throw new IllegalStateException("At least one output stream (RTMP or HLS) must be specified.");
-		}
-		if ((maxDuration = builder.maxDuration) != null && (maxDuration < 60 || maxDuration > 36000)) {
-			throw new IllegalArgumentException("maxDuration must be between 60 seconds and 10 hours.");
-		}
-		multiBroadcastTag = builder.multiBroadcastTag;
-	}
+    @JsonProperty("updatedAt")
+    private Long updatedAt;
 
-	static class Settings  extends JsonableBaseObject {
-		@JsonProperty("hls") private Hls hls;
-	}
+    @JsonProperty("maxDuration")
+    private Integer maxDuration;
 
-		static class Outputs extends JsonableBaseObject {
-		@JsonProperty("rtmp") private List<Rtmp> rtmp;
-		@JsonProperty("hls") private Hls hls;
-	}
+    private BroadcastStatus status;
 
-	@JsonProperty("outputs")
-	Outputs getOutputs() {
-		return outputs;
-	}
+    private BroadcastUrls broadcastUrls;
 
-	@JsonProperty("settings")
-	Settings getSettings() {
-		return settings;
-	}
+    private Settings settings;
 
-	/**
-	 * The unique tag for simultaneous broadcasts (if one was set).
-	 *
-	 * @return The multi broadcast tag, or {@code null} if unset.
-	 */
-	@JsonProperty("multiBroadcastTag")
-	public String getMultiBroadcastTag() {
-		return multiBroadcastTag;
-	}
+    private Outputs outputs;
 
-	/**
-	 * For this start method, this timestamp matches the {@link #getCreatedAtMillis()} timestamp.
-	 *
-	 * @return The update time in milliseconds since the Unix epoch.
-	 */
-	@JsonProperty("updatedAt")
-	public Long getUpdatedAtMillis() {
-		return updatedAt;
-	}
+    protected Broadcast() {
+    }
 
-	/**
-	 * For this start method, this timestamp matches the {@link #getCreatedAt()} timestamp.
-	 *
-	 * @return The updatedAt time as an Instant, or {@code null} if unset / not applicable.
-	 */
-	@JsonIgnore
-	public Instant getUpdatedAt() {
-		return updatedAt != null ? Instant.ofEpochMilli(updatedAt) : null;
-	}
+    protected Broadcast(Builder builder) {
+        super(builder);
+        outputs = new Outputs();
+        outputs.rtmp = builder.rtmps.isEmpty() ? null : builder.rtmps;
+        if ((outputs.hls = builder.hls) == null && outputs.rtmp == null) {
+            throw new IllegalStateException("At least one output stream (RTMP or HLS) must be specified.");
+        }
+        if ((maxDuration = builder.maxDuration) != null && (maxDuration < 60 || maxDuration > 36000)) {
+            throw new IllegalArgumentException("maxDuration must be between 60 seconds and 10 hours.");
+        }
+        multiBroadcastTag = builder.multiBroadcastTag;
+    }
 
-	/**
-	 * The maximum duration for the broadcast (if one was set), in seconds.
-	 *
-	 * @return The maximum duration of this broadcast in seconds as an integer, or {@code null} if unset.
-	 */
-	@JsonProperty("maxDuration")
-	public Integer getMaxDurationSeconds() {
-		return maxDuration;
-	}
+    static class Settings extends JsonableBaseObject {
 
-	/**
-	 * The maximum duration for the broadcast (if one was set).
-	 *
-	 * @return The maximum duration (precision in seconds), or {@code null} if unset.
-	 */
-	@JsonIgnore
-	public Duration getMaxDuration() {
-		return maxDuration != null ? Duration.ofSeconds(maxDuration) : null;
-	}
+        @JsonProperty("hls")
+        private Hls hls;
+    }
 
-	/**
-	 * The status of the broadcast at the time this object was created.
-	 *
-	 * @return Current status of the broadcast as an enum.
-	 */
-	@JsonProperty("status")
-	public BroadcastStatus getStatus() {
-		return status;
-	}
+    static class Outputs extends JsonableBaseObject {
 
-	/**
-	 * Details on the HLS and RTMP broadcast streams. For an HLS stream, the URL is provided.
-	 *
-	 * @return The URLs for this broadcast, or {@code null} if unknown.
-	 */
-	@JsonProperty("broadcastUrls")
-	public BroadcastUrls getBroadcastUrls() {
-		return broadcastUrls;
-	}
+        @JsonProperty("rtmp")
+        private List<Rtmp> rtmp;
 
-	/**
-	 * @return Further details on the HLS broadcast stream, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public Hls getHlsSettings() {
-		return settings != null ? settings.hls : null;
-	}
+        @JsonProperty("hls")
+        private Hls hls;
+    }
 
-	/**
-	 * Instantiates a Builder, used to construct this object.
-	 * Note that you must specify at least one RTMP stream or HLS properties.
-	 *
-	 * @param sessionId ID of the Vonage Video session to broadcast.
-	 *
-	 * @return A new {@linkplain Builder}.
-	 */
-	public static Builder builder(String sessionId) {
-		return new Builder(sessionId);
-	}
+    @JsonProperty("outputs")
+    Outputs getOutputs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Used to construct a Broadcast object.
-	 */
-	public static class Builder extends StreamComposition.Builder {
-		private final List<Rtmp> rtmps = new ArrayList<>();
-		private Hls hls;
-		private Integer maxDuration;
-		private String multiBroadcastTag;
+    @JsonProperty("settings")
+    Settings getSettings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder(String sessionId) {
-			this.sessionId = sessionId;
-		}
+    /**
+     * The unique tag for simultaneous broadcasts (if one was set).
+     *
+     * @return The multi broadcast tag, or {@code null} if unset.
+     */
+    @JsonProperty("multiBroadcastTag")
+    public String getMultiBroadcastTag() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Whether streams included in the broadcast are selected automatically ("auto", the default) or manually
-		 * ("manual"). When streams are selected automatically ("auto"), all streams in the session can be included
-		 * in the broadcast. When streams are selected manually ("manual"), you specify which streams to include
-		 * based on calls to {@link VideoClient#addBroadcastStream(String, String, Boolean, Boolean)}.
-		 * For both automatic and manual modes, the broadcast composer includes streams based on
-		 * <a href=https://tokbox.com/developer/guides/archive-broadcast-layout/#stream-prioritization-rules>
-		 * stream prioritization rules</a>.
-		 *
-		 * @param streamMode The streaming mode as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder streamMode(StreamMode streamMode) {
-			this.streamMode = streamMode;
-			return this;
-		}
+    /**
+     * For this start method, this timestamp matches the {@link #getCreatedAtMillis()} timestamp.
+     *
+     * @return The update time in milliseconds since the Unix epoch.
+     */
+    @JsonProperty("updatedAt")
+    public Long getUpdatedAtMillis() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * The resolution of the broadcast: either "640x480" (SD landscape, the default), "1280x720" (HD landscape),
-		 * "1920x1080" (FHD landscape), "480x640" (SD portrait), "720x1280" (HD portrait), or "1080x1920"
-		 * (FHD portrait). You may want to use a portrait aspect ratio for broadcasts that include video streams
-		 * from mobile devices (which often use the portrait aspect ratio).
-		 *
-		 * @param resolution The video resolution as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder resolution(Resolution resolution) {
-			this.resolution = resolution;
-			return this;
-		}
+    /**
+     * For this start method, this timestamp matches the {@link #getCreatedAt()} timestamp.
+     *
+     * @return The updatedAt time as an Instant, or {@code null} if unset / not applicable.
+     */
+    @JsonIgnore
+    public Instant getUpdatedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Specify this to assign the initial layout type for the broadcast.
-		 * If you do not specify an initial layout type, the broadcast stream uses the Best Fit layout type.
-		 *
-		 * @param layout The broadcast's initial layout properties.
-		 *
-		 * @return This builder.
-		 */
-		public Builder layout(StreamCompositionLayout layout) {
-			this.layout = layout;
-			return this;
-		}
+    /**
+     * The maximum duration for the broadcast (if one was set), in seconds.
+     *
+     * @return The maximum duration of this broadcast in seconds as an integer, or {@code null} if unset.
+     */
+    @JsonProperty("maxDuration")
+    public Integer getMaxDurationSeconds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL, but REQUIRED if HLS is unspecified)
-		 * You can specify up to five target RTMP streams (or just one).
-		 * For each RTMP stream, specify serverUrl (the RTMP server URL), streamName
-		 * (the stream name, such as the YouTube Live stream name or the Facebook stream key), and
-		 * (optionally) id (a unique ID for the stream). If you specify an ID, it will be included in the REST call
-		 * response and the REST method for getting information about a live-streaming broadcast. Vonage streams
-		 * the session to each RTMP URL you specify. Note that Vonage live-streaming supports RTMP and RTMPS.
-		 *
-		 * @param rtmp The RTMP stream to include in the broadcast.
-		 *
-		 * @return This builder.
-		 */
-		public Builder addRtmpStream(Rtmp rtmp) {
-			rtmps.add(Objects.requireNonNull(rtmp, "Rtmp cannot be null."));
-			return this;
-		}
+    /**
+     * The maximum duration for the broadcast (if one was set).
+     *
+     * @return The maximum duration (precision in seconds), or {@code null} if unset.
+     */
+    @JsonIgnore
+    public Duration getMaxDuration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL, but REQUIRED if HLS is unspecified)
-		 * You can specify up to five target RTMP streams (or just one).
-		 * For each RTMP stream, specify serverUrl (the RTMP server URL), streamName
-		 * (the stream name, such as the YouTube Live stream name or the Facebook stream key), and
-		 * (optionally) id (a unique ID for the stream). If you specify an ID, it will be included in the REST call
-		 * response and the REST method for getting information about a live-streaming broadcast. Vonage streams
-		 * the session to each RTMP URL you specify. Note that Vonage live-streaming supports RTMP and RTMPS.
-		 *
-		 * @param rtmps The RTMP streams to include in the broadcast.
-		 *
-		 * @return This builder.
-		 * @see #addRtmpStream(Rtmp)
-		 */
-		public Builder rtmpStreams(Collection<Rtmp> rtmps) {
-			for (Rtmp rtmp : Objects.requireNonNull(rtmps, "Rtmps cannot be null.")) {
-				addRtmpStream(rtmp);
-			}
-			return this;
-		}
+    /**
+     * The status of the broadcast at the time this object was created.
+     *
+     * @return Current status of the broadcast as an enum.
+     */
+    @JsonProperty("status")
+    public BroadcastStatus getStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL, but REQUIRED if no RTMP URLs are set)
-		 * Sets the HTTP Live Streaming (HLS) output of the broadcast.
-		 *
-		 * @param hls The HLS broadcast properties.
-		 *
-		 * @return This builder.
-		 */
-		public Builder hls(Hls hls) {
-			this.hls = hls;
-			return this;
-		}
+    /**
+     * Details on the HLS and RTMP broadcast streams. For an HLS stream, the URL is provided.
+     *
+     * @return The URLs for this broadcast, or {@code null} if unknown.
+     */
+    @JsonProperty("broadcastUrls")
+    public BroadcastUrls getBroadcastUrls() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) The maximum bitrate for the broadcast, in bits per second.
-		 *
-		 * @param maxBitrate The maximum bitrate as an integer.
-		 *
-		 * @return This builder.
-		 */
-		public Builder maxBitrate(int maxBitrate) {
-			this.maxBitrate = maxBitrate;
-			return this;
-		}
+    /**
+     * @return Further details on the HLS broadcast stream, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public Hls getHlsSettings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * The maximum duration for the broadcast, in seconds. The broadcast will automatically stop when the
-		 * maximum duration is reached. You can set the maximum duration to a value from 60 (60 seconds) to 36000
-		 * (10 hours). The default maximum duration is 4 hours (14400 seconds).
-		 *
-		 * @param maxDuration The maximum duration as an integer.
-		 *
-		 * @return This builder.
-		 */
-		public Builder maxDuration(int maxDuration) {
-			this.maxDuration = maxDuration;
-			return this;
-		}
+    /**
+     * Instantiates a Builder, used to construct this object.
+     * Note that you must specify at least one RTMP stream or HLS properties.
+     *
+     * @param sessionId ID of the Vonage Video session to broadcast.
+     *
+     * @return A new {@linkplain Builder}.
+     */
+    public static Builder builder(String sessionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * The maximum duration for the broadcast. The broadcast will automatically stop when the
-		 * maximum duration is reached. You can set the maximum duration to a value from 60 seconds to 10 hours.
-		 * The default maximum duration is 4 hours.
-		 *
-		 * @param maxDuration The maximum duration.
-		 *
-		 * @return This builder.
-		 */
-		public Builder maxDuration(Duration maxDuration) {
-			return maxDuration((int) maxDuration.getSeconds());
-		}
+    /**
+     * Used to construct a Broadcast object.
+     */
+    public static class Builder extends StreamComposition.Builder {
 
-		/**
-		 * (OPTIONAL)
-		 * Set this to support multiple broadcasts for the same session simultaneously.
-		 * Set this to a unique string for each simultaneous broadcast of an ongoing session.
-		 *
-		 * @param multiBroadcastTag The tag for this broadcast.
-		 *
-		 * @return This builder.
-		 */
-		public Builder multiBroadcastTag(String multiBroadcastTag) {
-			this.multiBroadcastTag = multiBroadcastTag;
-			return this;
-		}
+        private final List<Rtmp> rtmps = new ArrayList<>();
 
-		/**
-		 * Builds the {@linkplain Broadcast} object with this builder's settings.
-		 *
-		 * @return A new {@link Broadcast} instance.
-		 */
-		public Broadcast build() {
-			return new Broadcast(this);
-		}
-	}
+        private Hls hls;
+
+        private Integer maxDuration;
+
+        private String multiBroadcastTag;
+
+        Builder(String sessionId) {
+            this.sessionId = sessionId;
+        }
+
+        /**
+         * (OPTIONAL)
+         * Whether streams included in the broadcast are selected automatically ("auto", the default) or manually
+         * ("manual"). When streams are selected automatically ("auto"), all streams in the session can be included
+         * in the broadcast. When streams are selected manually ("manual"), you specify which streams to include
+         * based on calls to {@link VideoClient#addBroadcastStream(String, String, Boolean, Boolean)}.
+         * For both automatic and manual modes, the broadcast composer includes streams based on
+         * <a href=https://tokbox.com/developer/guides/archive-broadcast-layout/#stream-prioritization-rules>
+         * stream prioritization rules</a>.
+         *
+         * @param streamMode The streaming mode as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder streamMode(StreamMode streamMode) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The resolution of the broadcast: either "640x480" (SD landscape, the default), "1280x720" (HD landscape),
+         * "1920x1080" (FHD landscape), "480x640" (SD portrait), "720x1280" (HD portrait), or "1080x1920"
+         * (FHD portrait). You may want to use a portrait aspect ratio for broadcasts that include video streams
+         * from mobile devices (which often use the portrait aspect ratio).
+         *
+         * @param resolution The video resolution as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder resolution(Resolution resolution) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Specify this to assign the initial layout type for the broadcast.
+         * If you do not specify an initial layout type, the broadcast stream uses the Best Fit layout type.
+         *
+         * @param layout The broadcast's initial layout properties.
+         *
+         * @return This builder.
+         */
+        public Builder layout(StreamCompositionLayout layout) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL, but REQUIRED if HLS is unspecified)
+         * You can specify up to five target RTMP streams (or just one).
+         * For each RTMP stream, specify serverUrl (the RTMP server URL), streamName
+         * (the stream name, such as the YouTube Live stream name or the Facebook stream key), and
+         * (optionally) id (a unique ID for the stream). If you specify an ID, it will be included in the REST call
+         * response and the REST method for getting information about a live-streaming broadcast. Vonage streams
+         * the session to each RTMP URL you specify. Note that Vonage live-streaming supports RTMP and RTMPS.
+         *
+         * @param rtmp The RTMP stream to include in the broadcast.
+         *
+         * @return This builder.
+         */
+        public Builder addRtmpStream(Rtmp rtmp) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL, but REQUIRED if HLS is unspecified)
+         * You can specify up to five target RTMP streams (or just one).
+         * For each RTMP stream, specify serverUrl (the RTMP server URL), streamName
+         * (the stream name, such as the YouTube Live stream name or the Facebook stream key), and
+         * (optionally) id (a unique ID for the stream). If you specify an ID, it will be included in the REST call
+         * response and the REST method for getting information about a live-streaming broadcast. Vonage streams
+         * the session to each RTMP URL you specify. Note that Vonage live-streaming supports RTMP and RTMPS.
+         *
+         * @param rtmps The RTMP streams to include in the broadcast.
+         *
+         * @return This builder.
+         * @see #addRtmpStream(Rtmp)
+         */
+        public Builder rtmpStreams(Collection<Rtmp> rtmps) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL, but REQUIRED if no RTMP URLs are set)
+         * Sets the HTTP Live Streaming (HLS) output of the broadcast.
+         *
+         * @param hls The HLS broadcast properties.
+         *
+         * @return This builder.
+         */
+        public Builder hls(Hls hls) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) The maximum bitrate for the broadcast, in bits per second.
+         *
+         * @param maxBitrate The maximum bitrate as an integer.
+         *
+         * @return This builder.
+         */
+        public Builder maxBitrate(int maxBitrate) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The maximum duration for the broadcast, in seconds. The broadcast will automatically stop when the
+         * maximum duration is reached. You can set the maximum duration to a value from 60 (60 seconds) to 36000
+         * (10 hours). The default maximum duration is 4 hours (14400 seconds).
+         *
+         * @param maxDuration The maximum duration as an integer.
+         *
+         * @return This builder.
+         */
+        public Builder maxDuration(int maxDuration) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The maximum duration for the broadcast. The broadcast will automatically stop when the
+         * maximum duration is reached. You can set the maximum duration to a value from 60 seconds to 10 hours.
+         * The default maximum duration is 4 hours.
+         *
+         * @param maxDuration The maximum duration.
+         *
+         * @return This builder.
+         */
+        public Builder maxDuration(Duration maxDuration) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Set this to support multiple broadcasts for the same session simultaneously.
+         * Set this to a unique string for each simultaneous broadcast of an ongoing session.
+         *
+         * @param multiBroadcastTag The tag for this broadcast.
+         *
+         * @return This builder.
+         */
+        public Builder multiBroadcastTag(String multiBroadcastTag) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain Broadcast} object with this builder's settings.
+         *
+         * @return A new {@link Broadcast} instance.
+         */
+        public Broadcast build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

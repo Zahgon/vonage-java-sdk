@@ -24,28 +24,25 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 abstract class AbstractWhatsappWorkflow extends AbstractNumberWorkflow {
 
-	protected AbstractWhatsappWorkflow(Builder<?, ?> builder) {
-		super(builder);
-	}
+    protected AbstractWhatsappWorkflow(Builder<?, ?> builder) {
+        super(builder);
+    }
 
-	/**
-	 * The number to send the verification request from.
-	 *
-	 * @return The sender WABA number in E.164 format.
-	 */
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    /**
+     * The number to send the verification request from.
+     *
+     * @return The sender WABA number in E.164 format.
+     */
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract static class Builder<
-			N extends AbstractWhatsappWorkflow,
-			B extends AbstractWhatsappWorkflow.Builder<? extends N, ? extends B>
-			> extends AbstractNumberWorkflow.Builder<N, B> {
+    protected abstract static class Builder<N extends AbstractWhatsappWorkflow, B extends AbstractWhatsappWorkflow.Builder<? extends N, ? extends B>> extends AbstractNumberWorkflow.Builder<N, B> {
 
-		protected Builder(Channel channel, String to, String from) {
-			super(channel, to);
-			from(from);
-		}
-	}
+        protected Builder(Channel channel, String to, String from) {
+            super(channel, to);
+            from(from);
+        }
+    }
 }

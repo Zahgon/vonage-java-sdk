@@ -25,12 +25,12 @@ import com.vonage.client.Jsonable;
  * @since 8.16.2
  */
 public enum DisconnectedBy {
+
     /**
      * The call was terminated by the Voice API platform,
      * for example the NCCO finished its last action and call was disconnected.
      */
     PLATFORM,
-
     /**
      * The call was terminated by the user,
      * for example the user hung up the call, rejected the call, or didn't answer.
@@ -40,7 +40,7 @@ public enum DisconnectedBy {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,6 +52,6 @@ public enum DisconnectedBy {
      */
     @JsonCreator
     public static DisconnectedBy fromString(String name) {
-        return Jsonable.fromString(name, DisconnectedBy.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

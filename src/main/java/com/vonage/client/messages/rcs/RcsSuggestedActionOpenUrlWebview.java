@@ -28,201 +28,201 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public class RcsSuggestedActionOpenUrlWebview extends JsonableBaseObject implements RcsSuggestion {
-	private String text, postbackData, description;
-	private URI url;
-	private ViewMode viewMode;
 
-	/**
-	 * The mode for displaying the URL in the webview window.
-	 */
-	public enum ViewMode {
-		/**
-		 * Full screen view.
-		 */
-		FULL,
+    private String text, postbackData, description;
 
-		/**
-		 * Tall view (occupies most of the screen).
-		 */
-		TALL,
+    private URI url;
 
-		/**
-		 * Half screen view.
-		 */
-		HALF;
+    private ViewMode viewMode;
 
-		@JsonValue
-		@Override
-		public String toString() {
-			return name();
-		}
+    /**
+     * The mode for displaying the URL in the webview window.
+     */
+    public enum ViewMode {
 
-		/**
-		 * Parse a view mode from a string.
-		 *
-		 * @param value The view mode as a string.
-		 * @return The ViewMode enum value.
-		 */
-		public static ViewMode fromString(String value) {
-			return Jsonable.fromString(value, ViewMode.class);
-		}
-	}
+        /**
+         * Full screen view.
+         */
+        FULL,
+        /**
+         * Tall view (occupies most of the screen).
+         */
+        TALL,
+        /**
+         * Half screen view.
+         */
+        HALF;
 
-	protected RcsSuggestedActionOpenUrlWebview() {
-	}
+        @JsonValue
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private RcsSuggestedActionOpenUrlWebview(Builder builder) {
-		this.text = Objects.requireNonNull(builder.text, "Text is required.");
-		if (text.length() > 25) {
-			throw new IllegalArgumentException("Text must be 25 characters or less.");
-		}
-		this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
-		this.url = Objects.requireNonNull(builder.url, "URL is required.");
-		this.description = builder.description;
-		this.viewMode = builder.viewMode;
-	}
+        /**
+         * Parse a view mode from a string.
+         *
+         * @param value The view mode as a string.
+         * @return The ViewMode enum value.
+         */
+        public static ViewMode fromString(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	@Override
-	@JsonProperty("type")
-	public String getType() {
-		return "open_url_in_webview";
-	}
+    protected RcsSuggestedActionOpenUrlWebview() {
+    }
 
-	@Override
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    private RcsSuggestedActionOpenUrlWebview(Builder builder) {
+        this.text = Objects.requireNonNull(builder.text, "Text is required.");
+        if (text.length() > 25) {
+            throw new IllegalArgumentException("Text must be 25 characters or less.");
+        }
+        this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
+        this.url = Objects.requireNonNull(builder.url, "URL is required.");
+        this.description = builder.description;
+        this.viewMode = builder.viewMode;
+    }
 
-	@Override
-	@JsonProperty("postback_data")
-	public String getPostbackData() {
-		return postbackData;
-	}
+    @Override
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The URL to open when the suggestion is tapped.
-	 *
-	 * @return The URL.
-	 */
-	@JsonProperty("url")
-	public URI getUrl() {
-		return url;
-	}
+    @Override
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A short description of the URL for accessibility purposes.
-	 *
-	 * @return The description, or {@code null} if not set.
-	 */
-	@JsonProperty("description")
-	public String getDescription() {
-		return description;
-	}
+    @Override
+    @JsonProperty("postback_data")
+    public String getPostbackData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The mode for displaying the URL in the webview window.
-	 *
-	 * @return The view mode, or {@code null} if not set.
-	 */
-	@JsonProperty("view_mode")
-	public ViewMode getViewMode() {
-		return viewMode;
-	}
+    /**
+     * The URL to open when the suggestion is tapped.
+     *
+     * @return The URL.
+     */
+    @JsonProperty("url")
+    public URI getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * A short description of the URL for accessibility purposes.
+     *
+     * @return The description, or {@code null} if not set.
+     */
+    @JsonProperty("description")
+    public String getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
-		private String text, postbackData, description;
-		private URI url;
-		private ViewMode viewMode;
+    /**
+     * The mode for displaying the URL in the webview window.
+     *
+     * @return The view mode, or {@code null} if not set.
+     */
+    @JsonProperty("view_mode")
+    public ViewMode getViewMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The text to display on the suggestion chip.
-		 *
-		 * @param text The suggestion text (max 25 characters).
-		 * @return This builder.
-		 */
-		public Builder text(String text) {
-			this.text = text;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The data that will be sent back in the {@code button.payload} property of a {@code button} message
-		 * via the inbound message webhook when the user taps the suggestion chip.
-		 *
-		 * @param postbackData The postback data string.
-		 * @return This builder.
-		 */
-		public Builder postbackData(String postbackData) {
-			this.postbackData = postbackData;
-			return this;
-		}
+    public static class Builder {
 
-		/**
-		 * (REQUIRED)
-		 * The URL to open when the suggestion is tapped.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		public Builder url(String url) {
-			return url(URI.create(url));
-		}
+        private String text, postbackData, description;
 
-		/**
-		 * (REQUIRED)
-		 * The URL to open when the suggestion is tapped.
-		 *
-		 * @param url The URL.
-		 * @return This builder.
-		 */
-		public Builder url(URI url) {
-			this.url = url;
-			return this;
-		}
+        private URI url;
 
-		/**
-		 * (OPTIONAL)
-		 * A short description of the URL for accessibility purposes.
-		 *
-		 * @param description The description.
-		 * @return This builder.
-		 */
-		public Builder description(String description) {
-			this.description = description;
-			return this;
-		}
+        private ViewMode viewMode;
 
-		/**
-		 * (OPTIONAL)
-		 * The mode for displaying the URL in the webview window.
-		 *
-		 * @param viewMode The view mode.
-		 * @return This builder.
-		 */
-		public Builder viewMode(ViewMode viewMode) {
-			this.viewMode = viewMode;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The text to display on the suggestion chip.
+         *
+         * @param text The suggestion text (max 25 characters).
+         * @return This builder.
+         */
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Builds the RcsSuggestedActionOpenUrlWebview object.
-		 *
-		 * @return A new {@linkplain RcsSuggestedActionOpenUrlWebview}.
-		 */
-		public RcsSuggestedActionOpenUrlWebview build() {
-			return new RcsSuggestedActionOpenUrlWebview(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The data that will be sent back in the {@code button.payload} property of a {@code button} message
+         * via the inbound message webhook when the user taps the suggestion chip.
+         *
+         * @param postbackData The postback data string.
+         * @return This builder.
+         */
+        public Builder postbackData(String postbackData) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The URL to open when the suggestion is tapped.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The URL to open when the suggestion is tapped.
+         *
+         * @param url The URL.
+         * @return This builder.
+         */
+        public Builder url(URI url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A short description of the URL for accessibility purposes.
+         *
+         * @param description The description.
+         * @return This builder.
+         */
+        public Builder description(String description) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The mode for displaying the URL in the webview window.
+         *
+         * @param viewMode The view mode.
+         * @return This builder.
+         */
+        public Builder viewMode(ViewMode viewMode) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the RcsSuggestedActionOpenUrlWebview object.
+         *
+         * @return A new {@linkplain RcsSuggestedActionOpenUrlWebview}.
+         */
+        public RcsSuggestedActionOpenUrlWebview build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

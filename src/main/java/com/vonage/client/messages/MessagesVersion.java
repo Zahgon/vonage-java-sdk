@@ -25,11 +25,11 @@ import com.vonage.client.Jsonable;
  * @since 8.1.0
  */
 public enum MessagesVersion {
+
     /**
      * v0.1
      */
     V0_1,
-
     /**
      * v1
      */
@@ -38,7 +38,7 @@ public enum MessagesVersion {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase().replace('_', '.');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,6 +51,6 @@ public enum MessagesVersion {
      */
     @JsonCreator
     public static MessagesVersion fromString(String value) {
-        return Jsonable.fromString(value, MessagesVersion.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

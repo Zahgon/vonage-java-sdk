@@ -31,154 +31,165 @@ import java.util.UUID;
  * <a href=https://developer.vonage.com/en/api/verify.v2#websockets>API reference</a> for details.
  */
 public class VerificationCallback extends JsonableBaseObject {
-	protected Channel channel;
-	protected UUID requestId;
-	protected Instant triggeredAt, finalizedAt, submittedAt;
-	protected VerificationStatus status;
-	protected CallbackType type;
-	protected String clientRef;
-	protected Integer channelTimeout;
-	protected List<WorkflowStatus> workflows;
-	@JsonProperty("action") Action action;
 
-	static class Action extends JsonableBaseObject {
-		@JsonProperty("type") String type;
-		@JsonProperty("check_url") URI checkUrl;
-	}
+    protected Channel channel;
 
-	protected VerificationCallback() {
-	}
+    protected UUID requestId;
 
-	/**
-	 * If {@linkplain #getType()} is {@linkplain CallbackType#EVENT}, this will return
-	 * the contact channel of the event update, {@code null} otherwise.
-	 *
-	 * @return The communication channel, or {@code null} if not applicable.
-	 */
-	@JsonProperty("channel")
-	public Channel getChannel() {
-		return channel;
-	}
+    protected Instant triggeredAt, finalizedAt, submittedAt;
 
-	/**
-	 * The ID of the request.
-	 *
-	 * @return The verification request ID.
-	 */
-	@JsonProperty("request_id")
-	public UUID getRequestId() {
-		return requestId;
-	}
+    protected VerificationStatus status;
 
-	/**
-	 * If {@linkplain #getType()} is {@linkplain CallbackType#EVENT}, this will return
-	 * the date-time the verification request was triggered in ISO 8601 format, {@code null} otherwise.
-	 *
-	 * @return The verification request's start timestamp, or {@code null} if not applicable.
-	 */
-	@JsonProperty("triggered_at")
-	public Instant getTriggeredAt() {
-		return triggeredAt;
-	}
+    protected CallbackType type;
 
-	/**
-	 * The date and time the verification request was completed in ISO 8601 format
-	 * or {@code null} if this callback is not an event update.
-	 *
-	 * @return The request completion timestamp, or {@code null} if not applicable.
-	 */
-	@JsonProperty("finalized_at")
-	public Instant getFinalizedAt() {
-		return finalizedAt;
-	}
+    protected String clientRef;
 
-	/**
-	 * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return the
-	 * date-time the verification request was submitted in ISO 8601 format, {@code null} otherwise.
-	 *
-	 * @return The verification request's start timestamp, or {@code null} if not applicable.
-	 */
-	@JsonProperty("submitted_at")
-	public Instant getSubmittedAt() {
-		return submittedAt;
-	}
+    protected Integer channelTimeout;
 
-	/**
-	 * Current status of this request.
-	 *
-	 * @return The request status as an enum.
-	 */
-	@JsonProperty("status")
-	public VerificationStatus getStatus() {
-		return status;
-	}
+    protected List<WorkflowStatus> workflows;
 
-	/**
-	 * Type of response. {@linkplain CallbackType#SUMMARY} only applies to WhatsApp Interactive and Silent Auth.
-	 *
-	 * @return The event type as an enum.
-	 */
-	@JsonProperty("type")
-	public CallbackType getType() {
-		return type;
-	}
+    @JsonProperty("action")
+    Action action;
 
-	/**
-	 * Contains the client reference given in the original Verify request if one was provided.
-	 *
-	 * @return The client reference, or {@code null} if not available / applicable.
-	 */
-	@JsonProperty("client_ref")
-	public String getClientRef() {
-		return clientRef;
-	}
+    static class Action extends JsonableBaseObject {
 
-	/**
-	 * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return the number of
-	 * seconds before the current step in the verification request times out, {@code null} otherwise.
-	 *
-	 * @return The verification request timeout, or {@code null} if not applicable.
-	 */
-	@JsonProperty("channel_timeout")
-	public Integer getChannelTimeout() {
-		return channelTimeout;
-	}
+        @JsonProperty("type")
+        String type;
 
-	/**
-	 * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return metadata of the workflow
-	 * steps in the order they were declared / executed along with their status, {@code null} otherwise.
-	 *
-	 * @return The workflow status updates, or {@code null} if not applicable.
-	 */
-	@JsonProperty("workflow")
-	public List<WorkflowStatus> getWorkflows() {
-		return workflows;
-	}
+        @JsonProperty("check_url")
+        URI checkUrl;
+    }
 
-	/**
-	 * If {@linkplain #getChannel()} is {@linkplain Channel#SILENT_AUTH}, this will return
-	 * the URL for Silent Auth Verify workflow completion, {@code null} otherwise.
-	 *
-	 * @return The Silent Authentication URL to check, or {@code null} if not applicable.
-	 */
-	@JsonIgnore
-	public URI getSilentAuthUrl() {
-		if (action == null || channel != Channel.SILENT_AUTH) {
-			return null;
-		}
-		return action.checkUrl;
-	}
+    protected VerificationCallback() {
+    }
 
-	/**
-	 * Constructs an instance of this class from a JSON payload.
-	 *
-	 * @param json The webhook response JSON string.
-	 *
-	 * @return The deserialized webhook response object.
-	 * @throws VonageResponseParseException If the response could not be deserialized.
-	 */
-	@JsonCreator
-	public static VerificationCallback fromJson(String json) {
-		return Jsonable.fromJson(json);
-	}
+    /**
+     * If {@linkplain #getType()} is {@linkplain CallbackType#EVENT}, this will return
+     * the contact channel of the event update, {@code null} otherwise.
+     *
+     * @return The communication channel, or {@code null} if not applicable.
+     */
+    @JsonProperty("channel")
+    public Channel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The ID of the request.
+     *
+     * @return The verification request ID.
+     */
+    @JsonProperty("request_id")
+    public UUID getRequestId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getType()} is {@linkplain CallbackType#EVENT}, this will return
+     * the date-time the verification request was triggered in ISO 8601 format, {@code null} otherwise.
+     *
+     * @return The verification request's start timestamp, or {@code null} if not applicable.
+     */
+    @JsonProperty("triggered_at")
+    public Instant getTriggeredAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The date and time the verification request was completed in ISO 8601 format
+     * or {@code null} if this callback is not an event update.
+     *
+     * @return The request completion timestamp, or {@code null} if not applicable.
+     */
+    @JsonProperty("finalized_at")
+    public Instant getFinalizedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return the
+     * date-time the verification request was submitted in ISO 8601 format, {@code null} otherwise.
+     *
+     * @return The verification request's start timestamp, or {@code null} if not applicable.
+     */
+    @JsonProperty("submitted_at")
+    public Instant getSubmittedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Current status of this request.
+     *
+     * @return The request status as an enum.
+     */
+    @JsonProperty("status")
+    public VerificationStatus getStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Type of response. {@linkplain CallbackType#SUMMARY} only applies to WhatsApp Interactive and Silent Auth.
+     *
+     * @return The event type as an enum.
+     */
+    @JsonProperty("type")
+    public CallbackType getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Contains the client reference given in the original Verify request if one was provided.
+     *
+     * @return The client reference, or {@code null} if not available / applicable.
+     */
+    @JsonProperty("client_ref")
+    public String getClientRef() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return the number of
+     * seconds before the current step in the verification request times out, {@code null} otherwise.
+     *
+     * @return The verification request timeout, or {@code null} if not applicable.
+     */
+    @JsonProperty("channel_timeout")
+    public Integer getChannelTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getType()} is {@linkplain CallbackType#SUMMARY}, this will return metadata of the workflow
+     * steps in the order they were declared / executed along with their status, {@code null} otherwise.
+     *
+     * @return The workflow status updates, or {@code null} if not applicable.
+     */
+    @JsonProperty("workflow")
+    public List<WorkflowStatus> getWorkflows() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * If {@linkplain #getChannel()} is {@linkplain Channel#SILENT_AUTH}, this will return
+     * the URL for Silent Auth Verify workflow completion, {@code null} otherwise.
+     *
+     * @return The Silent Authentication URL to check, or {@code null} if not applicable.
+     */
+    @JsonIgnore
+    public URI getSilentAuthUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Constructs an instance of this class from a JSON payload.
+     *
+     * @param json The webhook response JSON string.
+     *
+     * @return The deserialized webhook response object.
+     * @throws VonageResponseParseException If the response could not be deserialized.
+     */
+    @JsonCreator
+    public static VerificationCallback fromJson(String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -25,72 +25,73 @@ import java.util.Objects;
  * @since 8.5.0
  */
 abstract class AbstractSessionTokenRequest extends JsonableBaseObject {
-	String sessionId, token;
 
-	AbstractSessionTokenRequest() {}
+    String sessionId, token;
 
-	AbstractSessionTokenRequest(Builder<?, ?> builder) {
-		sessionId = Objects.requireNonNull(builder.sessionId, "Session ID is required.");
-		token = Objects.requireNonNull(builder.token, "Token is required.");
-	}
+    AbstractSessionTokenRequest() {
+    }
 
-	/**
-	 * Unique identifier of the Vonage Video session.
-	 *
-	 * @return The session ID as a string.
-	 */
-	@JsonProperty("sessionId")
-	public String getSessionId() {
-		return sessionId;
-	}
+    AbstractSessionTokenRequest(Builder<?, ?> builder) {
+        sessionId = Objects.requireNonNull(builder.sessionId, "Session ID is required.");
+        token = Objects.requireNonNull(builder.token, "Token is required.");
+    }
 
-	/**
-	 * JSON Web Token with the appropriate roles for this request.
-	 *
-	 * @return The Base64-encoded JWT as a string.
-	 */
-	@JsonProperty("token")
-	public String getToken() {
-		return token;
-	}
+    /**
+     * Unique identifier of the Vonage Video session.
+     *
+     * @return The session ID as a string.
+     */
+    @JsonProperty("sessionId")
+    public String getSessionId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<R extends AbstractSessionTokenRequest, B extends Builder<R, B>> {
-		private String sessionId, token;
+    /**
+     * JSON Web Token with the appropriate roles for this request.
+     *
+     * @return The Base64-encoded JWT as a string.
+     */
+    @JsonProperty("token")
+    public String getToken() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * Video session ID for the SIP call to join.
-		 *
-		 * @param sessionId The session ID as a string.
-		 * @return This builder.
-		 */
-		public B sessionId(String sessionId) {
-			this.sessionId = sessionId;
-			return (B) this;
-		}
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<R extends AbstractSessionTokenRequest, B extends Builder<R, B>> {
 
-		/**
-		 * (REQUIRED)
-		 * The video token to be used for the participant being called.
-		 * You can add token data to identify that the participant is on a SIP endpoint or for other identifying data,
-		 * such as phone numbers. The video client libraries include properties for inspecting the connection data
-		 * for a client connected to a session. See the Token Creation developer guide for more info.
-		 *
-		 * @param token The Base64-encoded JWT as a string.
-		 *
-		 * @return This builder.
-		 */
-		public B token(String token) {
-			this.token = token;
-			return (B) this;
-		}
+        private String sessionId, token;
 
-		/**
-		 * Builds the {@linkplain AbstractSessionTokenRequest} object with this builder's settings.
-		 *
-		 * @return A new {@link AbstractSessionTokenRequest} instance.
-		 */
-		public abstract R build();
-	}
+        /**
+         * (REQUIRED)
+         * Video session ID for the SIP call to join.
+         *
+         * @param sessionId The session ID as a string.
+         * @return This builder.
+         */
+        public B sessionId(String sessionId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The video token to be used for the participant being called.
+         * You can add token data to identify that the participant is on a SIP endpoint or for other identifying data,
+         * such as phone numbers. The video client libraries include properties for inspecting the connection data
+         * for a client connected to a session. See the Token Creation developer guide for more info.
+         *
+         * @param token The Base64-encoded JWT as a string.
+         *
+         * @return This builder.
+         */
+        public B token(String token) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain AbstractSessionTokenRequest} object with this builder's settings.
+         *
+         * @return A new {@link AbstractSessionTokenRequest} instance.
+         */
+        public abstract R build();
+    }
 }

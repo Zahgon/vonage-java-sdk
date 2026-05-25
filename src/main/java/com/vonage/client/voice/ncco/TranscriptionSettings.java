@@ -27,15 +27,20 @@ import java.util.List;
  * @since 8.2.0
  */
 public final class TranscriptionSettings extends JsonableBaseObject {
+
     private Language language;
+
     private List<URI> eventUrl;
+
     private EventMethod eventMethod;
+
     private Boolean sentimentAnalysis;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    TranscriptionSettings() {}
+    TranscriptionSettings() {
+    }
 
     private TranscriptionSettings(Builder builder) {
         language = builder.language;
@@ -53,7 +58,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
      */
     @JsonProperty("language")
     public Language getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +68,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
      */
     @JsonProperty("eventUrl")
     public List<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +78,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
      */
     @JsonProperty("eventMethod")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +88,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
      */
     @JsonProperty("sentimentAnalysis")
     public Boolean getSentimentAnalysis() {
-        return sentimentAnalysis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,19 +97,24 @@ public final class TranscriptionSettings extends JsonableBaseObject {
      * @return A new builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for setting the TranscriptionSettings parameters. All settings / fields are optional.
      */
     public static final class Builder {
+
         private Language language;
+
         private String eventUrl;
+
         private EventMethod eventMethod;
+
         private Boolean sentimentAnalysis;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * The language (BCP-47 format) for the recording you're transcribing.
@@ -114,8 +124,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder language(Language language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -125,8 +134,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -137,8 +145,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -149,8 +156,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder sentimentAnalysis(boolean sentimentAnalysis) {
-            this.sentimentAnalysis = sentimentAnalysis;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -159,7 +165,7 @@ public final class TranscriptionSettings extends JsonableBaseObject {
          * @return A new TranscriptionSettings instance with this builder's settings.
          */
         public TranscriptionSettings build() {
-            return new TranscriptionSettings(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

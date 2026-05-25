@@ -26,58 +26,52 @@ import java.util.stream.Collectors;
  * Represents the available layout types for archives in {@link StreamCompositionLayout}.
  */
 public enum ScreenLayoutType {
-	/**
-	 * Best fit
-	 */
-	BEST_FIT("bestFit"),
 
-	/**
-	 * Custom (uses stylesheet)
-	 */
-	CUSTOM("custom"),
+    /**
+     * Best fit
+     */
+    BEST_FIT("bestFit"),
+    /**
+     * Custom (uses stylesheet)
+     */
+    CUSTOM("custom"),
+    /**
+     * Horizontal presentation
+     */
+    HORIZONTAL("horizontalPresentation"),
+    /**
+     * Vertical presentation
+     */
+    VERTICAL("verticalPresentation"),
+    /**
+     * Picture-in-picture
+     */
+    PIP("pip");
 
-	/**
-	 * Horizontal presentation
-	 */
-	HORIZONTAL("horizontalPresentation"),
+    private static final Map<String, ScreenLayoutType> TYPE_INDEX = Arrays.stream(ScreenLayoutType.values()).collect(Collectors.toMap(ScreenLayoutType::toString, Function.identity()));
 
-	/**
-	 * Vertical presentation
-	 */
-	VERTICAL("verticalPresentation"),
+    private final String value;
 
-	/**
-	 * Picture-in-picture
-	 */
-	PIP("pip");
+    ScreenLayoutType(String value) {
+        this.value = value;
+    }
 
-	private static final Map<String, ScreenLayoutType> TYPE_INDEX =
-		Arrays.stream(ScreenLayoutType.values()).collect(Collectors.toMap(
-				ScreenLayoutType::toString, Function.identity()
-		));
+    /**
+     * Convert a string to a ScreenLayoutType enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The ScreenLayoutType as an enum, or {@code null} if the value is null.
+     * @throws IllegalArgumentException If the string is not a valid enum value.
+     */
+    @JsonCreator
+    public static ScreenLayoutType fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final String value;
-
-	ScreenLayoutType(String value) {
-		this.value = value;
-	}
-
-	/**
-	 * Convert a string to a ScreenLayoutType enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The ScreenLayoutType as an enum, or {@code null} if the value is null.
-	 * @throws IllegalArgumentException If the string is not a valid enum value.
-	 */
-	@JsonCreator
-	public static ScreenLayoutType fromString(String value) {
-		return TYPE_INDEX.getOrDefault(value, null);
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return value;
-	}	
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

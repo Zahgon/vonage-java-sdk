@@ -22,14 +22,18 @@ import com.vonage.client.JsonableBaseObject;
  * Represents metadata about a call.
  */
 public class CallEvent extends JsonableBaseObject {
+
     private String uuid, conversationUuid;
+
     private CallStatus status;
+
     private CallDirection direction;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    CallEvent() {}
+    CallEvent() {
+    }
 
     /**
      * The unique identifier for this call leg. The UUID is created when your call request is accepted by Vonage.
@@ -39,7 +43,7 @@ public class CallEvent extends JsonableBaseObject {
      */
     @JsonProperty("uuid")
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +53,7 @@ public class CallEvent extends JsonableBaseObject {
      */
     @JsonProperty("conversation_uuid")
     public String getConversationUuid() {
-        return conversationUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +63,7 @@ public class CallEvent extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public CallStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,6 +73,6 @@ public class CallEvent extends JsonableBaseObject {
      */
     @JsonProperty("direction")
     public CallDirection getDirection() {
-        return direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

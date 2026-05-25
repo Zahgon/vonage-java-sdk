@@ -21,60 +21,54 @@ import com.vonage.client.messages.Channel;
 import com.vonage.client.common.MessageType;
 
 public abstract class MessengerRequest extends MessageRequest {
-	protected final Messenger messenger;
 
-	protected MessengerRequest(Builder<?, ?> builder, MessageType messageType) {
-		super(builder, Channel.MESSENGER, messageType);
-		messenger = Messenger.construct(builder.category, builder.tag);
-	}
+    protected final Messenger messenger;
 
-	@Override
-	protected void validateSenderAndRecipient(String from, String to) {
-		for (String id : new String[]{from, to}) {
-			if (id == null || id.isEmpty()) {
-				throw new IllegalArgumentException("ID cannot be empty");
-			}
-			if (id.length() > 50) {
-				throw new IllegalArgumentException("ID cannot be longer than 50 characters");
-			}
-		}
-	}
+    protected MessengerRequest(Builder<?, ?> builder, MessageType messageType) {
+        super(builder, Channel.MESSENGER, messageType);
+        messenger = Messenger.construct(builder.category, builder.tag);
+    }
 
-	@JsonProperty("messenger")
-	public Messenger getMessenger() {
-		return messenger;
-	}
+    @Override
+    protected void validateSenderAndRecipient(String from, String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<M extends MessengerRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
-		protected Tag tag;
-		protected Category category;
+    @JsonProperty("messenger")
+    public Messenger getMessenger() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL, but REQUIRED if Category is {@link Category#MESSAGE_TAG})
-		 * A tag describing the type and relevance of the 1:1 communication between your app and the end user.
-		 *
-		 * @param tag The tag.
-		 * @return This builder.
-		 */
-		public B tag(Tag tag) {
-			this.tag = tag;
-			return (B) this;
-		}
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<M extends MessengerRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
 
-		/**
-		 * (OPTIONAL)
-		 * The use of different category tags enables the business to send messages for different use cases.
-		 * For Facebook Messenger they need to comply with their Messaging Types policy. Vonage maps our category to
-		 * their messaging_type. If message_tag is used, then an additional tag for that type is mandatory. By
-		 * default, Vonage sends the response category to Facebook Messenger.
-		 *
-		 * @param category The category.
-		 * @return This builder.
-		 */
-		public B category(Category category) {
-			this.category = category;
-			return (B) this;
-		}
-	}
+        protected Tag tag;
+
+        protected Category category;
+
+        /**
+         * (OPTIONAL, but REQUIRED if Category is {@link Category#MESSAGE_TAG})
+         * A tag describing the type and relevance of the 1:1 communication between your app and the end user.
+         *
+         * @param tag The tag.
+         * @return This builder.
+         */
+        public B tag(Tag tag) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The use of different category tags enables the business to send messages for different use cases.
+         * For Facebook Messenger they need to comply with their Messaging Types policy. Vonage maps our category to
+         * their messaging_type. If message_tag is used, then an additional tag for that type is mandatory. By
+         * default, Vonage sends the response category to Facebook Messenger.
+         *
+         * @param category The category.
+         * @return This builder.
+         */
+        public B category(Category category) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

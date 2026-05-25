@@ -23,11 +23,11 @@ import com.vonage.client.Jsonable;
  * Represents machine detection behaviour.
  */
 public enum MachineDetection {
+
     /**
      * Vonage sends an HTTP request to the event URL with the Call event machine.
      */
     CONTINUE,
-
     /**
      * End the call on encounter.
      */
@@ -36,7 +36,7 @@ public enum MachineDetection {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,6 +48,6 @@ public enum MachineDetection {
      */
     @JsonCreator
     public static MachineDetection fromString(String name) {
-        return Jsonable.fromString(name, MachineDetection.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

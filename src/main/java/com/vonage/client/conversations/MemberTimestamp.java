@@ -23,37 +23,39 @@ import java.time.Instant;
  * Represents the timestamps in {@link Member#getTimestamp()}.
  */
 public class MemberTimestamp extends JsonableBaseObject {
-	private Instant invited, joined, left;
 
-	protected MemberTimestamp() {}
+    private Instant invited, joined, left;
 
-	/**
-	 * Time that the member was invited.
-	 * 
-	 * @return The member invitation time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("invited")
-	public Instant getInvited() {
-		return invited;
-	}
+    protected MemberTimestamp() {
+    }
 
-	/**
-	 * Time that the member joined.
-	 * 
-	 * @return The member join time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("joined")
-	public Instant getJoined() {
-		return joined;
-	}
+    /**
+     * Time that the member was invited.
+     *
+     * @return The member invitation time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("invited")
+    public Instant getInvited() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Time that the member left.
-	 * 
-	 * @return The member leave time as an Instant, or {@code null} if unknown.
-	 */
-	@JsonProperty("left")
-	public Instant getLeft() {
-		return left;
-	}
+    /**
+     * Time that the member joined.
+     *
+     * @return The member join time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("joined")
+    public Instant getJoined() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Time that the member left.
+     *
+     * @return The member leave time as an Instant, or {@code null} if unknown.
+     */
+    @JsonProperty("left")
+    public Instant getLeft() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,31 +23,31 @@ import com.vonage.client.Jsonable;
  * Represents the type of webhook in {@link VerificationCallback#getType()}.
  */
 public enum CallbackType {
-	/**
-	 * Used for miscellaneous event updates.
-	 */
-	EVENT,
 
-	/**
-	 * Used for inbound status updates for a particular request.
-	 */
-	SUMMARY;
+    /**
+     * Used for miscellaneous event updates.
+     */
+    EVENT,
+    /**
+     * Used for inbound status updates for a particular request.
+     */
+    SUMMARY;
 
-	/**
-	 * Convert a string to a CallbackType enum.
-	 *
-	 * @param name The string to convert.
-	 *
-	 * @return The CallbackType as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static CallbackType fromString(String name) {
-		return Jsonable.fromString(name, CallbackType.class);
-	}
+    /**
+     * Convert a string to a CallbackType enum.
+     *
+     * @param name The string to convert.
+     *
+     * @return The CallbackType as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static CallbackType fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

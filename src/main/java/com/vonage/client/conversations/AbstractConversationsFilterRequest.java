@@ -21,68 +21,60 @@ import java.time.Instant;
 import java.util.Map;
 
 abstract class AbstractConversationsFilterRequest extends HalFilterRequest {
+
     String conversationId;
 
-    protected AbstractConversationsFilterRequest(Builder<
-            ? extends AbstractConversationsFilterRequest,
-            ? extends Builder<?, ?>> builder) {
+    protected AbstractConversationsFilterRequest(Builder<? extends AbstractConversationsFilterRequest, ? extends Builder<?, ?>> builder) {
         super(builder);
     }
 
     protected String formatTimestamp(Instant time) {
-        return time != null ? time.toString().replace('T', ' ').replace("Z", "") : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Integer validatePageSize(Integer pageSize) {
-        if (pageSize != null && (pageSize < 1 || pageSize > 100)) {
-            throw new IllegalArgumentException("Page size must be between 1 and 100.");
-        }
-        return pageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCursor() {
-        return super.getCursor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("date_start", formatTimestamp(startDate));
-        conditionalAdd("date_end", formatTimestamp(endDate));
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getPageSize() {
-        return super.getPageSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SortOrder getOrder() {
-        return super.getOrder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected abstract static class Builder<
-                F extends AbstractConversationsFilterRequest, B extends Builder<? extends F, ? extends B>>
-            extends HalFilterRequest.Builder<F, B> {
+    protected abstract static class Builder<F extends AbstractConversationsFilterRequest, B extends Builder<? extends F, ? extends B>> extends HalFilterRequest.Builder<F, B> {
 
-        Builder() {}
+        Builder() {
+        }
 
         @Override
         public B pageSize(int pageSize) {
-            return super.pageSize(pageSize);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public B order(SortOrder order) {
-            return super.order(order);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public B cursor(String cursor) {
-            return super.cursor(cursor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

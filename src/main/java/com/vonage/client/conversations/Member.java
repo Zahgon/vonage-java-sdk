@@ -26,280 +26,277 @@ import java.util.UUID;
  * Represents a conversation membership.
  */
 public class Member extends BaseMember {
-	private String conversationId, memberIdInviting, from, invitedBy;
-	private UUID knockingId;
-	private MemberChannel channel;
-	private MemberMedia media;
-	private MemberInitiator initiator;
-	private MemberTimestamp timestamp;
 
-	protected Member() {
-	}
+    private String conversationId, memberIdInviting, from, invitedBy;
 
-	Member(Builder builder) {
-		user = Objects.requireNonNull(builder.user, "User is required.");
-		state = Objects.requireNonNull(builder.state, "State is required.");
-		channel = Objects.requireNonNull(builder.channel, "Channel is required.");
-		media = builder.media;
-		knockingId = builder.knockingId;
-		memberIdInviting = builder.memberIdInviting;
-		from = builder.from;
-	}
+    private UUID knockingId;
 
-	@JsonSetter("conversation_id")
-	void setConversationId(String conversationId) {
-		this.conversationId = conversationId;
-	}
+    private MemberChannel channel;
 
-	/**
-	 * Unique identifier for this member's conversation.
-	 * 
-	 * @return The conversation ID, or {@code null} if this is a request.
-	 */
-	@JsonIgnore
-	public String getConversationId() {
-		return conversationId;
-	}
+    private MemberMedia media;
 
-	/**
-	 * Channel details for this membership.
-	 * 
-	 * @return The channel.
-	 */
-	@JsonProperty("channel")
-	public MemberChannel getChannel() {
-		return channel;
-	}
+    private MemberInitiator initiator;
 
-	/**
-	 * Media settings for this member.
-	 * 
-	 * @return The media settings object, or {@code null} if unspecified.
-	 */
-	@JsonProperty("media")
-	public MemberMedia getMedia() {
-		return media;
-	}
+    private MemberTimestamp timestamp;
 
-	/**
-	 * Unique knocking identifier.
-	 * 
-	 * @return The knocking ID, or {@code null} if unspecified.
-	 */
-	@JsonProperty("knocking_id")
-	public UUID getKnockingId() {
-		return knockingId;
-	}
+    protected Member() {
+    }
 
-	/**
-	 * Unique member ID this member was invited by.
-	 * This will be set when the invite has been created but not accepted.
-	 * 
-	 * @return The inviting member ID, or {@code null} if unspecified.
-	 * @see #getInvitedBy()
-	 */
-	@JsonProperty("member_id_inviting")
-	public String getMemberIdInviting() {
-		return memberIdInviting;
-	}
+    Member(Builder builder) {
+        user = Objects.requireNonNull(builder.user, "User is required.");
+        state = Objects.requireNonNull(builder.state, "State is required.");
+        channel = Objects.requireNonNull(builder.channel, "Channel is required.");
+        media = builder.media;
+        knockingId = builder.knockingId;
+        memberIdInviting = builder.memberIdInviting;
+        from = builder.from;
+    }
 
-	/**
-	 * 'From' field for this member.
-	 * 
-	 * @return The 'from' field, or {@code null} if unspecified.
-	 */
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    @JsonSetter("conversation_id")
+    void setConversationId(String conversationId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Unique member ID this member was invited by.
-	 * This will be set when the invite has been accepted.
-	 * 
-	 * @return The inviting member ID, or {@code null} if unknown / not applicable.
-	 * @see #getMemberIdInviting()
-	 */
-	@JsonProperty("invited_by")
-	public String getInvitedBy() {
-		return invitedBy;
-	}
+    /**
+     * Unique identifier for this member's conversation.
+     *
+     * @return The conversation ID, or {@code null} if this is a request.
+     */
+    @JsonIgnore
+    public String getConversationId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Describes how this member was initiated.
-	 * 
-	 * @return The initiator details, or {@code null} if unspecified.
-	 */
-	@JsonProperty("initiator")
-	public MemberInitiator getInitiator() {
-		return initiator;
-	}
+    /**
+     * Channel details for this membership.
+     *
+     * @return The channel.
+     */
+    @JsonProperty("channel")
+    public MemberChannel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Timestamps for this member.
-	 *
-	 * @return The timestamps object, or {@code null} if this is a request.
-	 */
-	@JsonProperty("timestamp")
-	public MemberTimestamp getTimestamp() {
-		return timestamp;
-	}
+    /**
+     * Media settings for this member.
+     *
+     * @return The media settings object, or {@code null} if unspecified.
+     */
+    @JsonProperty("media")
+    public MemberMedia getMedia() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static class Builder {
-		private BaseUser user;
-		private MemberState state;
-		private MemberChannel channel;
-		private MemberMedia media;
-		private UUID knockingId;
-		private String memberIdInviting, from;
-	
-		Builder() {}
+    /**
+     * Unique knocking identifier.
+     *
+     * @return The knocking ID, or {@code null} if unspecified.
+     */
+    @JsonProperty("knocking_id")
+    public UUID getKnockingId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private MemberChannel initChannel() {
-			if (channel == null) channel = new MemberChannel();
-			return channel;
-		}
+    /**
+     * Unique member ID this member was invited by.
+     * This will be set when the invite has been created but not accepted.
+     *
+     * @return The inviting member ID, or {@code null} if unspecified.
+     * @see #getInvitedBy()
+     */
+    @JsonProperty("member_id_inviting")
+    public String getMemberIdInviting() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) Either the user ID or unique name is required. This method will automatically
-		 * determine which is provided. User IDs start with {@code USR-} followed by a UUID.
-		 *
-		 * @param userNameOrId Either the unique user ID, or the name.
-		 *
-		 * @return This builder.
-		 */
-		public Builder user(String userNameOrId) {
-			if (userNameOrId == null || userNameOrId.trim().isEmpty()) {
-				throw new IllegalArgumentException("Invalid user name or ID.");
-			}
-			if (userNameOrId.startsWith("USR-") && userNameOrId.length() == 40) {
-				user = new BaseUser(userNameOrId, null);
-			}
-			else {
-				user = new BaseUser(null, userNameOrId);
-			}
-			return this;
-		}
+    /**
+     * 'From' field for this member.
+     *
+     * @return The 'from' field, or {@code null} if unspecified.
+     */
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) Invite or join a member to a conversation.
-		 *
-		 * @param state The state as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder state(MemberState state) {
-			this.state = state;
-			return this;
-		}
+    /**
+     * Unique member ID this member was invited by.
+     * This will be set when the invite has been accepted.
+     *
+     * @return The inviting member ID, or {@code null} if unknown / not applicable.
+     * @see #getMemberIdInviting()
+     */
+    @JsonProperty("invited_by")
+    public String getInvitedBy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) Top-level channel type. You should also provide {@linkplain #fromChannel(Channel)} and
-		 * {@linkplain #toChannel(Channel)}. If this is set to anything other than {@linkplain ChannelType#APP},
-		 * then both {@linkplain #fromChannel(Channel)} and {@linkplain #toChannel(Channel)}
-		 * must be of the same type as each other.
-		 *
-		 * @param channelType The channel type as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder channelType(ChannelType channelType) {
-			initChannel().type = channelType;
-			return this;
-		}
+    /**
+     * Describes how this member was initiated.
+     *
+     * @return The initiator details, or {@code null} if unspecified.
+     */
+    @JsonProperty("initiator")
+    public MemberInitiator getInitiator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Concrete channel to use when sending messages.
-		 * See {@linkplain com.vonage.client.users.channels} for options.
-		 *
-		 * @param from The sender channel.
-		 *
-		 * @return This builder.
-		 * @see #channelType(ChannelType)
-		 */
-		public Builder fromChannel(Channel from) {
-			(initChannel().from = from).setTypeField();
-			return this;
-		}
+    /**
+     * Timestamps for this member.
+     *
+     * @return The timestamps object, or {@code null} if this is a request.
+     */
+    @JsonProperty("timestamp")
+    public MemberTimestamp getTimestamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Concrete channel to use when receiving messages.
-		 * See {@linkplain com.vonage.client.users.channels} for options.
-		 *
-		 * @param to The receiver channel.
-		 *
-		 * @return This builder.
-		 * @see #channelType(ChannelType)
-		 */
-		public Builder toChannel(Channel to) {
-			(initChannel().to = to).setTypeField();
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Media settings for this member.
-		 *
-		 * @param media The media settings object.
-		 *
-		 * @return This builder.
-		 */
-		public Builder media(MemberMedia media) {
-			this.media = media;
-			return this;
-		}
+    public static class Builder {
 
-		/**
-		 * (OPTIONAL) Unique knocking identifier.
-		 *
-		 * @param knockingId The knocking ID as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder knockingId(String knockingId) {
-			this.knockingId = UUID.fromString(knockingId);
-			return this;
-		}
+        private BaseUser user;
 
-		/**
-		 * (OPTIONAL) Unique member ID to invite.
-		 *
-		 * @param memberIdInviting The inviting member ID, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder memberIdInviting(String memberIdInviting) {
-			this.memberIdInviting = memberIdInviting;
-			return this;
-		}
+        private MemberState state;
 
-		/**
-		 * (OPTIONAL) 'From' ID to associate with this request
-		 *
-		 * @param from The 'from' field as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder from(String from) {
-			this.from = from;
-			return this;
-		}
-	
-		/**
-		 * Builds the {@linkplain Member}.
-		 *
-		 * @return An instance of Member, populated with all fields from this builder.
-		 */
-		public Member build() {
-			return new Member(this);
-		}
-	}
+        private MemberChannel channel;
+
+        private MemberMedia media;
+
+        private UUID knockingId;
+
+        private String memberIdInviting, from;
+
+        Builder() {
+        }
+
+        private MemberChannel initChannel() {
+            if (channel == null)
+                channel = new MemberChannel();
+            return channel;
+        }
+
+        /**
+         * (REQUIRED) Either the user ID or unique name is required. This method will automatically
+         * determine which is provided. User IDs start with {@code USR-} followed by a UUID.
+         *
+         * @param userNameOrId Either the unique user ID, or the name.
+         *
+         * @return This builder.
+         */
+        public Builder user(String userNameOrId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED) Invite or join a member to a conversation.
+         *
+         * @param state The state as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder state(MemberState state) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED) Top-level channel type. You should also provide {@linkplain #fromChannel(Channel)} and
+         * {@linkplain #toChannel(Channel)}. If this is set to anything other than {@linkplain ChannelType#APP},
+         * then both {@linkplain #fromChannel(Channel)} and {@linkplain #toChannel(Channel)}
+         * must be of the same type as each other.
+         *
+         * @param channelType The channel type as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder channelType(ChannelType channelType) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Concrete channel to use when sending messages.
+         * See {@linkplain com.vonage.client.users.channels} for options.
+         *
+         * @param from The sender channel.
+         *
+         * @return This builder.
+         * @see #channelType(ChannelType)
+         */
+        public Builder fromChannel(Channel from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Concrete channel to use when receiving messages.
+         * See {@linkplain com.vonage.client.users.channels} for options.
+         *
+         * @param to The receiver channel.
+         *
+         * @return This builder.
+         * @see #channelType(ChannelType)
+         */
+        public Builder toChannel(Channel to) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Media settings for this member.
+         *
+         * @param media The media settings object.
+         *
+         * @return This builder.
+         */
+        public Builder media(MemberMedia media) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Unique knocking identifier.
+         *
+         * @param knockingId The knocking ID as a string.
+         *
+         * @return This builder.
+         */
+        public Builder knockingId(String knockingId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Unique member ID to invite.
+         *
+         * @param memberIdInviting The inviting member ID, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder memberIdInviting(String memberIdInviting) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) 'From' ID to associate with this request
+         *
+         * @param from The 'from' field as a string.
+         *
+         * @return This builder.
+         */
+        public Builder from(String from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain Member}.
+         *
+         * @return An instance of Member, populated with all fields from this builder.
+         */
+        public Member build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

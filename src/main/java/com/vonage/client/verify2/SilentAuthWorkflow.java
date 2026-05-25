@@ -24,150 +24,153 @@ import java.net.URI;
  * for an overview of how this works.
  */
 public final class SilentAuthWorkflow extends AbstractNumberWorkflow {
-	@Deprecated
-	private final Boolean sandbox;
-	private final URI redirectUrl;
 
-	SilentAuthWorkflow(Builder builder) {
-		super(builder);
-		sandbox = builder.sandbox;
-		redirectUrl = builder.redirectUrl != null ? URI.create(builder.redirectUrl) : null;
-	}
+    @Deprecated
+    private final Boolean sandbox;
 
-	/**
-	 * Constructs a new Silent Auth verification workflow.
-	 *
-	 * @param to The number to registered to the device on the network to authenticate.
-	 */
-	public SilentAuthWorkflow(String to) {
-		this(builder(to));
-	}
+    private final URI redirectUrl;
 
-	/**
-	 * Constructs a new Silent Auth verification workflow.
-	 *
-	 * @param to The number to registered to the device on the network to authenticate.
-	 * @param redirectUrl Optional final redirect added at the end of the check_url request/response lifecycle.
-	 *                    Will contain the request_id and code as a URL fragment after the URL.
-	 *
-	 * @since 8.14.0
-	 */
-	public SilentAuthWorkflow(String to, String redirectUrl) {
-		this(builder(to).redirectUrl(redirectUrl));
-	}
+    SilentAuthWorkflow(Builder builder) {
+        super(builder);
+        sandbox = builder.sandbox;
+        redirectUrl = builder.redirectUrl != null ? URI.create(builder.redirectUrl) : null;
+    }
 
-	/**
-	 * Constructs a new Silent Auth verification workflow.
-	 *
-	 * @param to The number to registered to the device on the network to authenticate.
-	 * @param sandbox Whether the Vonage Sandbox should be used (for testing purposes).
-	 *
-	 * @since 7.10.0
-	 * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
-	 */
-	@Deprecated
-	public SilentAuthWorkflow(String to, boolean sandbox) {
-		this(builder(to).sandbox(sandbox));
-	}
+    /**
+     * Constructs a new Silent Auth verification workflow.
+     *
+     * @param to The number to registered to the device on the network to authenticate.
+     */
+    public SilentAuthWorkflow(String to) {
+        this(builder(to));
+    }
 
-	/**
-	 * Constructs a new Silent Auth verification workflow.
-	 *
-	 * @param to The number to registered to the device on the network to authenticate.
-	 * @param sandbox Whether the Vonage Sandbox should be used (for testing purposes).
-	 * @param redirectUrl Optional final redirect added at the end of the check_url request/response lifecycle.
-	 *                    Will contain the request_id and code as a URL fragment after the URL.
-	 *
-	 * @since 8.0.0
-	 * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
-	 */
-	@Deprecated
-	public SilentAuthWorkflow(String to, boolean sandbox, String redirectUrl) {
-		this(builder(to).redirectUrl(redirectUrl).sandbox(sandbox));
-	}
+    /**
+     * Constructs a new Silent Auth verification workflow.
+     *
+     * @param to The number to registered to the device on the network to authenticate.
+     * @param redirectUrl Optional final redirect added at the end of the check_url request/response lifecycle.
+     *                    Will contain the request_id and code as a URL fragment after the URL.
+     *
+     * @since 8.14.0
+     */
+    public SilentAuthWorkflow(String to, String redirectUrl) {
+        this(builder(to).redirectUrl(redirectUrl));
+    }
 
-	/**
-	 * Optional parameter if using the Vonage Sandbox to test Silent Auth integrations.
-	 *
-	 * @return Whether the Vonage Sandbox will be used, or {@code null} if not specified (the default).
-	 *
-	 * @since 7.10.0
-	 * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
-	 */
-	@Deprecated
-	@JsonProperty("sandbox")
-	public Boolean getSandbox() {
-		return sandbox;
-	}
+    /**
+     * Constructs a new Silent Auth verification workflow.
+     *
+     * @param to The number to registered to the device on the network to authenticate.
+     * @param sandbox Whether the Vonage Sandbox should be used (for testing purposes).
+     *
+     * @since 7.10.0
+     * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
+     */
+    @Deprecated
+    public SilentAuthWorkflow(String to, boolean sandbox) {
+        this(builder(to).sandbox(sandbox));
+    }
 
-	/**
-	 * Final redirect after {@link VerificationResponse#getCheckUrl()}. See the documentation for integrations.
-	 *
-	 * @return The optional {@code redirect_url}, or {@code null} if not set (the default).
-	 * @since 8.0.0
-	 */
-	@JsonProperty("redirect_url")
-	public URI getRedirectUrl() {
-		return redirectUrl;
-	}
+    /**
+     * Constructs a new Silent Auth verification workflow.
+     *
+     * @param to The number to registered to the device on the network to authenticate.
+     * @param sandbox Whether the Vonage Sandbox should be used (for testing purposes).
+     * @param redirectUrl Optional final redirect added at the end of the check_url request/response lifecycle.
+     *                    Will contain the request_id and code as a URL fragment after the URL.
+     *
+     * @since 8.0.0
+     * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
+     */
+    @Deprecated
+    public SilentAuthWorkflow(String to, boolean sandbox, String redirectUrl) {
+        this(builder(to).redirectUrl(redirectUrl).sandbox(sandbox));
+    }
 
-	/**
-	 * Entrypoint for constructing an instance of this class.
-	 *
-	 * @param to (REQUIRED) The number to registered to the device on the network to authenticate.
-	 *
-	 * @return A new Builder.
-	 *
-	 * @since 8.2.0
-	 */
-	public static Builder builder(String to) {
-		return new Builder(to);
-	}
+    /**
+     * Optional parameter if using the Vonage Sandbox to test Silent Auth integrations.
+     *
+     * @return Whether the Vonage Sandbox will be used, or {@code null} if not specified (the default).
+     *
+     * @since 7.10.0
+     * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
+     */
+    @Deprecated
+    @JsonProperty("sandbox")
+    public Boolean getSandbox() {
+        return sandbox;
+    }
 
-	/**
-	 * Builder for constructing a Silent Authentication workflow.
-	 *
-	 * @since 8.2.0
-	 */
-	public static final class Builder extends AbstractNumberWorkflow.Builder<SilentAuthWorkflow, Builder> {
-		@Deprecated
-		private Boolean sandbox;
-		private String redirectUrl;
+    /**
+     * Final redirect after {@link VerificationResponse#getCheckUrl()}. See the documentation for integrations.
+     *
+     * @return The optional {@code redirect_url}, or {@code null} if not set (the default).
+     * @since 8.0.0
+     */
+    @JsonProperty("redirect_url")
+    public URI getRedirectUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private Builder(String to) {
-			super(Channel.SILENT_AUTH, to);
-		}
+    /**
+     * Entrypoint for constructing an instance of this class.
+     *
+     * @param to (REQUIRED) The number to registered to the device on the network to authenticate.
+     *
+     * @return A new Builder.
+     *
+     * @since 8.2.0
+     */
+    public static Builder builder(String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Whether the Vonage Sandbox should be used (for testing purposes).
-		 *
-		 * @param sandbox {@code true} to use the Vonage sandbox.
-		 *
-		 * @return This builder.
-		 * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
-		 */
-		@Deprecated
-		public Builder sandbox(boolean sandbox) {
-			this.sandbox = sandbox;
-			return this;
-		}
+    /**
+     * Builder for constructing a Silent Authentication workflow.
+     *
+     * @since 8.2.0
+     */
+    public static final class Builder extends AbstractNumberWorkflow.Builder<SilentAuthWorkflow, Builder> {
 
-		/**
-		 * (OPTIONAL) Final redirect after {@link VerificationResponse#getCheckUrl()}.
-		 * See the documentation for integrations.
-		 *
-		 * @param redirectUrl The full redirect URL as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder redirectUrl(String redirectUrl) {
-			this.redirectUrl = redirectUrl;
-			return this;
-		}
+        @Deprecated
+        private Boolean sandbox;
 
-		@Override
-		public SilentAuthWorkflow build() {
-			return new SilentAuthWorkflow(this);
-		}
-	}
+        private String redirectUrl;
+
+        private Builder(String to) {
+            super(Channel.SILENT_AUTH, to);
+        }
+
+        /**
+         * (OPTIONAL) Whether the Vonage Sandbox should be used (for testing purposes).
+         *
+         * @param sandbox {@code true} to use the Vonage sandbox.
+         *
+         * @return This builder.
+         * @deprecated The sandbox parameter is deprecated and will be removed in a future release.
+         */
+        @Deprecated
+        public Builder sandbox(boolean sandbox) {
+            this.sandbox = sandbox;
+            return this;
+        }
+
+        /**
+         * (OPTIONAL) Final redirect after {@link VerificationResponse#getCheckUrl()}.
+         * See the documentation for integrations.
+         *
+         * @param redirectUrl The full redirect URL as a string.
+         *
+         * @return This builder.
+         */
+        public Builder redirectUrl(String redirectUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public SilentAuthWorkflow build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

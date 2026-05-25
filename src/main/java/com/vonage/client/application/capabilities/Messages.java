@@ -22,6 +22,7 @@ import com.vonage.client.messages.MessagesVersion;
  * Messages capability configuration settings.
  */
 public final class Messages extends Capability {
+
     private MessagesVersion version;
 
     private Messages() {
@@ -34,7 +35,7 @@ public final class Messages extends Capability {
 
     @Override
     public Type getType() {
-        return Type.MESSAGES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +46,7 @@ public final class Messages extends Capability {
      */
     @JsonProperty("version")
     public MessagesVersion getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,13 +55,15 @@ public final class Messages extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends Capability.Builder<Messages, Builder> {
+
         private MessagesVersion version;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Set the Messages API version for the application.
@@ -71,8 +74,7 @@ public final class Messages extends Capability {
          * @since 9.0.0
          */
         public Builder version(MessagesVersion version) {
-            this.version = version;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -84,7 +86,7 @@ public final class Messages extends Capability {
          * @since 9.0.0
          */
         public Builder inbound(Webhook webhook) {
-            return webhook(Webhook.Type.INBOUND, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -96,7 +98,7 @@ public final class Messages extends Capability {
          * @since 9.0.0
          */
         public Builder status(Webhook webhook) {
-            return webhook(Webhook.Type.STATUS, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -106,7 +108,7 @@ public final class Messages extends Capability {
          */
         @Override
         public Messages build() {
-            return new Messages(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

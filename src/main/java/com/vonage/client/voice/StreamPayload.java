@@ -23,8 +23,11 @@ import java.util.Objects;
  * Represents the JSON payload that will be sent in {@link VoiceClient#startStream}.
  */
 public final class StreamPayload extends UuidRequestWrapper {
+
     private final URI[] streamUrl;
+
     private final Integer loop;
+
     private final Double level;
 
     /**
@@ -34,7 +37,7 @@ public final class StreamPayload extends UuidRequestWrapper {
      * @since 8.19.0
      */
     StreamPayload(Builder builder) {
-        streamUrl = new URI[]{Objects.requireNonNull(builder.streamUrl, "Stream URL is required.")};
+        streamUrl = new URI[] { Objects.requireNonNull(builder.streamUrl, "Stream URL is required.") };
         loop = builder.loop;
         level = builder.level;
     }
@@ -46,7 +49,7 @@ public final class StreamPayload extends UuidRequestWrapper {
      */
     @JsonProperty("stream_url")
     public URI[] getStreamUrl() {
-        return streamUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +59,7 @@ public final class StreamPayload extends UuidRequestWrapper {
      */
     @JsonProperty("loop")
     public Integer getLoop() {
-        return loop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +69,7 @@ public final class StreamPayload extends UuidRequestWrapper {
      */
     @JsonProperty("level")
     public Double getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +79,7 @@ public final class StreamPayload extends UuidRequestWrapper {
      * @since 8.19.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,11 +88,15 @@ public final class StreamPayload extends UuidRequestWrapper {
      * @since 8.19.0
      */
     public static class Builder {
+
         private URI streamUrl;
+
         private Integer loop;
+
         private Double level;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Sets the stream URL.
@@ -98,7 +105,7 @@ public final class StreamPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder streamUrl(String streamUrl) {
-            return streamUrl(URI.create(streamUrl));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -108,8 +115,7 @@ public final class StreamPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder streamUrl(URI streamUrl) {
-            this.streamUrl = streamUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -119,8 +125,7 @@ public final class StreamPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder loop(int loop) {
-            this.loop = loop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -130,8 +135,7 @@ public final class StreamPayload extends UuidRequestWrapper {
          * @return This builder.
          */
         public Builder level(double level) {
-            this.level = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -140,7 +144,7 @@ public final class StreamPayload extends UuidRequestWrapper {
          * @return A new {@linkplain StreamPayload} instance with this builder's properties.
          */
         public StreamPayload build() {
-            return new StreamPayload(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

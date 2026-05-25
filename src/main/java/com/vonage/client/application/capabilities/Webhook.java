@@ -27,8 +27,11 @@ import java.util.stream.Collectors;
  * Represents the "webhooks" field used in Application capabilities.
  */
 public class Webhook extends JsonableBaseObject {
+
     private String address;
+
     private HttpMethod method;
+
     private Integer connectionTimeout, socketTimeout;
 
     private Webhook(Builder builder) {
@@ -41,17 +44,13 @@ public class Webhook extends JsonableBaseObject {
         if ((connectionTimeout = builder.connectionTimeout) != null) {
             int min = 300, max = 1000;
             if (connectionTimeout < min || connectionTimeout > max) {
-                throw new IllegalArgumentException(
-                        "Connection timeout must be between "+min+" and "+max+" milliseconds."
-                );
+                throw new IllegalArgumentException("Connection timeout must be between " + min + " and " + max + " milliseconds.");
             }
         }
         if ((socketTimeout = builder.socketTimeout) != null) {
             int min = 1000, max = 10000;
             if (socketTimeout < min || socketTimeout > max) {
-                throw new IllegalArgumentException(
-                        "Socket timeout must be between "+min+" and "+max+" milliseconds."
-                );
+                throw new IllegalArgumentException("Socket timeout must be between " + min + " and " + max + " milliseconds.");
             }
         }
     }
@@ -71,7 +70,7 @@ public class Webhook extends JsonableBaseObject {
      */
     @JsonProperty("address")
     public String getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +80,7 @@ public class Webhook extends JsonableBaseObject {
      */
     @JsonProperty("http_method")
     public HttpMethod getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +93,7 @@ public class Webhook extends JsonableBaseObject {
      */
     @JsonProperty("connection_timeout")
     public Integer getConnectionTimeout() {
-        return connectionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +106,7 @@ public class Webhook extends JsonableBaseObject {
      */
     @JsonProperty("socket_timeout")
     public Integer getSocketTimeout() {
-        return socketTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +116,7 @@ public class Webhook extends JsonableBaseObject {
      * @since 7.7.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,11 +125,15 @@ public class Webhook extends JsonableBaseObject {
      * @since 7.7.0
      */
     public static class Builder {
+
         private String address;
+
         private HttpMethod method;
+
         private Integer connectionTimeout, socketTimeout;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * (REQUIRED) The webhook's URL.
@@ -140,8 +143,7 @@ public class Webhook extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder address(String address) {
-            this.address = address;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -152,8 +154,7 @@ public class Webhook extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder method(HttpMethod method) {
-            this.method = method;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -166,8 +167,7 @@ public class Webhook extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder connectionTimeout(int connectionTimeout) {
-            this.connectionTimeout = connectionTimeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -180,8 +180,7 @@ public class Webhook extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder socketTimeout(int socketTimeout) {
-            this.socketTimeout = socketTimeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -190,7 +189,7 @@ public class Webhook extends JsonableBaseObject {
          * @return A new Webhook instance with this builder's properties.
          */
         public Webhook build() {
-            return new Webhook(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -198,6 +197,7 @@ public class Webhook extends JsonableBaseObject {
      * Represents the webhook URL type.
      */
     public enum Type {
+
         ANSWER("answer_url"),
         FALLBACK_ANSWER("fallback_answer_url"),
         EVENT("event_url"),
@@ -207,10 +207,7 @@ public class Webhook extends JsonableBaseObject {
 
         private final String name;
 
-        private static final Map<String, Type> TYPE_INDEX =
-            Arrays.stream(Type.values()).collect(Collectors.toMap(
-                    Type::getName, Function.identity()
-            ));
+        private static final Map<String, Type> TYPE_INDEX = Arrays.stream(Type.values()).collect(Collectors.toMap(Type::getName, Function.identity()));
 
         Type(String name) {
             this.name = name;
@@ -218,12 +215,12 @@ public class Webhook extends JsonableBaseObject {
 
         @JsonValue
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @JsonCreator
         public static Type fromName(String name) {
-            return TYPE_INDEX.getOrDefault(name.toLowerCase(), UNKNOWN);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

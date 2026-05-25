@@ -27,192 +27,196 @@ import java.util.Collection;
  * Represents a Conversation (request and response).
  */
 public class Conversation extends BaseConversationWithState {
-	private Integer sequenceNumber;
-	private ConversationProperties properties;
-	private Collection<? extends Channel> numbers;
-	private Callback callback;
 
-	protected Conversation() {
-	}
+    private Integer sequenceNumber;
 
-	Conversation(Builder builder) {
-		if ((name = builder.name) != null && (name.length() > 100 || name.trim().isEmpty())) {
-			throw new IllegalArgumentException("Name must be between 1 and 100 characters.");
-		}
-		if ((displayName = builder.displayName) != null && (displayName.length() > 50 || displayName.trim().isEmpty())) {
-			throw new IllegalArgumentException("Display name must be between 1 and 50 characters.");
-		}
-		imageUrl = builder.imageUrl;
-		properties = builder.properties;
-		callback = builder.callback;
-		if ((numbers = builder.numbers) != null) {
-			numbers.forEach(Channel::setTypeField);
-		}
-	}
+    private ConversationProperties properties;
 
-	/**
-	 * The last Event ID in this conversation. This ID can be used to retrieve a specific event.
-	 *
-	 * @return The last event ID as an integer, or {@code null} if unknown.
-	 */
-	@JsonProperty("sequence_number")
-	public Integer getSequenceNumber() {
-		return sequenceNumber;
-	}
+    private Collection<? extends Channel> numbers;
 
-	/**
-	 * Properties for this conversation.
-	 *
-	 * @return The conversation properties object, or {@code null} if not applicable.
-	 */
-	@JsonProperty("properties")
-	public ConversationProperties getProperties() {
-		return properties;
-	}
+    private Callback callback;
 
-	/**
-	 * Channels containing the contact numbers for this conversation.
-	 * Currently, only {@link Pstn} (Phone) type is supported.
-	 *
-	 * @return The channels associated with this conversation, or {@code null} if unspecified.
-	 */
-	@JsonProperty("numbers")
-	public Collection<? extends Channel> getNumbers() {
-		return numbers;
-	}
+    protected Conversation() {
+    }
 
-	/**
-	 * Specifies callback parameters for webhooks.
-	 *
-	 * @return The callback properties, or {@code null} if unspecified.
-	 */
-	@JsonProperty("callback")
-	public Callback getCallback() {
-		return callback;
-	}
+    Conversation(Builder builder) {
+        if ((name = builder.name) != null && (name.length() > 100 || name.trim().isEmpty())) {
+            throw new IllegalArgumentException("Name must be between 1 and 100 characters.");
+        }
+        if ((displayName = builder.displayName) != null && (displayName.length() > 50 || displayName.trim().isEmpty())) {
+            throw new IllegalArgumentException("Display name must be between 1 and 50 characters.");
+        }
+        imageUrl = builder.imageUrl;
+        properties = builder.properties;
+        callback = builder.callback;
+        if ((numbers = builder.numbers) != null) {
+            numbers.forEach(Channel::setTypeField);
+        }
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * The last Event ID in this conversation. This ID can be used to retrieve a specific event.
+     *
+     * @return The last event ID as an integer, or {@code null} if unknown.
+     */
+    @JsonProperty("sequence_number")
+    public Integer getSequenceNumber() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder for creating or updating a Conversation. All fields are optional.
-	 */
-	public static class Builder {
-		private String name, displayName;
-		private URI imageUrl;
-		private ConversationProperties properties;
-		private Collection<? extends Channel> numbers;
-		private Callback callback;
-	
-		Builder() {}
+    /**
+     * Properties for this conversation.
+     *
+     * @return The conversation properties object, or {@code null} if not applicable.
+     */
+    @JsonProperty("properties")
+    public ConversationProperties getProperties() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Internal conversation name. Must be unique.
-		 *
-		 * @param name The conversation name.
-		 *
-		 * @return This builder.
-		 */
-		public Builder name(String name) {
-			this.name = name;
-			return this;
-		}
+    /**
+     * Channels containing the contact numbers for this conversation.
+     * Currently, only {@link Pstn} (Phone) type is supported.
+     *
+     * @return The channels associated with this conversation, or {@code null} if unspecified.
+     */
+    @JsonProperty("numbers")
+    public Collection<? extends Channel> getNumbers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * The public facing name of the conversation.
-		 *
-		 * @param displayName The display name.
-		 *
-		 * @return This builder.
-		 */
-		public Builder displayName(String displayName) {
-			this.displayName = displayName;
-			return this;
-		}
+    /**
+     * Specifies callback parameters for webhooks.
+     *
+     * @return The callback properties, or {@code null} if unspecified.
+     */
+    @JsonProperty("callback")
+    public Callback getCallback() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * An image URL that you associate with the conversation.
-		 *
-		 * @param imageUrl The image URL as a string.
-		 *
-		 * @return This builder.
-		 */
-		public Builder imageUrl(String imageUrl) {
-			this.imageUrl = URI.create(imageUrl);
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Properties for this conversation.
-		 *
-		 * @param properties The conversation properties object.
-		 *
-		 * @return This builder.
-		 */
-		public Builder properties(ConversationProperties properties) {
-			this.properties = properties;
-			return this;
-		}
+    /**
+     * Builder for creating or updating a Conversation. All fields are optional.
+     */
+    public static class Builder {
 
-		/**
-		 * Sets the PSTN numbers for this conversation.
-		 *
-		 * @param phoneNumber The telephone or mobile number(s) for this conversation in E.164 format.
-		 *
-		 * @return This builder.
-		 */
-		public Builder phone(String... phoneNumber) {
-			return numbers(Arrays.stream(phoneNumber).map(Pstn::new).toArray(Channel[]::new));
-		}
+        private String name, displayName;
 
-		/**
-		 * Channels containing the contact numbers for this conversation.
-		 *
-		 * @param numbers The channels associated with this conversation.
-		 *
-		 * @return This builder.
-		 */
-		Builder numbers(Channel... numbers) {
-			return numbers(Arrays.asList(numbers));
-		}
+        private URI imageUrl;
 
-		/**
-		 * Channels containing the contact numbers for this conversation.
-		 *
-		 * @param numbers The channels associated with this conversation.
-		 *
-		 * @return This builder.
-		 */
-		Builder numbers(Collection<? extends Channel> numbers) {
-			this.numbers = new ArrayList<>(numbers);
-			return this;
-		}
+        private ConversationProperties properties;
 
-		/**
-		 * Specifies callback parameters for webhooks.
-		 *
-		 * @param callback The callback properties, or {@code null} if unspecified.
-		 *
-		 * @return This builder.
-		 */
-		public Builder callback(Callback callback) {
-			this.callback = callback;
-			return this;
-		}
+        private Collection<? extends Channel> numbers;
 
-		/**
-		 * Builds the {@linkplain Conversation}.
-		 *
-		 * @return An instance of Conversation, populated with all fields from this builder.
-		 */
-		public Conversation build() {
-			return new Conversation(this);
-		}
-	}
+        private Callback callback;
+
+        Builder() {
+        }
+
+        /**
+         * Internal conversation name. Must be unique.
+         *
+         * @param name The conversation name.
+         *
+         * @return This builder.
+         */
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * The public facing name of the conversation.
+         *
+         * @param displayName The display name.
+         *
+         * @return This builder.
+         */
+        public Builder displayName(String displayName) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * An image URL that you associate with the conversation.
+         *
+         * @param imageUrl The image URL as a string.
+         *
+         * @return This builder.
+         */
+        public Builder imageUrl(String imageUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Properties for this conversation.
+         *
+         * @param properties The conversation properties object.
+         *
+         * @return This builder.
+         */
+        public Builder properties(ConversationProperties properties) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Sets the PSTN numbers for this conversation.
+         *
+         * @param phoneNumber The telephone or mobile number(s) for this conversation in E.164 format.
+         *
+         * @return This builder.
+         */
+        public Builder phone(String... phoneNumber) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Channels containing the contact numbers for this conversation.
+         *
+         * @param numbers The channels associated with this conversation.
+         *
+         * @return This builder.
+         */
+        Builder numbers(Channel... numbers) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Channels containing the contact numbers for this conversation.
+         *
+         * @param numbers The channels associated with this conversation.
+         *
+         * @return This builder.
+         */
+        Builder numbers(Collection<? extends Channel> numbers) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Specifies callback parameters for webhooks.
+         *
+         * @param callback The callback properties, or {@code null} if unspecified.
+         *
+         * @return This builder.
+         */
+        public Builder callback(Callback callback) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain Conversation}.
+         *
+         * @return An instance of Conversation, populated with all fields from this builder.
+         */
+        public Conversation build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

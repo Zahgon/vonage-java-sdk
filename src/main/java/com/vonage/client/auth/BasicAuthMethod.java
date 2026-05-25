@@ -28,17 +28,16 @@ public abstract class BasicAuthMethod extends AbstractAuthMethod implements Head
 
     @Override
     public final String getHeaderValue() {
-        return "Basic " + getBasicToken();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof BasicAuthMethod && super.equals(obj) &&
-                ((BasicAuthMethod) obj).getBasicToken().equals(this.getBasicToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), getBasicToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

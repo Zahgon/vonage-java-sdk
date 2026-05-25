@@ -21,8 +21,11 @@ import com.vonage.client.Jsonable;
  * Represents a request to the Redact API.
  */
 class RedactRequest implements Jsonable {
+
     private final String id;
+
     private final Product product;
+
     private Type type;
 
     /**
@@ -37,18 +40,18 @@ class RedactRequest implements Jsonable {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Product getProduct() {
-        return product;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(Type type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

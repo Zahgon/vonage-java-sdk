@@ -25,6 +25,7 @@ import java.util.*;
  * allow for simple selection of an appropriate AuthMethod for a particular REST endpoint.
  */
 public class AuthCollection {
+
     private final SortedSet<AuthMethod> authList;
 
     /**
@@ -44,10 +45,8 @@ public class AuthCollection {
 
     public AuthCollection(UUID applicationId, byte[] privateKeyContents, String key, String secret, HashType hashType, String signature) {
         this();
-
         if (key != null && secret == null && signature == null) {
-            throw new IllegalStateException(
-                    "You must provide an API secret or signature secret in addition to your API key.");
+            throw new IllegalStateException("You must provide an API secret or signature secret in addition to your API key.");
         }
         if (secret != null && key == null) {
             throw new IllegalStateException("You must provide an API key in addition to your API secret.");
@@ -61,7 +60,6 @@ public class AuthCollection {
         if (applicationId != null && privateKeyContents == null) {
             throw new IllegalStateException("You must provide a private key in addition to your application id.");
         }
-
         authList.add(new NoAuthMethod());
         if (key != null && secret != null) {
             authList.add(new ApiKeyHeaderAuthMethod(key, secret));
@@ -83,8 +81,7 @@ public class AuthCollection {
      * @param auth AuthMethod method to be added to this collection.
      */
     public void add(AuthMethod auth) {
-        authList.remove(auth);
-        authList.add(auth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,12 +96,7 @@ public class AuthCollection {
      */
     @SuppressWarnings("unchecked")
     public <T extends AuthMethod> T getAuth(Class<T> type) throws VonageUnacceptableAuthException {
-        for (AuthMethod availableAuthMethod : authList) {
-            if (type.isInstance(availableAuthMethod)) {
-                return (T) availableAuthMethod;
-            }
-        }
-        throw new VonageUnacceptableAuthException(authList, Collections.singletonList(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,14 +109,7 @@ public class AuthCollection {
      * @throws VonageUnacceptableAuthException if no appropriate AuthMethod is held by this AuthCollection.
      */
     public AuthMethod getAcceptableAuthMethod(Set<Class<? extends AuthMethod>> acceptableAuthMethodClasses) throws VonageUnacceptableAuthException {
-        for (AuthMethod availableAuthMethod : authList) {
-            for (Class<? extends AuthMethod> acceptable : acceptableAuthMethodClasses) {
-                if (acceptable.isAssignableFrom(availableAuthMethod.getClass())) {
-                    return availableAuthMethod;
-                }
-            }
-        }
-        throw new VonageUnacceptableAuthException(authList, acceptableAuthMethodClasses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,6 +122,6 @@ public class AuthCollection {
      * @since 7.3.0
      */
     public boolean hasAuthMethod(Class<? extends AuthMethod> authMethod) {
-        return authList.stream().map(AuthMethod::getClass).anyMatch(authMethod::equals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

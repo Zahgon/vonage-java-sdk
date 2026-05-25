@@ -20,39 +20,41 @@ import com.vonage.client.JsonableBaseObject;
 import java.util.UUID;
 
 public class VideoStream extends JsonableBaseObject {
-	private UUID streamId;
-	private Boolean hasAudio, hasVideo;
 
-	protected VideoStream() {}
+    private UUID streamId;
 
+    private Boolean hasAudio, hasVideo;
 
-	/**
-	 * Gets the ID of the archive stream.
-	 *
-	 * @return The Stream ID.
-	 */
-	@JsonProperty("streamId")
-	public UUID getStreamId() {
-		return streamId;
-	}
+    protected VideoStream() {
+    }
 
-	/**
-	 * Whether the recording has audio.
-	 *
-	 * @return {@code true} if the recording has sound.
-	 */
-	@JsonProperty("hasAudio")
-	public Boolean hasAudio() {
-		return hasAudio;
-	}
+    /**
+     * Gets the ID of the archive stream.
+     *
+     * @return The Stream ID.
+     */
+    @JsonProperty("streamId")
+    public UUID getStreamId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Whether the recording has video.
-	 *
-	 * @return {@code true} if the recording has video.
-	 */
-	@JsonProperty("hasVideo")
-	public Boolean hasVideo() {
-		return hasVideo;
-	}
+    /**
+     * Whether the recording has audio.
+     *
+     * @return {@code true} if the recording has sound.
+     */
+    @JsonProperty("hasAudio")
+    public Boolean hasAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Whether the recording has video.
+     *
+     * @return {@code true} if the recording has video.
+     */
+    @JsonProperty("hasVideo")
+    public Boolean hasVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

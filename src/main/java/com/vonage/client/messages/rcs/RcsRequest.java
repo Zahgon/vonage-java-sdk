@@ -26,78 +26,80 @@ import com.vonage.client.common.MessageType;
  * @since 8.11.0
  */
 public abstract class RcsRequest extends MessageRequest {
-	protected Rcs rcs;
-	protected Boolean trustedRecipient;
 
-	protected RcsRequest(Builder<?, ?> builder, MessageType messageType) {
-		super(builder, Channel.RCS, messageType);
-		this.rcs = builder.rcs;
-		this.trustedRecipient = builder.trustedRecipient;
-		int min = 20, max = 259200;
-		if (ttl != null && (ttl < min || ttl > max)) {
-			throw new IllegalArgumentException("TTL must be between "+min+" and "+max+" seconds.");
-		}
-	}
+    protected Rcs rcs;
 
-	@JsonProperty("ttl")
-	public Integer getTtl() {
-		return ttl;
-	}
+    protected Boolean trustedRecipient;
 
-	@JsonProperty("trusted_recipient")
-	public Boolean getTrustedRecipient() {
-		return trustedRecipient;
-	}
+    protected RcsRequest(Builder<?, ?> builder, MessageType messageType) {
+        super(builder, Channel.RCS, messageType);
+        this.rcs = builder.rcs;
+        this.trustedRecipient = builder.trustedRecipient;
+        int min = 20, max = 259200;
+        if (ttl != null && (ttl < min || ttl > max)) {
+            throw new IllegalArgumentException("TTL must be between " + min + " and " + max + " seconds.");
+        }
+    }
 
-	@JsonProperty("rcs")
-	public Rcs getRcs() {
-		return rcs;
-	}
+    @JsonProperty("ttl")
+    public Integer getTtl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<M extends RcsRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
-		protected Rcs rcs;
-		protected Boolean trustedRecipient;
+    @JsonProperty("trusted_recipient")
+    public Boolean getTrustedRecipient() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets RCS-specific parameters.
-		 *
-		 * @param rcs The RCS options object.
-		 * @return This builder.
-		 *
-		 * @since 9.5.0
-		 */
-		public B rcs(Rcs rcs) {
-			this.rcs = rcs;
-			return (B) this;
-		}
+    @JsonProperty("rcs")
+    public Rcs getRcs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Indicates if the recipient is trusted.
-		 *
-		 * @param trustedRecipient Whether the recipient is trusted (true or false).
-		 * @return This builder.
-		 *
-		 * @since 9.8.0
-		 */
-		public B trustedRecipient(Boolean trustedRecipient) {
-			this.trustedRecipient = trustedRecipient;
-			return (B) this;
-		}
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<M extends RcsRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the time-to-live for the RCS message.
-		 *
-		 * @param ttl The duration in seconds the delivery of a message will be attempted,
-		 *            between 300 and 2592000 seconds.
-		 * @return This builder.
-		 */
-		@Override
-		public B ttl(int ttl) {
-			return super.ttl(ttl);
-		}
-	}
+        protected Rcs rcs;
+
+        protected Boolean trustedRecipient;
+
+        /**
+         * (OPTIONAL)
+         * Sets RCS-specific parameters.
+         *
+         * @param rcs The RCS options object.
+         * @return This builder.
+         *
+         * @since 9.5.0
+         */
+        public B rcs(Rcs rcs) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Indicates if the recipient is trusted.
+         *
+         * @param trustedRecipient Whether the recipient is trusted (true or false).
+         * @return This builder.
+         *
+         * @since 9.8.0
+         */
+        public B trustedRecipient(Boolean trustedRecipient) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the time-to-live for the RCS message.
+         *
+         * @param ttl The duration in seconds the delivery of a message will be attempted,
+         *            between 300 and 2592000 seconds.
+         * @return This builder.
+         */
+        @Override
+        public B ttl(int ttl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

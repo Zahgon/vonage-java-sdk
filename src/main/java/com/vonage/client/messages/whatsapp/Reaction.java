@@ -27,77 +27,79 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.11.0
  */
 public final class Reaction extends JsonableBaseObject {
-	private final Action action;
-	private final String emoji;
 
-	/**
-	 * Unreact to a message.
-	 */
-	public Reaction() {
-		action = Action.UNREACT;
-		emoji = null;
-	}
+    private final Action action;
 
-	/**
-	 * Create a new reaction to a message.
-	 *
-	 * @param emoji The reaction emoji to use.
-	 */
-	public Reaction(String emoji) {
-		action = Action.REACT;
-		this.emoji = emoji;
-	}
+    private final String emoji;
 
-	/**
-	 * The action to take. If {@link Action#REACT}, then an emoji must be set.
-	 *
-	 * @return The action taken as an enum.
-	 */
-	@JsonProperty("action")
-	public Action getAction() {
-		return action;
-	}
+    /**
+     * Unreact to a message.
+     */
+    public Reaction() {
+        action = Action.UNREACT;
+        emoji = null;
+    }
 
-	/**
-	 * The emoji used as a reaction.
-	 *
-	 * @return The emoji as a string, or {@code null} if not applicable.
-	 */
-	@JsonProperty("emoji")
-	public String getEmoji() {
-		return emoji;
-	}
+    /**
+     * Create a new reaction to a message.
+     *
+     * @param emoji The reaction emoji to use.
+     */
+    public Reaction(String emoji) {
+        action = Action.REACT;
+        this.emoji = emoji;
+    }
 
-	/**
-	 * Represents the action to be taken.
-	 */
-	public enum Action {
-		/**
-		 * React to a message.
-		 */
-		REACT,
+    /**
+     * The action to take. If {@link Action#REACT}, then an emoji must be set.
+     *
+     * @return The action taken as an enum.
+     */
+    @JsonProperty("action")
+    public Action getAction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Remove a reaction to a message.
-		 */
-		UNREACT;
+    /**
+     * The emoji used as a reaction.
+     *
+     * @return The emoji as a string, or {@code null} if not applicable.
+     */
+    @JsonProperty("emoji")
+    public String getEmoji() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@JsonValue
-		@Override
-		public String toString() {
-			return name().toLowerCase();
-		}
+    /**
+     * Represents the action to be taken.
+     */
+    public enum Action {
 
-		/**
-		 * Convert a string value to an Action enum.
-		 *
-		 * @param value The string value to convert.
-		 *
-		 * @return The action as an enum, or {@code null} if invalid.
-		 */
-		@JsonCreator
-		public static Action fromString(String value) {
-			return Jsonable.fromString(value, Action.class);
-		}
-	}
+        /**
+         * React to a message.
+         */
+        REACT,
+        /**
+         * Remove a reaction to a message.
+         */
+        UNREACT;
+
+        @JsonValue
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Convert a string value to an Action enum.
+         *
+         * @param value The string value to convert.
+         *
+         * @return The action as an enum, or {@code null} if invalid.
+         */
+        @JsonCreator
+        public static Action fromString(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -23,84 +23,81 @@ import java.util.Objects;
  * Base class for number and balance / credit transfers.
  */
 class AbstractTransfer extends JsonableBaseObject {
-	private String from, to, primaryAccountId;
 
-	protected AbstractTransfer() {
-	}
+    private String from, to, primaryAccountId;
 
-	protected AbstractTransfer(Builder<?, ?> builder) {
-		from = validateAccountKey(builder.from, "From account");
-		to = validateAccountKey(builder.to, "To account");
-	}
+    protected AbstractTransfer() {
+    }
 
-	static String validateAccountKey(String key, String name) {
-		String message = name + " API key is required.";
-		if (Objects.requireNonNull(key, message).trim().isEmpty() || key.length() != 8) {
-			throw new IllegalArgumentException("Invalid '"+name+"' API key.");
-		}
-		return key;
-	}
+    protected AbstractTransfer(Builder<?, ?> builder) {
+        from = validateAccountKey(builder.from, "From account");
+        to = validateAccountKey(builder.to, "To account");
+    }
 
-	/**
-	 * Primary account ID for this transaction.
-	 *
-	 * @return The primary account API key, or {@code null} if unknown.
-	 */
-	@JsonProperty("masterAccountId")
-	public String getPrimaryAccountId() {
-		return primaryAccountId;
-	}
+    static String validateAccountKey(String key, String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Account to transfer from.
-	 * 
-	 * @return The transferer account ID.
-	 */
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    /**
+     * Primary account ID for this transaction.
+     *
+     * @return The primary account API key, or {@code null} if unknown.
+     */
+    @JsonProperty("masterAccountId")
+    public String getPrimaryAccountId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Account to transfer to.
-	 * 
-	 * @return The transferee account ID.
-	 */
-	@JsonProperty("to")
-	public String getTo() {
-		return to;
-	}
+    /**
+     * Account to transfer from.
+     *
+     * @return The transferer account ID.
+     */
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<T extends AbstractTransfer, B extends Builder<? extends T, ? extends B>> {
-		private String from, to;
-	
-		Builder() {}
+    /**
+     * Account to transfer to.
+     *
+     * @return The transferee account ID.
+     */
+    @JsonProperty("to")
+    public String getTo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Account to transfer from.
-		 *
-		 * @param from The transferer account ID.
-		 *
-		 * @return This builder.
-		 */
-		public B from(String from) {
-			this.from = from;
-			return (B) this;
-		}
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<T extends AbstractTransfer, B extends Builder<? extends T, ? extends B>> {
 
-		/**
-		 * (REQUIRED) Account to transfer to.
-		 *
-		 * @param to The transferee account ID.
-		 *
-		 * @return This builder.
-		 */
-		public B to(String to) {
-			this.to = to;
-			return (B) this;
-		}
+        private String from, to;
 
-		public abstract T build();
-	}
+        Builder() {
+        }
+
+        /**
+         * Account to transfer from.
+         *
+         * @param from The transferer account ID.
+         *
+         * @return This builder.
+         */
+        public B from(String from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED) Account to transfer to.
+         *
+         * @param to The transferee account ID.
+         *
+         * @return This builder.
+         */
+        public B to(String to) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public abstract T build();
+    }
 }

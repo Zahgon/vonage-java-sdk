@@ -25,8 +25,11 @@ import java.util.Map;
  * @since 5.5.0
  */
 public abstract class BaseRequest extends AbstractQueryParamsRequest {
+
     private final String number, country;
+
     private final Integer length, pinExpiry, nextEventWait;
+
     private final Locale locale;
 
     protected BaseRequest(String number, Integer length, Locale locale, String country, Integer pinExpiry, Integer nextEventWait) {
@@ -37,10 +40,10 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
             throw new IllegalArgumentException("code_length must be 4 or 6.");
         }
         if ((this.pinExpiry = pinExpiry) != null && (pinExpiry < 60 || pinExpiry > 3600)) {
-            throw new IllegalArgumentException("pin_expiry '"+pinExpiry+"' is out of bounds.");
+            throw new IllegalArgumentException("pin_expiry '" + pinExpiry + "' is out of bounds.");
         }
         if ((this.nextEventWait = nextEventWait) != null && (nextEventWait < 60 || nextEventWait > 900)) {
-            throw new IllegalArgumentException("next_event_wait '"+nextEventWait+"' is out of bounds.");
+            throw new IllegalArgumentException("next_event_wait '" + nextEventWait + "' is out of bounds.");
         }
     }
 
@@ -49,7 +52,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * <a href="https://en.wikipedia.org/wiki/E.164">E.164</a> format.
      */
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +60,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * constructors. {@code -1} indicates the default length will be used.
      */
     public Integer getLength() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +68,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * from the country code included in {@code number}
      */
     public Locale getLocale() {
-        return locale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,10 +78,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * from the country code included in {@code number}
      */
     public String getDashedLocale() {
-        if (locale != null) {
-           return locale.toLanguageTag().toLowerCase();
-        }
-        else return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +87,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * @return a String containing a 2-character country code
      */
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +98,7 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * @return An Integer between {@code 60} and {@code 3600}, or {@code null}.
      */
     public Integer getPinExpiry() {
-        return pinExpiry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,28 +107,16 @@ public abstract class BaseRequest extends AbstractQueryParamsRequest {
      * @return An Integer between {@code 60} and {@code 900}, or {@code null}.
      */
     public Integer getNextEventWait() {
-        return nextEventWait;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return  "number='" + number + '\'' +
-                ", length=" + length +
-                ", locale=" + locale +
-                ", country='" + country + '\'' +
-                ", pinExpiry=" + pinExpiry +
-                ", nextEventWait=" + nextEventWait;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("number", number);
-        conditionalAdd("code_length", length);
-        conditionalAdd("lg", getDashedLocale());
-        conditionalAdd("country", country);
-        conditionalAdd("pin_expiry", pinExpiry);
-        conditionalAdd("next_event_wait", nextEventWait);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

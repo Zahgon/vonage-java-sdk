@@ -24,13 +24,16 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.2.0
  */
 public class SpeechTranscript extends JsonableBaseObject {
+
     private String text;
+
     private Double confidence;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    SpeechTranscript() {}
+    SpeechTranscript() {
+    }
 
     /**
      * Transcript text representing the words that the user spoke.
@@ -39,7 +42,7 @@ public class SpeechTranscript extends JsonableBaseObject {
      */
     @JsonProperty("text")
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,6 +53,6 @@ public class SpeechTranscript extends JsonableBaseObject {
      */
     @JsonProperty("confidence")
     public Double getConfidence() {
-        return confidence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

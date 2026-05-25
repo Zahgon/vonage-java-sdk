@@ -28,166 +28,170 @@ import com.vonage.client.JsonableBaseObject;
  */
 public class AdvancedMachineDetection extends JsonableBaseObject {
 
-	/**
-	 * Represents the beep detection mode.
-	 */
-	public enum Mode {
-		/**
-		 * Detect machine and send a status human / machine webhook.
-		 */
-		DETECT,
+    /**
+     * Represents the beep detection mode.
+     */
+    public enum Mode {
 
-		/**
-		 * Detect machine and send back a status human / machine webhook, but also when machine is detected, attempt
-		 * to detect voice mail beep and send back another status machine webhook with {@code sub_state: beep_start}.
-		 */
-		DETECT_BEEP,
+        /**
+         * Detect machine and send a status human / machine webhook.
+         */
+        DETECT,
+        /**
+         * Detect machine and send back a status human / machine webhook, but also when machine is detected, attempt
+         * to detect voice mail beep and send back another status machine webhook with {@code sub_state: beep_start}.
+         */
+        DETECT_BEEP,
+        /**
+         * Asynchronously start processing NCCO actions during the detection phase.
+         *
+         * @since 8.2.0
+         */
+        @JsonEnumDefaultValue
+        DEFAULT;
 
-		/**
-		 * Asynchronously start processing NCCO actions during the detection phase.
-		 *
-		 * @since 8.2.0
-		 */
-		@JsonEnumDefaultValue DEFAULT;
+        /**
+         * Convert a string value to a Mode enum.
+         *
+         * @param value The string value to convert.
+         *
+         * @return The mode as an enum, or {@code null} if invalid.
+         */
+        @JsonCreator
+        public static Mode fromString(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Convert a string value to a Mode enum.
-		 *
-		 * @param value The string value to convert.
-		 *
-		 * @return The mode as an enum, or {@code null} if invalid.
-		 */
-		@JsonCreator
-		public static Mode fromString(String value) {
-			return Jsonable.fromString(value, Mode.class);
-		}
+        @JsonValue
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		@JsonValue
-		@Override
-		public String toString() {
-			return name().toLowerCase();
-		}
-	}
+    private MachineDetection behavior;
 
-	private MachineDetection behavior;
-	private Mode mode;
-	private Integer beepTimeout;
+    private Mode mode;
 
-	/**
-	 * Constructor used reflectively by Jackson for instantiation.
-	 */
-	AdvancedMachineDetection() {}
+    private Integer beepTimeout;
 
-	AdvancedMachineDetection(Builder builder) {
-		behavior = builder.behavior;
-		mode = builder.mode;
-		if ((beepTimeout = builder.beepTimeout) != null && (beepTimeout < 45 || beepTimeout > 120)) {
-			throw new IllegalArgumentException("Beep timeout must be between 45 and 120 seconds.");
-		}
-	}
+    /**
+     * Constructor used reflectively by Jackson for instantiation.
+     */
+    AdvancedMachineDetection() {
+    }
 
-	/**
-	 * Defines how the system responds when a machine is detected.
-	 * When {@link MachineDetection#HANGUP} is used, the call will be terminated if a machine is detected.
-	 * When {@link MachineDetection#CONTINUE} is used, the call will continue even if a machine is detected.
-	 *
-	 * @return The machine detection behaviour as an enum.
-	 */
-	@JsonProperty("behavior")
-	public MachineDetection getBehavior() {
-		return behavior;
-	}
+    AdvancedMachineDetection(Builder builder) {
+        behavior = builder.behavior;
+        mode = builder.mode;
+        if ((beepTimeout = builder.beepTimeout) != null && (beepTimeout < 45 || beepTimeout > 120)) {
+            throw new IllegalArgumentException("Beep timeout must be between 45 and 120 seconds.");
+        }
+    }
 
-	/**
-	 * Detect if machine answered and sends a human or machine status in the webhook payload. When set to
-	 * {@link Mode#DETECT_BEEP}, the system also attempts to detect voice mail beep and sends an additional
-	 * parameter {@code sub_state} in the webhook with the value {@code beep_start}.
-	 *
-	 * @return The machine detection mode.
-	 */
-	@JsonProperty("mode")
-	public Mode getMode() {
-		return mode;
-	}
+    /**
+     * Defines how the system responds when a machine is detected.
+     * When {@link MachineDetection#HANGUP} is used, the call will be terminated if a machine is detected.
+     * When {@link MachineDetection#CONTINUE} is used, the call will continue even if a machine is detected.
+     *
+     * @return The machine detection behaviour as an enum.
+     */
+    @JsonProperty("behavior")
+    public MachineDetection getBehavior() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Maximum time in seconds Vonage should wait for a machine beep to be detected. A machine event with
-	 * {@code sub_state} set to {@code beep_timeout} will be sent if the timeout is exceeded.
-	 *
-	 * @return The maximum wait time in seconds for machine detection, or {@code null} if unset.
-	 */
-	@JsonProperty("beep_timeout")
-	public Integer getBeepTimeout() {
-		return beepTimeout;
-	}
+    /**
+     * Detect if machine answered and sends a human or machine status in the webhook payload. When set to
+     * {@link Mode#DETECT_BEEP}, the system also attempts to detect voice mail beep and sends an additional
+     * parameter {@code sub_state} in the webhook with the value {@code beep_start}.
+     *
+     * @return The machine detection mode.
+     */
+    @JsonProperty("mode")
+    public Mode getMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * Maximum time in seconds Vonage should wait for a machine beep to be detected. A machine event with
+     * {@code sub_state} set to {@code beep_timeout} will be sent if the timeout is exceeded.
+     *
+     * @return The maximum wait time in seconds for machine detection, or {@code null} if unset.
+     */
+    @JsonProperty("beep_timeout")
+    public Integer getBeepTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Builder for specifying the Advanced Machine Detection properties.
-	 */
-	public static class Builder {
-		private MachineDetection behavior;
-		private Mode mode;
-		private Integer beepTimeout;
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    /**
+     * Builder for specifying the Advanced Machine Detection properties.
+     */
+    public static class Builder {
 
-		/**
-		 * Define how the system responds when a machine is detected.
-		 * When {@link MachineDetection#HANGUP} is used, the call will be terminated if a machine is detected.
-		 * When {@link MachineDetection#CONTINUE} is used, the call will continue even if a machine is detected.
-		 *
-		 * @param behavior The machine detection behaviour as an enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder behavior(MachineDetection behavior) {
-			this.behavior = behavior;
-			return this;
-		}
+        private MachineDetection behavior;
 
-		/**
-		 * Detect if machine answered and sends a human or machine status in the webhook payload. When set to
-		 * {@link Mode#DETECT_BEEP}, the system also attempts to detect voice mail beep and sends an additional
-		 * parameter {@code sub_state} in the webhook with the value {@code beep_start}.
-		 *
-		 * @param mode The machine detection mode enum.
-		 *
-		 * @return This builder.
-		 */
-		public Builder mode(Mode mode) {
-			this.mode = mode;
-			return this;
-		}
+        private Mode mode;
 
-		/**
-		 * Maximum time in seconds Vonage should wait for a machine beep to be detected. A machine event with
-		 * {@code sub_state} set to {@code beep_timeout} will be sent if the timeout is exceeded.
-		 *
-		 * @param beepTimeout The beep timeout in seconds as an integer.
-		 *
-		 * @return This builder.
-		 */
-		public Builder beepTimeout(int beepTimeout) {
-			this.beepTimeout = beepTimeout;
-			return this;
-		}
+        private Integer beepTimeout;
 
-		/**
-		 * Constructs the AdvancedMachineDetection object.
-		 *
-		 * @return A new AdvancedMachineDetection instance with this builder's properties.
-		 */
-		public AdvancedMachineDetection build() {
-			return new AdvancedMachineDetection(this);
-		}
-	}
+        Builder() {
+        }
+
+        /**
+         * Define how the system responds when a machine is detected.
+         * When {@link MachineDetection#HANGUP} is used, the call will be terminated if a machine is detected.
+         * When {@link MachineDetection#CONTINUE} is used, the call will continue even if a machine is detected.
+         *
+         * @param behavior The machine detection behaviour as an enum.
+         *
+         * @return This builder.
+         */
+        public Builder behavior(MachineDetection behavior) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Detect if machine answered and sends a human or machine status in the webhook payload. When set to
+         * {@link Mode#DETECT_BEEP}, the system also attempts to detect voice mail beep and sends an additional
+         * parameter {@code sub_state} in the webhook with the value {@code beep_start}.
+         *
+         * @param mode The machine detection mode enum.
+         *
+         * @return This builder.
+         */
+        public Builder mode(Mode mode) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Maximum time in seconds Vonage should wait for a machine beep to be detected. A machine event with
+         * {@code sub_state} set to {@code beep_timeout} will be sent if the timeout is exceeded.
+         *
+         * @param beepTimeout The beep timeout in seconds as an integer.
+         *
+         * @return This builder.
+         */
+        public Builder beepTimeout(int beepTimeout) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Constructs the AdvancedMachineDetection object.
+         *
+         * @return A new AdvancedMachineDetection instance with this builder's properties.
+         */
+        public AdvancedMachineDetection build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

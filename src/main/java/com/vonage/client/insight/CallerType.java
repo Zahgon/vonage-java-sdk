@@ -27,9 +27,9 @@ import com.vonage.client.Jsonable;
  * This parameter is only present if cnam had a value of {@code true} in the request.
  */
 public enum CallerType {
-    BUSINESS,
-    CONSUMER,
-    @JsonEnumDefaultValue UNKNOWN;
+
+    BUSINESS, CONSUMER, @JsonEnumDefaultValue
+    UNKNOWN;
 
     /**
      * Convert a string value to a CallerType enum.
@@ -40,11 +40,11 @@ public enum CallerType {
      */
     @JsonCreator
     public static CallerType fromString(String name) {
-        return Jsonable.fromString(name, CallerType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

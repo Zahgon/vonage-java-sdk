@@ -23,60 +23,63 @@ import java.net.URI;
  * Represents the main attributes of a conversation.
  */
 public class BaseConversation extends JsonableBaseObject {
-	String id, name, displayName;
-	URI imageUrl;
-	ConversationTimestamp timestamp;
 
-	protected BaseConversation() {
-	}
+    String id, name, displayName;
 
-	/**
-	 * Unique identifier for this conversation.
-	 * 
-	 * @return The conversation ID as a string.
-	 */
-	@JsonProperty("id")
-	public String getId() {
-		return id;
-	}
+    URI imageUrl;
 
-	/**
-	 * Internal conversation name. Must be unique.
-	 * 
-	 * @return The conversation name, or {@code null} if unespecified.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    ConversationTimestamp timestamp;
 
-	/**
-	 * The public facing name of the conversation.
-	 * 
-	 * @return The display name, or {@code null} if unespecified.
-	 */
-	@JsonProperty("display_name")
-	public String getDisplayName() {
-		return displayName;
-	}
+    protected BaseConversation() {
+    }
 
-	/**
-	 * An image URL that you associate with the conversation.
-	 * 
-	 * @return The image URL, or {@code null} if unspecified.
-	 */
-	@JsonProperty("image_url")
-	public URI getImageUrl() {
-		return imageUrl;
-	}
+    /**
+     * Unique identifier for this conversation.
+     *
+     * @return The conversation ID as a string.
+     */
+    @JsonProperty("id")
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Timestamps for this conversation.
-	 * 
-	 * @return The timestamps object, or {@code null} if unknown.
-	 */
-	@JsonProperty("timestamp")
-	public ConversationTimestamp getTimestamp() {
-		return timestamp;
-	}
+    /**
+     * Internal conversation name. Must be unique.
+     *
+     * @return The conversation name, or {@code null} if unespecified.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The public facing name of the conversation.
+     *
+     * @return The display name, or {@code null} if unespecified.
+     */
+    @JsonProperty("display_name")
+    public String getDisplayName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * An image URL that you associate with the conversation.
+     *
+     * @return The image URL, or {@code null} if unspecified.
+     */
+    @JsonProperty("image_url")
+    public URI getImageUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Timestamps for this conversation.
+     *
+     * @return The timestamps object, or {@code null} if unknown.
+     */
+    @JsonProperty("timestamp")
+    public ConversationTimestamp getTimestamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -26,15 +26,20 @@ import java.util.List;
  * @since 8.2.0
  */
 public class SpeechResults extends JsonableBaseObject {
+
     private SpeechTimeoutReason timeoutReason;
+
     private List<SpeechTranscript> results;
+
     private String error;
+
     private URI recordingUrl;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    SpeechResults() {}
+    SpeechResults() {
+    }
 
     /**
      * Speech recording URL. Included if the {@code saveAudio} flag is set to {@code true} in
@@ -48,7 +53,7 @@ public class SpeechResults extends JsonableBaseObject {
      */
     @JsonProperty("recording_url")
     public URI getRecordingUrl() {
-        return recordingUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +63,7 @@ public class SpeechResults extends JsonableBaseObject {
      */
     @JsonProperty("error")
     public String getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +74,7 @@ public class SpeechResults extends JsonableBaseObject {
      */
     @JsonProperty("timeout_reason")
     public SpeechTimeoutReason getTimeoutReason() {
-        return timeoutReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,6 +84,6 @@ public class SpeechResults extends JsonableBaseObject {
      */
     @JsonProperty("results")
     public List<SpeechTranscript> getResults() {
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

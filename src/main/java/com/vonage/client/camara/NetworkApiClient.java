@@ -24,7 +24,9 @@ import com.vonage.client.auth.camara.*;
  * @since 8.9.0
  */
 public abstract class NetworkApiClient {
+
     private final HttpWrapper httpWrapper;
+
     protected final NetworkAuthClient networkAuthClient;
 
     protected NetworkApiClient(HttpWrapper wrapper) {
@@ -32,14 +34,14 @@ public abstract class NetworkApiClient {
     }
 
     protected String getCamaraBaseUri() {
-        return httpWrapper.getHttpConfig().getApiEuBaseUri() + "/camara/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setNetworkAuth(BackendAuthRequest request) {
-        httpWrapper.getAuthCollection().add(new NetworkAuthMethod(networkAuthClient, request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setNetworkAuth(TokenRequest request) {
-        httpWrapper.getAuthCollection().add(new NetworkAuthMethod(networkAuthClient, request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

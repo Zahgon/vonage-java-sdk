@@ -22,51 +22,53 @@ import com.vonage.client.common.MessageType;
 
 public final class WhatsappVideoRequest extends WhatsappRequest implements CaptionMediaMessageRequest {
 
-	WhatsappVideoRequest(Builder builder) {
-		super(builder, MessageType.VIDEO);
-		media.validateUrlExtension("mp4", "3gpp");
-	}
+    WhatsappVideoRequest(Builder builder) {
+        super(builder, MessageType.VIDEO);
+        media.validateUrlExtension("mp4", "3gpp");
+    }
 
-	@JsonProperty("video")
-	public MessagePayload getVideo() {
-		return media;
-	}
+    @JsonProperty("video")
+    public MessagePayload getVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappVideoRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappVideoRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the video attachment. Supports only {@code .mp4} and
-		 * {@code .3gpp} file extensions. Only H.264 video codec and AAC audio codec is supported.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the video.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the video attachment. Supports only {@code .mp4} and
+         * {@code .3gpp} file extensions. Only H.264 video codec and AAC audio codec is supported.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappVideoRequest build() {
-			return new WhatsappVideoRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the video.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappVideoRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

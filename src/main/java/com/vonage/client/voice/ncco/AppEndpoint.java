@@ -27,6 +27,7 @@ import com.vonage.client.voice.EndpointType;
  * @since 5.4.0
  */
 public class AppEndpoint extends JsonableBaseObject implements ConnectEndpoint {
+
     private final String user;
 
     private AppEndpoint(Builder builder) {
@@ -35,7 +36,7 @@ public class AppEndpoint extends JsonableBaseObject implements ConnectEndpoint {
 
     @Override
     public EndpointType getType() {
-        return EndpointType.APP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +46,7 @@ public class AppEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("user")
     public String getUser() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,13 +57,14 @@ public class AppEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      * @return A new Builder.
      */
     public static Builder builder(String user) {
-        return new Builder(user);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for constructing an instance of this class.
      */
     public static class Builder {
+
         private final String user;
 
         Builder(String user) {
@@ -75,7 +77,7 @@ public class AppEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return A new AppEndpoint with this builder's properties.
          */
         public AppEndpoint build() {
-            return new AppEndpoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,12 +24,14 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.3.0
  */
 public class AppEndpoint extends JsonableBaseObject implements CallEndpoint {
+
     private String user;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    protected AppEndpoint() {}
+    protected AppEndpoint() {
+    }
 
     /**
      * Create an AppEndpoint with the given user.
@@ -47,16 +49,16 @@ public class AppEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("user")
     public String getUser() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toLog() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EndpointType getType() {
-        return EndpointType.APP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

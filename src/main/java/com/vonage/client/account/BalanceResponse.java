@@ -22,10 +22,13 @@ import com.vonage.client.JsonableBaseObject;
  * Response data for the {@link AccountClient#getBalance()} method.
  */
 public class BalanceResponse extends JsonableBaseObject {
+
     private Double value;
+
     private Boolean autoReload;
 
-    protected BalanceResponse() {}
+    protected BalanceResponse() {
+    }
 
     /**
      * Account balance in EUR as a double.
@@ -34,7 +37,7 @@ public class BalanceResponse extends JsonableBaseObject {
      */
     @JsonProperty("value")
     public Double getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +47,6 @@ public class BalanceResponse extends JsonableBaseObject {
      */
     @JsonProperty("autoReload")
     public Boolean isAutoReload() {
-        return autoReload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

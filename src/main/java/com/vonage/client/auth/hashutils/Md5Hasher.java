@@ -27,15 +27,13 @@ class Md5Hasher extends AbstractHasher {
      * Calculates MD5 hash for string.
      *
      * @param input string which is going to be encoded into MD5 format.
-
+     *
      * @return MD5 representation of the input string.
      *
      * @throws NoSuchAlgorithmException if the MD5 algorithm is not available.
      */
     @Override
     String calculate(String input) throws NoSuchAlgorithmException {
-        MessageDigest md = MessageDigest.getInstance("MD5");
-        md.update(input.getBytes(ENCODING));
-        return buildHexString(md.digest());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

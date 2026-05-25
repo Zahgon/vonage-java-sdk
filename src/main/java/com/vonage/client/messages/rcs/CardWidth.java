@@ -23,19 +23,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.9.0
  */
 public enum CardWidth {
-	/**
-	 * Small card width.
-	 */
-	SMALL,
 
-	/**
-	 * Medium card width.
-	 */
-	MEDIUM;
+    /**
+     * Small card width.
+     */
+    SMALL,
+    /**
+     * Medium card width.
+     */
+    MEDIUM;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

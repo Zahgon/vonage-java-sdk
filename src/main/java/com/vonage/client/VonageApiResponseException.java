@@ -30,246 +30,225 @@ import java.util.Objects;
  * <a href=https://www.rfc-editor.org/rfc/rfc7807>RFC 7807</a> standard.
  */
 public class VonageApiResponseException extends VonageClientException implements Jsonable {
-	protected URI type;
-	protected String title, detail, instance, code, errorCodeLabel, errorCode;
-	protected List<?> errors, invalidParameters;
-	@JsonIgnore protected int statusCode;
-	@JsonIgnore protected String rawResponse, rawRequest;
 
-	protected VonageApiResponseException() {
-	}
+    protected URI type;
 
-	protected VonageApiResponseException(String message) {
-		super(message);
-	}
+    protected String title, detail, instance, code, errorCodeLabel, errorCode;
 
-	protected VonageApiResponseException(String message, Throwable cause) {
-		super(message, cause);
-	}
+    protected List<?> errors, invalidParameters;
 
-	protected VonageApiResponseException(Throwable cause) {
-		super(cause);
-	}
+    @JsonIgnore
+    protected int statusCode;
 
-	/**
-	 * Sets the HTTP status code of the response. Intended to be called reflectively.
-	 *
-	 * @param statusCode The status code as an integer (typically in the 4xx range).
-	 */
-	@JsonIgnore
-	protected void setStatusCode(int statusCode) {
-		this.statusCode = statusCode;
-	}
+    @JsonIgnore
+    protected String rawResponse, rawRequest;
 
-	@JsonSetter("error-code")
-	private void setErrorCode(String errorCode) {
-		if (errorCode != null && !errorCode.trim().isEmpty()) {
-			statusCode = Integer.parseInt(errorCode);
-		}
-	}
+    protected VonageApiResponseException() {
+    }
 
-	/**
-	 * The status code description.
-	 *
-	 * @return The error code label, or {@code null} if unknown.
-	 */
-	@JsonProperty("error-code-label")
-	public String getErrorCodeLabel() {
-		return errorCodeLabel;
-	}
+    protected VonageApiResponseException(String message) {
+        super(message);
+    }
 
-	/**
-	 * Link to the <a href=https://developer.vonage.com/en/api-errors>API error type</a>.
-	 *
-	 * @return URL of the error type / description.
-	 */
-	@JsonProperty("type")
-	public URI getType() {
-		return type;
-	}
+    protected VonageApiResponseException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	/**
-	 * Brief description / name of the error.
-	 *
-	 * @return The error title.
-	 */
-	@JsonProperty("title")
-	public String getTitle() {
-		return title;
-	}
+    protected VonageApiResponseException(Throwable cause) {
+        super(cause);
+    }
 
-	/**
-	 * Extended description of the error, explaining the cause.
-	 *
-	 * @return The detailed error description.
-	 */
-	@JsonProperty("detail")
-	public String getDetail() {
-		return detail;
-	}
+    /**
+     * Sets the HTTP status code of the response. Intended to be called reflectively.
+     *
+     * @param statusCode The status code as an integer (typically in the 4xx range).
+     */
+    @JsonIgnore
+    protected void setStatusCode(int statusCode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Internal trace ID of the request.
-	 *
-	 * @return The instance ID.
-	 */
-	@JsonProperty("instance")
-	public String getInstance() {
-		return instance;
-	}
+    @JsonSetter("error-code")
+    private void setErrorCode(String errorCode) {
+        if (errorCode != null && !errorCode.trim().isEmpty()) {
+            statusCode = Integer.parseInt(errorCode);
+        }
+    }
 
-	/**
-	 * Additional description of problems encountered with the request.
-	 * This is typically only applicable to 400 or 409 error codes.
-	 *
-	 * @return The list of errors returned from the server (could be a Map or String),
-	 * or {@code null} if none / not applicable.
-	 */
-	@JsonProperty("errors")
-	public List<?> getErrors() {
-		return errors;
-	}
+    /**
+     * The status code description.
+     *
+     * @return The error code label, or {@code null} if unknown.
+     */
+    @JsonProperty("error-code-label")
+    public String getErrorCodeLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * If the request was rejected due to invalid parameters, this will return the
-	 * offending parameters, sometimes along with a description of the errors.
-	 *
-	 * @return The list of invalid parameters, typically as a Map, or {@code null} if not applicable.
-	 *
-	 * @since 7.7.0
-	 */
-	@JsonProperty("invalid_parameters")
-	public List<?> getInvalidParameters() {
-		return invalidParameters;
-	}
+    /**
+     * Link to the <a href=https://developer.vonage.com/en/api-errors>API error type</a>.
+     *
+     * @return URL of the error type / description.
+     */
+    @JsonProperty("type")
+    public URI getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Name of the error code.
-	 *
-	 * @return The Vonage error code as a string, or {@code null} if unknown / not applicable.
-	 */
-	@JsonProperty("code")
-	public String getCode() {
-		return code;
-	}
+    /**
+     * Brief description / name of the error.
+     *
+     * @return The error title.
+     */
+    @JsonProperty("title")
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The API response status code, usually 4xx or 500.
-	 *
-	 * @return The status code.
-	 */
-	@JsonIgnore
-	public int getStatusCode() {
-		return statusCode;
-	}
+    /**
+     * Extended description of the error, explaining the cause.
+     *
+     * @return The detailed error description.
+     */
+    @JsonProperty("detail")
+    public String getDetail() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Gets the raw HTTP response body that was returned from the API.
-	 * This is useful for debugging when the structured error fields don't provide enough detail.
-	 *
-	 * @return The complete HTTP response body as a string, or {@code null} if not captured.
-	 * @since 9.9.0
-	 */
-	@JsonIgnore
-	public String getRawResponse() {
-		return rawResponse;
-	}
+    /**
+     * Internal trace ID of the request.
+     *
+     * @return The instance ID.
+     */
+    @JsonProperty("instance")
+    public String getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Sets the raw HTTP response body. Intended for internal use.
-	 *
-	 * @param rawResponse The complete HTTP response body as a string.
-	 */
-	@JsonIgnore
-	protected void setRawResponse(String rawResponse) {
-		this.rawResponse = rawResponse;
-	}
+    /**
+     * Additional description of problems encountered with the request.
+     * This is typically only applicable to 400 or 409 error codes.
+     *
+     * @return The list of errors returned from the server (could be a Map or String),
+     * or {@code null} if none / not applicable.
+     */
+    @JsonProperty("errors")
+    public List<?> getErrors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Gets the raw HTTP request body that was sent to the API.
-	 * This is useful for debugging to see exactly what was sent when an error occurred.
-	 *
-	 * @return The complete HTTP request body as a string, or {@code null} if not captured or not applicable.
-	 * @since 9.9.0
-	 */
-	@JsonIgnore
-	public String getRawRequest() {
-		return rawRequest;
-	}
+    /**
+     * If the request was rejected due to invalid parameters, this will return the
+     * offending parameters, sometimes along with a description of the errors.
+     *
+     * @return The list of invalid parameters, typically as a Map, or {@code null} if not applicable.
+     *
+     * @since 7.7.0
+     */
+    @JsonProperty("invalid_parameters")
+    public List<?> getInvalidParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Sets the raw HTTP request body. Intended for internal use.
-	 *
-	 * @param rawRequest The complete HTTP request body as a string.
-	 */
-	@JsonIgnore
-	protected void setRawRequest(String rawRequest) {
-		this.rawRequest = rawRequest;
-	}
+    /**
+     * Name of the error code.
+     *
+     * @return The Vonage error code as a string, or {@code null} if unknown / not applicable.
+     */
+    @JsonProperty("code")
+    public String getCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonIgnore
-	@Override
-	public String getMessage() {
-		if (statusCode > 0 && title != null) {
-			String message = statusCode+" ("+title+")";
-			if (detail != null) {
-				message += ": "+detail;
-			}
-			return message;
-		}
-		else return super.getMessage();
-	}
+    /**
+     * The API response status code, usually 4xx or 500.
+     *
+     * @return The status code.
+     */
+    @JsonIgnore
+    public int getStatusCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static class IgnoreInheritedIntrospector extends JacksonAnnotationIntrospector {
-		@Override
-		public boolean hasIgnoreMarker(final AnnotatedMember m) {
-			return m.getDeclaringClass().equals(Throwable.class) || super.hasIgnoreMarker(m);
-		}
-	}
+    /**
+     * Gets the raw HTTP response body that was returned from the API.
+     * This is useful for debugging when the structured error fields don't provide enough detail.
+     *
+     * @return The complete HTTP response body as a string, or {@code null} if not captured.
+     * @since 9.9.0
+     */
+    @JsonIgnore
+    public String getRawResponse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
-		VonageApiResponseException response = (VonageApiResponseException) o;
-		return statusCode == response.statusCode &&
-				Objects.equals(type, response.type) &&
-				Objects.equals(title, response.title) &&
-				Objects.equals(detail, response.detail) &&
-				Objects.equals(instance, response.instance);
-	}
+    /**
+     * Sets the raw HTTP response body. Intended for internal use.
+     *
+     * @param rawResponse The complete HTTP response body as a string.
+     */
+    @JsonIgnore
+    protected void setRawResponse(String rawResponse) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(type, title, detail, instance, statusCode);
-	}
+    /**
+     * Gets the raw HTTP request body that was sent to the API.
+     * This is useful for debugging to see exactly what was sent when an error occurred.
+     *
+     * @return The complete HTTP request body as a string, or {@code null} if not captured or not applicable.
+     * @since 9.9.0
+     */
+    @JsonIgnore
+    public String getRawRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Generates JSON from this object. Excludes fields inherited from superclasses.
-	 *
-	 * @return The JSON representation of this response object.
-	 */
-	@Override
-	public String toJson() {
-		try {
-			return Jsonable.createDefaultObjectMapper()
-					.setAnnotationIntrospector(new IgnoreInheritedIntrospector())
-					.writeValueAsString(this);
-		}
-		catch (JsonProcessingException e) {
-			throw new VonageUnexpectedException("Failed to produce JSON from "+getClass().getSimpleName(), e);
-		}
-	}
+    /**
+     * Sets the raw HTTP request body. Intended for internal use.
+     *
+     * @param rawRequest The complete HTTP request body as a string.
+     */
+    @JsonIgnore
+    protected void setRawRequest(String rawRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected static <E extends VonageApiResponseException> E fromJson(Class<E> clazz, String json) {
-		if (json == null || json.length() < 2) {
-			try {
-				return clazz.getConstructor().newInstance();
-			}
-			catch (Exception ex) {
-				throw new VonageUnexpectedException(ex);
-			}
-		}
-		else return Jsonable.fromJson(json, clazz);
-	}
+    @JsonIgnore
+    @Override
+    public String getMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static class IgnoreInheritedIntrospector extends JacksonAnnotationIntrospector {
+
+        @Override
+        public boolean hasIgnoreMarker(final AnnotatedMember m) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Generates JSON from this object. Excludes fields inherited from superclasses.
+     *
+     * @return The JSON representation of this response object.
+     */
+    @Override
+    public String toJson() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected static <E extends VonageApiResponseException> E fromJson(Class<E> clazz, String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

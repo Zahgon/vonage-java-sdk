@@ -23,25 +23,26 @@ import com.vonage.client.Jsonable;
  * Represents the policy for resolving what language template to use.
  */
 public enum Policy {
-	DETERMINISTIC;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    DETERMINISTIC;
 
-	/**
-	 * Convert a string value to a Policy enum.
-	 *
-	 * @param value The string value to convert.
-	 *
-	 * @return The policy as an enum, or {@code null} if invalid.
-	 *
-	 * @since 9.0.0
-	 */
-	@JsonCreator
-	public static Policy fromString(String value) {
-		return Jsonable.fromString(value, Policy.class);
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Convert a string value to a Policy enum.
+     *
+     * @param value The string value to convert.
+     *
+     * @return The policy as an enum, or {@code null} if invalid.
+     *
+     * @since 9.0.0
+     */
+    @JsonCreator
+    public static Policy fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -22,12 +22,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * {@link CreateSessionRequest.Builder#archiveMode(ArchiveMode archiveMode)} method.
  */
 public enum ArchiveMode {
+
     /**
      * The session is not archived automatically. To archive the session, you can call the
      * {@link VideoClient#createArchive(Archive)} method.
      */
     MANUAL,
-
     /**
      * The session is archived automatically (as soon as there are clients connected
      * to the session).
@@ -37,6 +37,6 @@ public enum ArchiveMode {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

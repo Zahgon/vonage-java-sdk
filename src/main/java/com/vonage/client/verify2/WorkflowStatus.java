@@ -23,40 +23,43 @@ import java.time.Instant;
  * Describes the status of a workflow.
  */
 public class WorkflowStatus extends JsonableBaseObject {
-	protected Channel channel;
-	protected Instant initiatedAt;
-	protected VerificationStatus status;
 
-	protected WorkflowStatus() {
-	}
+    protected Channel channel;
 
-	/**
-	 * The workflow type.
-	 *
-	 * @return The channel enum.
-	 */
-	@JsonProperty("channel")
-	public Channel getChannel() {
-		return channel;
-	}
+    protected Instant initiatedAt;
 
-	/**
-	 * Date and time this workflow was initiated.
-	 *
-	 * @return The initiation timestamp.
-	 */
-	@JsonProperty("initiated_at")
-	public Instant getInitiatedAt() {
-		return initiatedAt;
-	}
+    protected VerificationStatus status;
 
-	/**
-	 * State of the verification workflow.
-	 *
-	 * @return The status enum.
-	 */
-	@JsonProperty("status")
-	public VerificationStatus getStatus() {
-		return status;
-	}
+    protected WorkflowStatus() {
+    }
+
+    /**
+     * The workflow type.
+     *
+     * @return The channel enum.
+     */
+    @JsonProperty("channel")
+    public Channel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Date and time this workflow was initiated.
+     *
+     * @return The initiation timestamp.
+     */
+    @JsonProperty("initiated_at")
+    public Instant getInitiatedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * State of the verification workflow.
+     *
+     * @return The status enum.
+     */
+    @JsonProperty("status")
+    public VerificationStatus getStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

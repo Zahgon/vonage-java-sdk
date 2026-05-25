@@ -25,39 +25,40 @@ import java.util.Map;
  */
 public final class RcsCustomRequest extends RcsRequest {
 
-	RcsCustomRequest(Builder builder) {
-		super(builder, MessageType.CUSTOM);
-	}
+    RcsCustomRequest(Builder builder) {
+        super(builder, MessageType.CUSTOM);
+    }
 
-	@Override
-	public Map<String, ?> getCustom() {
-		return super.getCustom();
-	}
+    @Override
+    public Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsCustomRequest, Builder> {
+    public static final class Builder extends RcsRequest.Builder<RcsCustomRequest, Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * A custom payload. The schema of a custom object can vary widely.
-		 * <a href=https://developer.vonage.com/en/messages/guides/rcs/rcs-custom-messages>
-		 * Read more about RCS Custom Messages.</a>
-		 *
-		 * @param payload The custom payload properties to send as a Map.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder custom(Map<String, ?> payload) {
-			return super.custom(payload);
-		}
+        /**
+         * A custom payload. The schema of a custom object can vary widely.
+         * <a href=https://developer.vonage.com/en/messages/guides/rcs/rcs-custom-messages>
+         * Read more about RCS Custom Messages.</a>
+         *
+         * @param payload The custom payload properties to send as a Map.
+         * @return This builder.
+         */
+        @Override
+        public Builder custom(Map<String, ?> payload) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public RcsCustomRequest build() {
-			return new RcsCustomRequest(this);
-		}
-	}
+        @Override
+        public RcsCustomRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

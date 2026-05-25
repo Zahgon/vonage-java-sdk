@@ -24,101 +24,105 @@ import java.time.Instant;
  * Represents a subaccount.
  */
 public class Account extends JsonableBaseObject {
-	private String apiKey, primaryAccountApiKey, name, secret;
-	private Boolean usePrimaryAccountBalance, suspended;
-	private Instant createdAt;
-	private BigDecimal balance, creditLimit;
 
-	protected Account() {
-	}
+    private String apiKey, primaryAccountApiKey, name, secret;
 
-	/**
-	 * Unique subaccount ID.
-	 * 
-	 * @return The subaccount API key.
-	 */
-	@JsonProperty("api_key")
-	public String getApiKey() {
-		return apiKey;
-	}
+    private Boolean usePrimaryAccountBalance, suspended;
 
-	/**
-	 * Unique primary account ID.
-	 * 
-	 * @return The primary account API key.
-	 */
-	@JsonProperty("primary_account_api_key")
-	public String getPrimaryAccountApiKey() {
-		return primaryAccountApiKey;
-	}
+    private Instant createdAt;
 
-	/**
-	 * Name of the subaccount.
-	 * 
-	 * @return The subaccount name.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    private BigDecimal balance, creditLimit;
 
-	/**
-	 * API secret of the subaccount.
-	 *
-	 * @return The subaccount secret if available, or {@code null} if redacted for this response.
-	 */
-	@JsonProperty("secret")
-	public String getSecret() {
-		return secret;
-	}
+    protected Account() {
+    }
 
-	/**
-	 * Flag showing if balance is shared with primary account.
-	 * 
-	 * @return Whether the balance is shared with the primary account.
-	 */
-	@JsonProperty("use_primary_account_balance")
-	public Boolean getUsePrimaryAccountBalance() {
-		return usePrimaryAccountBalance;
-	}
+    /**
+     * Unique subaccount ID.
+     *
+     * @return The subaccount API key.
+     */
+    @JsonProperty("api_key")
+    public String getApiKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Subaccount suspension status.
-	 * 
-	 * @return Whether this subaccount has been suspended.
-	 */
-	@JsonProperty("suspended")
-	public Boolean getSuspended() {
-		return suspended;
-	}
+    /**
+     * Unique primary account ID.
+     *
+     * @return The primary account API key.
+     */
+    @JsonProperty("primary_account_api_key")
+    public String getPrimaryAccountApiKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Subaccount creation date and time.
-	 * 
-	 * @return The subaccount creation timestamp in ISO 8601 format.
-	 */
-	@JsonProperty("created_at")
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
+    /**
+     * Name of the subaccount.
+     *
+     * @return The subaccount name.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Balance of the subaccount.
-	 * 
-	 * @return The subaccount balance, or {@code null} if it is shared with primary account.
-	 */
-	@JsonProperty("balance")
-	public BigDecimal getBalance() {
-		return balance;
-	}
+    /**
+     * API secret of the subaccount.
+     *
+     * @return The subaccount secret if available, or {@code null} if redacted for this response.
+     */
+    @JsonProperty("secret")
+    public String getSecret() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Credit limit of the subaccount.
-	 * 
-	 * @return The subaccount credit limit, or {@code null} if it is shared with primary account.
-	 */
-	@JsonProperty("credit_limit")
-	public BigDecimal getCreditLimit() {
-		return creditLimit;
-	}
+    /**
+     * Flag showing if balance is shared with primary account.
+     *
+     * @return Whether the balance is shared with the primary account.
+     */
+    @JsonProperty("use_primary_account_balance")
+    public Boolean getUsePrimaryAccountBalance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Subaccount suspension status.
+     *
+     * @return Whether this subaccount has been suspended.
+     */
+    @JsonProperty("suspended")
+    public Boolean getSuspended() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Subaccount creation date and time.
+     *
+     * @return The subaccount creation timestamp in ISO 8601 format.
+     */
+    @JsonProperty("created_at")
+    public Instant getCreatedAt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Balance of the subaccount.
+     *
+     * @return The subaccount balance, or {@code null} if it is shared with primary account.
+     */
+    @JsonProperty("balance")
+    public BigDecimal getBalance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Credit limit of the subaccount.
+     *
+     * @return The subaccount credit limit, or {@code null} if it is shared with primary account.
+     */
+    @JsonProperty("credit_limit")
+    public BigDecimal getCreditLimit() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

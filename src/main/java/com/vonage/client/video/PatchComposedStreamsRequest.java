@@ -20,49 +20,53 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.Jsonable;
 
 class PatchComposedStreamsRequest implements Jsonable {
-	@JsonIgnore String id;
-	private String addStream, removeStream;
-	private Boolean hasAudio, hasVideo;
 
-	PatchComposedStreamsRequest(String removeStream) {
-		this.removeStream = removeStream;
-	}
+    @JsonIgnore
+    String id;
 
-	PatchComposedStreamsRequest(String addStream, Boolean audio, Boolean video) {
-		this.addStream = addStream;
-		this.hasAudio = audio;
-		this.hasVideo = video;
-	}
+    private String addStream, removeStream;
 
-	/**
-	 * @return Stream ID to remove from the composition.
-	 */
-	@JsonProperty("removeStream")
-	public String getRemoveStream() {
-		return removeStream;
-	}
+    private Boolean hasAudio, hasVideo;
 
-	/**
-	 * @return Stream ID to add to the composition.
-	 */
-	@JsonProperty("addStream")
-	public String getAddStream() {
-		return addStream;
-	}
+    PatchComposedStreamsRequest(String removeStream) {
+        this.removeStream = removeStream;
+    }
 
-	/**
-	 * @return Whether the composition should include the stream's audio (true by default).
-	 */
-	@JsonProperty("hasAudio")
-	public Boolean hasAudio() {
-		return hasAudio;
-	}
+    PatchComposedStreamsRequest(String addStream, Boolean audio, Boolean video) {
+        this.addStream = addStream;
+        this.hasAudio = audio;
+        this.hasVideo = video;
+    }
 
-	/**
-	 * @return Whether the composition should include the stream's video (true by default).
-	 */
-	@JsonProperty("hasVideo")
-	public Boolean hasVideo() {
-		return hasVideo;
-	}
+    /**
+     * @return Stream ID to remove from the composition.
+     */
+    @JsonProperty("removeStream")
+    public String getRemoveStream() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return Stream ID to add to the composition.
+     */
+    @JsonProperty("addStream")
+    public String getAddStream() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return Whether the composition should include the stream's audio (true by default).
+     */
+    @JsonProperty("hasAudio")
+    public Boolean hasAudio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return Whether the composition should include the stream's video (true by default).
+     */
+    @JsonProperty("hasVideo")
+    public Boolean hasVideo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

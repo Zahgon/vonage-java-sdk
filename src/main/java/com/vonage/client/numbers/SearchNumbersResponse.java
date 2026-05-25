@@ -22,7 +22,9 @@ import com.vonage.client.JsonableBaseObject;
  * Represents the response to a "searchNumbers" request from the Vonage API.
  */
 public class SearchNumbersResponse extends JsonableBaseObject {
+
     private int count;
+
     private AvailableNumber[] numbers;
 
     /**
@@ -33,7 +35,7 @@ public class SearchNumbersResponse extends JsonableBaseObject {
      */
     @JsonProperty("count")
     public int getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +46,6 @@ public class SearchNumbersResponse extends JsonableBaseObject {
      */
     @JsonProperty("numbers")
     public AvailableNumber[] getNumbers() {
-        return numbers != null ? numbers : new AvailableNumber[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

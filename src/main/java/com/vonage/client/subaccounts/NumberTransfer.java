@@ -19,85 +19,85 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.common.E164;
 
 public class NumberTransfer extends AbstractTransfer {
-	private String number, country;
 
-	protected NumberTransfer() {
-	}
+    private String number, country;
 
-	NumberTransfer(Builder builder) {
-		super(builder);
-		number = new E164(builder.number).toString();
-		if ((country = builder.country) == null || country.trim().length() != 2) {
-			throw new IllegalArgumentException("ISO 3166-1 alpha-2 country code is required.");
-		}
-	}
+    protected NumberTransfer() {
+    }
 
-	/**
-	 * Country the number is registered in (ISO 3166-1 alpha-2 format).
-	 * 
-	 * @return The two-letter country code for the number.
-	 */
-	@JsonProperty("country")
-	public String getCountry() {
-		return country;
-	}
+    NumberTransfer(Builder builder) {
+        super(builder);
+        number = new E164(builder.number).toString();
+        if ((country = builder.country) == null || country.trim().length() != 2) {
+            throw new IllegalArgumentException("ISO 3166-1 alpha-2 country code is required.");
+        }
+    }
 
-	/**
-	 * The number being transferred between accounts.
-	 * 
-	 * @return The transfer phone number in E164 format.
-	 */
-	@JsonProperty("number")
-	public String getNumber() {
-		return number;
-	}
+    /**
+     * Country the number is registered in (ISO 3166-1 alpha-2 format).
+     *
+     * @return The two-letter country code for the number.
+     */
+    @JsonProperty("country")
+    public String getCountry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static class Builder extends AbstractTransfer.Builder<NumberTransfer, Builder> {
-		private String number, country;
-	
-		Builder() {}
+    /**
+     * The number being transferred between accounts.
+     *
+     * @return The transfer phone number in E164 format.
+     */
+    @JsonProperty("number")
+    public String getNumber() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) Country the number is registered in, in ISO 3166-1 alpha-2 format.
-		 *
-		 * @param country The two letter country code for the number.
-		 *
-		 * @return This builder.
-		 */
-		public Builder country(String country) {
-			this.country = country;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED) The number being transferred between accounts.
-		 *
-		 * @param number The transfer phone number in E164 format.
-		 *
-		 * @return This builder.
-		 */
-		public Builder number(String number) {
-			this.number = number;
-			return this;
-		}
+    public static class Builder extends AbstractTransfer.Builder<NumberTransfer, Builder> {
 
-	
-		/**
-		 * Builds the {@linkplain NumberTransfer}.
-		 *
-		 * @return An instance of NumberTransfer, populated with all fields from this builder.
-		 */
-		public NumberTransfer build() {
-			return new NumberTransfer(this);
-		}
-	}
+        private String number, country;
+
+        Builder() {
+        }
+
+        /**
+         * (REQUIRED) Country the number is registered in, in ISO 3166-1 alpha-2 format.
+         *
+         * @param country The two letter country code for the number.
+         *
+         * @return This builder.
+         */
+        public Builder country(String country) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED) The number being transferred between accounts.
+         *
+         * @param number The transfer phone number in E164 format.
+         *
+         * @return This builder.
+         */
+        public Builder number(String number) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain NumberTransfer}.
+         *
+         * @return An instance of NumberTransfer, populated with all fields from this builder.
+         */
+        public NumberTransfer build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

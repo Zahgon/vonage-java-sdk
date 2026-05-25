@@ -23,18 +23,22 @@ import java.math.BigDecimal;
  * Response object constructed from the JSON payload returned for Basic number insight requests.
  */
 public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
+
     private InsightStatus status;
+
     private String requestId, number, errorText;
+
     private BigDecimal requestPrice, remainingBalance;
 
-    AdvancedAsyncInsightResponse() {}
+    AdvancedAsyncInsightResponse() {
+    }
 
     /**
      * @return The status code of the message, as an enum.
      */
     @JsonProperty("status")
     public InsightStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +47,7 @@ public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("request_id")
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +55,7 @@ public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("number")
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +63,7 @@ public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("request_price")
     public BigDecimal getRequestPrice() {
-        return requestPrice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +71,7 @@ public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("remaining_balance")
     public BigDecimal getRemainingBalance() {
-        return remainingBalance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,6 +79,6 @@ public class AdvancedAsyncInsightResponse extends JsonableBaseObject {
      */
     @JsonProperty("error_text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

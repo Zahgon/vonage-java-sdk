@@ -24,6 +24,7 @@ import java.util.Map;
  * @since 9.0.0
  */
 public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
+
     private final URI callback;
 
     AdvancedInsightAsyncRequest(Builder builder) {
@@ -36,35 +37,36 @@ public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
     }
 
     /**
-     * This method is the starting point for constructing an Advanced Insight 
+     * This method is the starting point for constructing an Advanced Insight
      * Note that the number and callback fields must be set.
      *
      * @return A new {@link Builder} instance.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URI getCallback() {
-        return callback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getCnam() {
-        return cnam;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("callback", callback);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder {
+
         private Boolean cnam;
+
         private String number, country, callback;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * @param number A single phone number that you need insight about in national or international format.
@@ -72,8 +74,7 @@ public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder number(String number) {
-            this.number = number;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -83,8 +84,7 @@ public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder country(String country) {
-            this.country = country;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -95,8 +95,7 @@ public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder cnam(boolean cnam) {
-            this.cnam = cnam;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -105,15 +104,14 @@ public final class AdvancedInsightAsyncRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder callback(String url) {
-            this.callback = url;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return A new {@link AdvancedInsightAsyncRequest} object from the stored builder options.
          */
         public AdvancedInsightAsyncRequest build() {
-            return new AdvancedInsightAsyncRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -25,12 +25,17 @@ import java.util.List;
  * HAL response for {@link AccountClient#listSecrets(String)}.
  */
 class ListSecretsResponse extends HalPageResponse {
-    @JsonProperty("_embedded") private Embedded _embedded;
 
-    ListSecretsResponse() {}
+    @JsonProperty("_embedded")
+    private Embedded _embedded;
+
+    ListSecretsResponse() {
+    }
 
     private static final class Embedded extends JsonableBaseObject {
-        @JsonProperty("secrets") private List<SecretResponse> secrets;
+
+        @JsonProperty("secrets")
+        private List<SecretResponse> secrets;
     }
 
     /**
@@ -40,6 +45,6 @@ class ListSecretsResponse extends HalPageResponse {
      */
     @JsonIgnore
     public List<SecretResponse> getSecrets() {
-        return _embedded != null ? _embedded.secrets: null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

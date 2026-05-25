@@ -17,27 +17,29 @@ package com.vonage.client.messages.whatsapp;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
-
 import java.util.Objects;
 
 public final class Whatsapp extends JsonableBaseObject {
-	private Policy policy;
-	private Locale locale;
 
-	Whatsapp() {}
+    private Policy policy;
 
-	public Whatsapp(Policy policy, Locale locale) {
-		this.policy = policy;
-		this.locale = Objects.requireNonNull(locale, "Locale is required");
-	}
+    private Locale locale;
 
-	@JsonProperty("policy")
-	public Policy getPolicy() {
-		return policy;
-	}
+    Whatsapp() {
+    }
 
-	@JsonProperty("locale")
-	public Locale getLocale() {
-		return locale;
-	}
+    public Whatsapp(Policy policy, Locale locale) {
+        this.policy = policy;
+        this.locale = Objects.requireNonNull(locale, "Locale is required");
+    }
+
+    @JsonProperty("policy")
+    public Policy getPolicy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("locale")
+    public Locale getLocale() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -27,38 +27,40 @@ import com.vonage.client.messages.internal.MessagePayload;
  */
 public final class RcsFileRequest extends RcsRequest implements MediaMessageRequest {
 
-	RcsFileRequest(Builder builder) {
-		super(builder, MessageType.FILE);
-		media.validateUrlExtension("pdf");
-	}
+    RcsFileRequest(Builder builder) {
+        super(builder, MessageType.FILE);
+        media.validateUrlExtension("pdf");
+    }
 
-	@JsonProperty("file")
-	public MessagePayload getFile() {
-		return media;
-	}
+    @JsonProperty("file")
+    public MessagePayload getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsFileRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The publicly accessible URL of the file attachment. Currently only supports {@code .pdf} files.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		@Override
-		public RcsFileRequest build() {
-			return new RcsFileRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The publicly accessible URL of the file attachment. Currently only supports {@code .pdf} files.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsFileRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -23,10 +23,11 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.0.0 Moved to its own file.
  */
 public enum Type {
+
     INBOUND, OUTBOUND;
 
     @JsonValue
     public String getValue() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

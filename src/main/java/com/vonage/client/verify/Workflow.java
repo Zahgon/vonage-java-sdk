@@ -26,6 +26,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.0.0 Moved to its own class / file from {@linkplain VerifyRequest} and {@linkplain Psd2Request}.
  */
 public enum Workflow {
+
     /**
      * The default workflow.
      */
@@ -50,6 +51,6 @@ public enum Workflow {
      */
     @JsonValue
     public int getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

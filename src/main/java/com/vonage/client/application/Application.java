@@ -25,10 +25,15 @@ import java.util.UUID;
  * Represents a Vonage Application (both request and response).
  */
 public final class Application extends JsonableBaseObject {
+
     private UUID id;
+
     private String name;
+
     private Keys keys;
+
     private Capabilities capabilities;
+
     private Privacy privacy;
 
     private Application() {
@@ -49,7 +54,7 @@ public final class Application extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public UUID getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +64,7 @@ public final class Application extends JsonableBaseObject {
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +74,7 @@ public final class Application extends JsonableBaseObject {
      */
     @JsonProperty("keys")
     public Keys getKeys() {
-        return keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +84,7 @@ public final class Application extends JsonableBaseObject {
      */
     @JsonProperty("capabilities")
     public Capabilities getCapabilities() {
-        return capabilities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,16 +96,16 @@ public final class Application extends JsonableBaseObject {
      */
     @JsonProperty("privacy")
     public Privacy getPrivacy() {
-        return privacy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Entry point for creating an instance of this class.
-     * 
+     *
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +116,7 @@ public final class Application extends JsonableBaseObject {
      * @return A new Builder.
      */
     public static Builder builder(Application application) {
-        return new Builder(application);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,19 +128,23 @@ public final class Application extends JsonableBaseObject {
      * @since 9.0.0
      */
     public static Builder builder(UUID id) {
-        Builder builder = new Builder();
-        builder.id = Objects.requireNonNull(id, "Application ID is required.");
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder {
+
         UUID id;
+
         private Privacy privacy;
+
         private String name;
+
         private Keys keys;
+
         private Capabilities capabilities;
 
-        Builder() {}
+        Builder() {
+        }
 
         Builder(Application application) {
             id = application.id;
@@ -156,11 +165,7 @@ public final class Application extends JsonableBaseObject {
          * @since 7.7.0
          */
         public Builder improveAi(boolean improveAi) {
-            if (privacy == null) {
-                privacy = new Privacy();
-            }
-            privacy.improveAi = improveAi;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -171,8 +176,7 @@ public final class Application extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,9 +187,7 @@ public final class Application extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder publicKey(String publicKey) {
-            keys = new Keys();
-            keys.publicKey = publicKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,11 +199,7 @@ public final class Application extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder addCapability(Capability capability) {
-            if (capabilities == null) {
-                capabilities = new Capabilities();
-            }
-            capabilities.setCapability(capability);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -213,10 +211,7 @@ public final class Application extends JsonableBaseObject {
          * @since 8.14.0
          */
         public Builder removeCapabilities(Capability.Type... types) {
-            for (Capability.Type type : types) {
-                removeCapability(type);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -227,20 +222,7 @@ public final class Application extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder removeCapability(Capability.Type type) {
-            if (capabilities != null) {
-                capabilities.setCapability(type, null);
-                if (
-                    capabilities.voice == null &&
-                    capabilities.rtc == null &&
-                    capabilities.messages == null &&
-                    capabilities.vbc == null &&
-                    capabilities.verify == null &&
-                    capabilities.networkApis == null
-                ) {
-                    capabilities = null;
-                }
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -249,7 +231,7 @@ public final class Application extends JsonableBaseObject {
          * @return A new Application containing the configured properties.
          */
         public Application build() {
-            return new Application(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -259,6 +241,7 @@ public final class Application extends JsonableBaseObject {
      * @since 7.7.0
      */
     public static class Privacy extends JsonableBaseObject {
+
         private Boolean improveAi;
 
         /**
@@ -270,7 +253,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("improve_ai")
         public Boolean getImproveAi() {
-            return improveAi;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -278,6 +261,7 @@ public final class Application extends JsonableBaseObject {
      * Represents the cryptographic keys of an Application.
      */
     public static class Keys extends JsonableBaseObject {
+
         private String publicKey, privateKey;
 
         /**
@@ -287,7 +271,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("public_key")
         public String getPublicKey() {
-            return publicKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -297,16 +281,22 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("private_key")
         public String getPrivateKey() {
-            return privateKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class Capabilities extends JsonableBaseObject {
+
         private Voice voice;
+
         private Messages messages;
+
         private Rtc rtc;
+
         private Vbc vbc;
+
         private Verify verify;
+
         private NetworkApis networkApis;
 
         /**
@@ -316,7 +306,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("voice")
         public Voice getVoice() {
-            return voice;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -326,7 +316,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("messages")
         public Messages getMessages() {
-            return messages;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -336,7 +326,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("rtc")
         public Rtc getRtc() {
-            return rtc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -346,7 +336,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("vbc")
         public Vbc getVbc() {
-            return vbc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -357,7 +347,7 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("verify")
         public Verify getVerify() {
-            return verify;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -368,11 +358,11 @@ public final class Application extends JsonableBaseObject {
          */
         @JsonProperty("network_apis")
         public NetworkApis getNetworkApis() {
-            return networkApis;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void setCapability(Capability.Type type, Capability capability) {
-            switch (type) {
+            switch(type) {
                 case VOICE:
                     voice = (Voice) capability;
                     break;

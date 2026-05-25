@@ -24,39 +24,42 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.11.0
  */
 public final class Button extends JsonableBaseObject {
-	private Object payload;
-	private String text, subtype;
 
-	Button() {}
+    private Object payload;
 
-	/**
-	 * Payload for the button. Contents can be varied depending on the type of button.
-	 * For WhatsApp messages, this will be a Map. For RCS, this will be a String.
-	 *
-	 * @return The button payload, or {@code null} if absent.
-	 */
-	@JsonProperty("payload")
-	public Object getPayload() {
-		return payload;
-	}
+    private String text, subtype;
 
-	/**
-	 * Additional context for the button.
-	 *
-	 * @return The button text, or {@code null} if absent.
-	 */
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    Button() {
+    }
 
-	/**
-	 * Subtype of button being received. This only applies to WhatsApp messages.
-	 *
-	 * @return The button subtype, or {@code null} if absent / not applicable.
-	 */
-	@JsonProperty("subtype")
-	public String getSubtype() {
-		return subtype;
-	}
+    /**
+     * Payload for the button. Contents can be varied depending on the type of button.
+     * For WhatsApp messages, this will be a Map. For RCS, this will be a String.
+     *
+     * @return The button payload, or {@code null} if absent.
+     */
+    @JsonProperty("payload")
+    public Object getPayload() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Additional context for the button.
+     *
+     * @return The button text, or {@code null} if absent.
+     */
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Subtype of button being received. This only applies to WhatsApp messages.
+     *
+     * @return The button subtype, or {@code null} if absent / not applicable.
+     */
+    @JsonProperty("subtype")
+    public String getSubtype() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

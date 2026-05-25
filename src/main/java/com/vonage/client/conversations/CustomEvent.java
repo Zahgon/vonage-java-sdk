@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class CustomEvent extends GenericEvent {
 
-    private CustomEvent() {}
+    private CustomEvent() {
+    }
 
     private CustomEvent(Builder builder) {
         super(builder);
@@ -35,17 +36,18 @@ public final class CustomEvent extends GenericEvent {
      * @since 8.20.0 Added {@code typeName} parameter.
      */
     public static Builder builder(String typeName) {
-        return new Builder(EventType.CUSTOM + ":" + typeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends GenericEvent.Builder<CustomEvent, Builder> {
+
         Builder(String type) {
             super(type);
         }
 
         @Override
         public CustomEvent build() {
-            return new CustomEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

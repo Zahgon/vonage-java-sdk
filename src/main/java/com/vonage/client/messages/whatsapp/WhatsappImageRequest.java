@@ -22,54 +22,54 @@ import com.vonage.client.common.MessageType;
 
 public final class WhatsappImageRequest extends WhatsappRequest implements CaptionMediaMessageRequest {
 
-	WhatsappImageRequest(Builder builder) {
-		super(builder, MessageType.IMAGE);
-		media.validateUrlExtension("jpg", "jpeg", "png");
-		media.validateCaptionLength(3000);
-	}
+    WhatsappImageRequest(Builder builder) {
+        super(builder, MessageType.IMAGE);
+        media.validateUrlExtension("jpg", "jpeg", "png");
+        media.validateCaptionLength(3000);
+    }
 
-	@JsonProperty("image")
-	public MessagePayload getImage() {
-		return media;
-	}
+    @JsonProperty("image")
+    public MessagePayload getImage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappImageRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappImageRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the image attachment. Supports only {@code .jpg},
-		 * {@code .jpeg} and {@code .png} file extensions.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the image attachment. Supports only {@code .jpg},
+         * {@code .jpeg} and {@code .png} file extensions.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the image. Must be between 1 and 3000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the image. Must be between 1 and 3000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappImageRequest build() {
-			return new WhatsappImageRequest(this);
-		}
-	}
-
+        @Override
+        public WhatsappImageRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

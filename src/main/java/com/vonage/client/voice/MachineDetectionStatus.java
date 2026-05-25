@@ -26,31 +26,30 @@ import com.vonage.client.Jsonable;
  */
 public enum MachineDetectionStatus {
 
-	/**
-	 * The beginning of the voice mail beep.
-	 */
-	BEEP_START,
+    /**
+     * The beginning of the voice mail beep.
+     */
+    BEEP_START,
+    /**
+     * Beep wasn't received after waiting for the designated period.
+     */
+    BEEP_TIMEOUT;
 
-	/**
-	 * Beep wasn't received after waiting for the designated period.
-	 */
-	BEEP_TIMEOUT;
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
-
-	/**
-	 * Convert a string value to a MachineDetectionStatus enum.
-	 *
-	 * @param name The string value to convert.
-	 *
-	 * @return The machine detection status as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static MachineDetectionStatus fromString(String name) {
-		return Jsonable.fromString(name, MachineDetectionStatus.class);
-	}
+    /**
+     * Convert a string value to a MachineDetectionStatus enum.
+     *
+     * @param name The string value to convert.
+     *
+     * @return The machine detection status as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static MachineDetectionStatus fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

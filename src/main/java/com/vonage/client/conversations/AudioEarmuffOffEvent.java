@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class AudioEarmuffOffEvent extends AudioRtcEvent {
 
-    AudioEarmuffOffEvent() {}
+    AudioEarmuffOffEvent() {
+    }
 
     private AudioEarmuffOffEvent(Builder builder) {
         super(builder);
@@ -32,17 +33,18 @@ public final class AudioEarmuffOffEvent extends AudioRtcEvent {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends AudioRtcEvent.Builder<AudioEarmuffOffEvent, Builder> {
+
         Builder() {
             super(EventType.AUDIO_EARMUFF_OFF);
         }
 
         @Override
         public AudioEarmuffOffEvent build() {
-            return new AudioEarmuffOffEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

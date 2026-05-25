@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * the documentation</a> for previews and valid styles.
  */
 public enum TextToSpeechLanguage {
+
     AFRIKAANS("af-ZA"),
     ARABIC("ar"),
     BULGARIAN("bg-BG"),
@@ -92,7 +93,6 @@ public enum TextToSpeechLanguage {
     CHINESE_YUE("yue-CN"),
     LITHUANIAN("lt-LT"),
     MARATHI("mr-IN"),
-
     @JsonEnumDefaultValue
     UNKNOWN("Unknown");
 
@@ -114,12 +114,12 @@ public enum TextToSpeechLanguage {
      */
     @JsonValue
     public String getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getLanguage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,12 +132,6 @@ public enum TextToSpeechLanguage {
      */
     @JsonCreator
     public static TextToSpeechLanguage fromString(String language) {
-        if (language == null || language.trim().isEmpty()) return null;
-        for (TextToSpeechLanguage ttsLanguage : TextToSpeechLanguage.values()) {
-            if (ttsLanguage.getLanguage().equals(language)) {
-                return ttsLanguage;
-            }
-        }
-        return UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

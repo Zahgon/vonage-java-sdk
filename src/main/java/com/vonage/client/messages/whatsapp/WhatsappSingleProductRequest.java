@@ -26,93 +26,87 @@ import java.util.*;
  */
 public final class WhatsappSingleProductRequest extends WhatsappRequest {
 
-	WhatsappSingleProductRequest(Builder builder) {
-		super(builder, MessageType.CUSTOM);
-		Map<String, Object> action = new LinkedHashMap<>(4);
-		action.put("catalog_id", Objects.requireNonNull(
-				builder.catalogId, "Catalog ID is required."
-		));
-		action.put("product_retailer_id", Objects.requireNonNull(
-				builder.productRetailerId, "Product retailer ID is required."
-		));
-		Map<String, Object> interactive = new LinkedHashMap<>(8);
-		interactive.put("type", "product");
-		if (builder.bodyText != null) {
-			interactive.put("body", Collections.singletonMap("text", builder.bodyText));
-		}
-		if (builder.footerText != null) {
-			interactive.put("footer", Collections.singletonMap("text", builder.footerText));
-		}
-		interactive.put("action", action);
-		custom.put("type", "interactive");
-		custom.put("interactive", interactive);
-	}
+    WhatsappSingleProductRequest(Builder builder) {
+        super(builder, MessageType.CUSTOM);
+        Map<String, Object> action = new LinkedHashMap<>(4);
+        action.put("catalog_id", Objects.requireNonNull(builder.catalogId, "Catalog ID is required."));
+        action.put("product_retailer_id", Objects.requireNonNull(builder.productRetailerId, "Product retailer ID is required."));
+        Map<String, Object> interactive = new LinkedHashMap<>(8);
+        interactive.put("type", "product");
+        if (builder.bodyText != null) {
+            interactive.put("body", Collections.singletonMap("text", builder.bodyText));
+        }
+        if (builder.footerText != null) {
+            interactive.put("footer", Collections.singletonMap("text", builder.footerText));
+        }
+        interactive.put("action", action);
+        custom.put("type", "interactive");
+        custom.put("interactive", interactive);
+    }
 
-	@Override
-	public Map<String, ?> getCustom() {
-		return super.getCustom();
-	}
+    @Override
+    public Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappSingleProductRequest, Builder> {
-		String bodyText, footerText, catalogId, productRetailerId;
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappSingleProductRequest, Builder> {
 
-		Builder() {}
+        String bodyText, footerText, catalogId, productRetailerId;
 
-		/**
-		 * (REQUIRED)
-		 * ID for the catalog you want to use for this message. Retrieve this ID via Commerce Manager.
-		 *
-		 * @param catalogId The catalog ID.
-		 * @return This builder.
-		 */
-		public Builder catalogId(String catalogId) {
-			this.catalogId = catalogId;
-			return this;
-		}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * A product’s unique identifier.
-		 *
-		 * @param productRetailerId The product ID.
-		 * @return This builder.
-		 */
-		public Builder productRetailerId(String productRetailerId) {
-			this.productRetailerId = productRetailerId;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * ID for the catalog you want to use for this message. Retrieve this ID via Commerce Manager.
+         *
+         * @param catalogId The catalog ID.
+         * @return This builder.
+         */
+        public Builder catalogId(String catalogId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * The main message text.
-		 *
-		 * @param bodyText The body text.
-		 * @return This builder.
-		 */
-		public Builder bodyText(String bodyText) {
-			this.bodyText = bodyText;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * A product’s unique identifier.
+         *
+         * @param productRetailerId The product ID.
+         * @return This builder.
+         */
+        public Builder productRetailerId(String productRetailerId) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * The text which appears at the end of the message.
-		 *
-		 * @param footerText The footer text.
-		 * @return This builder.
-		 */
-		public Builder footerText(String footerText) {
-			this.footerText = footerText;
-			return this;
-		}
+        /**
+         * (OPTIONAL)
+         * The main message text.
+         *
+         * @param bodyText The body text.
+         * @return This builder.
+         */
+        public Builder bodyText(String bodyText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappSingleProductRequest build() {
-			return new WhatsappSingleProductRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * The text which appears at the end of the message.
+         *
+         * @param footerText The footer text.
+         * @return This builder.
+         */
+        public Builder footerText(String footerText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappSingleProductRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

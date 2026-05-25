@@ -26,16 +26,13 @@ import com.vonage.client.messages.MessageStatus;
  * @since 8.1.0
  */
 public enum ConversationType {
-    MARKETING,
-    UTILITY,
-    AUTHENTICATION,
-    REFERRAL_CONVERSION,
-    SERVICE;
+
+    MARKETING, UTILITY, AUTHENTICATION, REFERRAL_CONVERSION, SERVICE;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +44,6 @@ public enum ConversationType {
      */
     @JsonCreator
     public static ConversationType fromString(String value) {
-        return Jsonable.fromString(value, ConversationType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

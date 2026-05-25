@@ -23,43 +23,43 @@ import com.vonage.client.common.MessageType;
 import java.util.UUID;
 
 public abstract class WhatsappRequest extends MessageRequest {
-	final Context context;
 
-	protected WhatsappRequest(Builder<?, ?> builder, MessageType messageType) {
-		super(builder, Channel.WHATSAPP, messageType);
+    final Context context;
+
+    protected WhatsappRequest(Builder<?, ?> builder, MessageType messageType) {
+        super(builder, Channel.WHATSAPP, messageType);
         context = builder.messageUuid != null ? new Context(builder.messageUuid) : null;
-	}
+    }
 
-	@Override
-	protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
-		this.from = new E164(from).toString();
-		this.to = new E164(to).toString();
-	}
+    @Override
+    protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("context")
-	public Context getContext() {
-		return context;
-	}
+    @JsonProperty("context")
+    public Context getContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<M extends WhatsappRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
-		UUID messageUuid;
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<M extends WhatsappRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
 
-		/**
-		 * (REQUIRED for replies and reaction messages)
-		 * An optional context used for quoting/replying to a specific message in a conversation. When used,
-		 * the WhatsApp UI will display the new message along with a contextual bubble that displays the
-		 * quoted/replied to message's content.<br>
-		 * This field is the UUID of the message being replied to or quoted.
-		 *
-		 * @param messageUuid The context's message UUID as a string.
-		 *
-		 * @return This builder.
-		 * @since 8.7.0
-		 */
-		public B contextMessageId(String messageUuid) {
-			this.messageUuid = UUID.fromString(messageUuid);
-			return (B) this;
-		}
-	}
+        UUID messageUuid;
+
+        /**
+         * (REQUIRED for replies and reaction messages)
+         * An optional context used for quoting/replying to a specific message in a conversation. When used,
+         * the WhatsApp UI will display the new message along with a contextual bubble that displays the
+         * quoted/replied to message's content.<br>
+         * This field is the UUID of the message being replied to or quoted.
+         *
+         * @param messageUuid The context's message UUID as a string.
+         *
+         * @return This builder.
+         * @since 8.7.0
+         */
+        public B contextMessageId(String messageUuid) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

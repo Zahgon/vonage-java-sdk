@@ -21,13 +21,16 @@ import com.vonage.client.JsonableBaseObject;
  * DTMF (Dial Tone Multi Frequency) settings for Input Actions that will be added to a NCCO object.
  */
 public class DtmfSettings extends JsonableBaseObject {
+
     private Integer timeOut, maxDigits;
+
     private Boolean submitOnHash;
 
     /**
      * Constructor used by Jackson.
      */
-    DtmfSettings() {}
+    DtmfSettings() {
+    }
 
     private DtmfSettings(Builder builder) {
         submitOnHash = builder.submitOnHash;
@@ -45,7 +48,7 @@ public class DtmfSettings extends JsonableBaseObject {
      * @return The DTMF input timeout in seconds as an integer, or {@code null} if unspecified.
      */
     public Integer getTimeOut() {
-        return timeOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +57,7 @@ public class DtmfSettings extends JsonableBaseObject {
      * @return The number of digits as an integer, or {@code null} if unspecified.
      */
     public Integer getMaxDigits() {
-        return maxDigits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +66,7 @@ public class DtmfSettings extends JsonableBaseObject {
      * @return {@code true} if the input is submitted on {@code #}, or {@code null} if unspecified.
      */
     public Boolean isSubmitOnHash() {
-        return submitOnHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +76,7 @@ public class DtmfSettings extends JsonableBaseObject {
      * @since 8.9.4
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,10 +85,13 @@ public class DtmfSettings extends JsonableBaseObject {
      * @since 8.9.4
      */
     public static final class Builder {
+
         private Integer timeOut, maxDigits;
+
         private Boolean submitOnHash;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * The result of the callee's activity is sent to the {@code eventUrl} webhook endpoint
@@ -95,8 +101,7 @@ public class DtmfSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder timeOut(int timeOut) {
-            this.timeOut = timeOut;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -106,8 +111,7 @@ public class DtmfSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder maxDigits(int maxDigits) {
-            this.maxDigits = maxDigits;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -120,8 +124,7 @@ public class DtmfSettings extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder submitOnHash(boolean submitOnHash) {
-            this.submitOnHash = submitOnHash;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -130,7 +133,7 @@ public class DtmfSettings extends JsonableBaseObject {
          * @return A new DtmfSettings instance.
          */
         public DtmfSettings build() {
-            return new DtmfSettings(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

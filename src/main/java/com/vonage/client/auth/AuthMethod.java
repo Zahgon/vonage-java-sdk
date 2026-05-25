@@ -19,7 +19,7 @@ public interface AuthMethod extends Comparable<AuthMethod> {
 
     @Override
     default int compareTo(AuthMethod other) {
-        return Integer.compare(this.getSortKey(), other.getSortKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getSortKey();

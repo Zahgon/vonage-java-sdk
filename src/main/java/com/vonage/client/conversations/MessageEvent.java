@@ -27,7 +27,8 @@ import java.util.Map;
  */
 public final class MessageEvent extends EventWithBody<MessageEventBody> {
 
-    MessageEvent() {}
+    MessageEvent() {
+    }
 
     MessageEvent(Builder builder) {
         super(builder);
@@ -41,7 +42,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public MessageType getMessageType() {
-        return body.messageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +52,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public String getText() {
-        return body.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,14 +62,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public URI getUrl() {
-        switch (getMessageType()) {
-            default: return null;
-            case FILE: return body.file.url;
-            case IMAGE: return body.image.url;
-            case AUDIO: return body.audio.url;
-            case VIDEO: return body.video.url;
-            case VCARD: return body.vcard.url;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +72,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public Location getLocation() {
-        return body.location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +83,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public WhatsappTemplate getTemplate() {
-        return body.template;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +94,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      */
     @JsonIgnore
     public Map<String, ?> getCustom() {
-        return body.custom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,18 +105,24 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
      * @return A new Builder.
      */
     public static Builder builder(MessageType messageType) {
-        return new Builder(messageType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for configuring parameters of the event request.
      */
     public static final class Builder extends EventWithBody.Builder<MessageEvent, Builder> {
+
         final MessageType messageType;
+
         String text;
+
         URI url;
+
         Location location;
+
         WhatsappTemplate template;
+
         Map<String, ?> custom;
 
         Builder(MessageType messageType) {
@@ -138,8 +138,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
          * @return This builder.
          */
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -150,8 +149,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
          * @return This builder.
          */
         public Builder url(String url) {
-            this.url = URI.create(url);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -162,8 +160,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
          * @return This builder.
          */
         public Builder location(Location location) {
-            this.location = location;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -175,8 +172,7 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
          * @since 8.19.0
          */
         public Builder template(WhatsappTemplate template) {
-            this.template = template;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -188,13 +184,12 @@ public final class MessageEvent extends EventWithBody<MessageEventBody> {
          * @since 8.19.0
          */
         public Builder custom(Map<String, ?> custom) {
-            this.custom = custom;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MessageEvent build() {
-            return new MessageEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

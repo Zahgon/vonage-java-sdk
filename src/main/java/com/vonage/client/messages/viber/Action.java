@@ -23,34 +23,27 @@ import java.net.URI;
  * @since 7.2.0
  */
 public final class Action extends JsonableBaseObject {
-	private final URI url;
-	private final String text;
 
-	private Action(String url, String text) {
-		this.url = URI.create(url);
-		this.text = text;
-	}
+    private final URI url;
 
-	static Action construct(String url, String text) {
-		boolean noUrl = url == null || url.isEmpty(), noText = text == null || text.isEmpty();
-		if (noUrl && noText) {
-			return null;
-		}
-		else if (noUrl || noText) {
-			throw new IllegalStateException("Both URL and text are required for Action.");
-		}
-		else {
-			return new Action(url, text);
-		}
-	}
+    private final String text;
 
-	@JsonProperty("url")
-	public URI getUrl() {
-		return url;
-	}
+    private Action(String url, String text) {
+        this.url = URI.create(url);
+        this.text = text;
+    }
 
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    static Action construct(String url, String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("url")
+    public URI getUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

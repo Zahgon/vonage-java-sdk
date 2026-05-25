@@ -20,92 +20,95 @@ import com.vonage.client.common.MessageType;
 import java.util.List;
 
 public final class WhatsappTemplateRequest extends WhatsappRequest {
-	final Template template;
-	final Whatsapp whatsapp;
 
-	WhatsappTemplateRequest(Builder builder) {
-		super(builder, MessageType.TEMPLATE);
-		template = new Template(builder.name, builder.parameters);
-		whatsapp = new Whatsapp(builder.policy, builder.locale);
-	}
+    final Template template;
 
-	@JsonProperty("template")
-	public Template getTemplate() {
-		return template;
-	}
+    final Whatsapp whatsapp;
 
-	@JsonProperty("whatsapp")
-	public Whatsapp getWhatsapp() {
-		return whatsapp;
-	}
+    WhatsappTemplateRequest(Builder builder) {
+        super(builder, MessageType.TEMPLATE);
+        template = new Template(builder.name, builder.parameters);
+        whatsapp = new Whatsapp(builder.policy, builder.locale);
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    @JsonProperty("template")
+    public Template getTemplate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappTemplateRequest, Builder> {
-		String name;
-		List<String> parameters;
-		Locale locale = Locale.ENGLISH;
-		Policy policy;
+    @JsonProperty("whatsapp")
+    public Whatsapp getWhatsapp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The name of the template. For WhatsApp use your WhatsApp namespace (available via Facebook Business Manager),
-		 * followed by a colon : and the name of the template to use.
-		 *
-		 * @param name The template name.
-		 * @return This builder.
-		 */
-		public Builder name(String name) {
-			this.name = name;
-			return this;
-		}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappTemplateRequest, Builder> {
 
-		/**
-		 * (OPTIONAL)
-		 * The parameters are an array of strings, with the first being substituted for {{1}} in the template,
-		 * the second being {{2}} etc. You can find the full list of supported parameters on WhatsApp's
-		 * <a href=https://developers.facebook.com/docs/whatsapp/on-premises/reference/messages#message-templates>
-		 * messages parameters documentation</a>.
-		 *
-		 * @param parameters The list of template parameters.
-		 * @return This builder.
-		 */
-		public Builder parameters(List<String> parameters) {
-			this.parameters = parameters;
-			return this;
-		}
+        String name;
 
-		/**
-		 * (OPTIONAL)
-		 * Policy for resolving what language template to use.
-		 *
-		 * @param policy The policy field.
-		 * @return This builder.
-		 */
-		public Builder policy(Policy policy) {
-			this.policy = policy;
-			return this;
-		}
+        List<String> parameters;
 
-		/**
-		 * (REQUIRED)
-		 * The BCP 47 language of the template. Defaults to {@linkplain Locale#ENGLISH} if not set.
-		 * 
-		 * @param locale The {@link Locale}.
-		 * @return This builder.
-		 */
-		public Builder locale(Locale locale) {
-			this.locale = locale;
-			return this;
-		}
+        Locale locale = Locale.ENGLISH;
 
-		@Override
-		public WhatsappTemplateRequest build() {
-			return new WhatsappTemplateRequest(this);
-		}
-	}
+        Policy policy;
+
+        Builder() {
+        }
+
+        /**
+         * (REQUIRED)
+         * The name of the template. For WhatsApp use your WhatsApp namespace (available via Facebook Business Manager),
+         * followed by a colon : and the name of the template to use.
+         *
+         * @param name The template name.
+         * @return This builder.
+         */
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The parameters are an array of strings, with the first being substituted for {{1}} in the template,
+         * the second being {{2}} etc. You can find the full list of supported parameters on WhatsApp's
+         * <a href=https://developers.facebook.com/docs/whatsapp/on-premises/reference/messages#message-templates>
+         * messages parameters documentation</a>.
+         *
+         * @param parameters The list of template parameters.
+         * @return This builder.
+         */
+        public Builder parameters(List<String> parameters) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Policy for resolving what language template to use.
+         *
+         * @param policy The policy field.
+         * @return This builder.
+         */
+        public Builder policy(Policy policy) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The BCP 47 language of the template. Defaults to {@linkplain Locale#ENGLISH} if not set.
+         *
+         * @param locale The {@link Locale}.
+         * @return This builder.
+         */
+        public Builder locale(Locale locale) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappTemplateRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

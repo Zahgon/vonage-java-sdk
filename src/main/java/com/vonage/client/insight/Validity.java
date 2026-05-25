@@ -28,26 +28,24 @@ import com.vonage.client.Jsonable;
  * This is applicable to mobile numbers only.
  */
 public enum Validity {
-	@JsonEnumDefaultValue UNKNOWN,
-	VALID,
-	NOT_VALID,
-	INFERRED,
-	INFERRED_NOT_VALID;
 
-	/**
-	 * Convert a string value to a Validity enum.
-	 *
-	 * @param name The string value to convert.
-	 *
-	 * @return The validity as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static Validity fromString(String name) {
-		return Jsonable.fromString(name, Validity.class);
-	}
+    @JsonEnumDefaultValue
+    UNKNOWN, VALID, NOT_VALID, INFERRED, INFERRED_NOT_VALID;
 
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    /**
+     * Convert a string value to a Validity enum.
+     *
+     * @param name The string value to convert.
+     *
+     * @return The validity as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static Validity fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

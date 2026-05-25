@@ -25,9 +25,11 @@ import java.util.UUID;
  * @since 8.5.0
  */
 public final class ConnectResponse extends JsonableBaseObject {
+
     private UUID id, connectionId;
 
-    ConnectResponse() {}
+    ConnectResponse() {
+    }
 
     /**
      * A unique identifier for the Audio Connector WebSocket connection.
@@ -36,7 +38,7 @@ public final class ConnectResponse extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public UUID getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,6 +48,6 @@ public final class ConnectResponse extends JsonableBaseObject {
      */
     @JsonProperty("connectionId")
     public UUID getConnectionId() {
-        return connectionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

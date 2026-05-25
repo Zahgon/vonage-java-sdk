@@ -9,6 +9,7 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.20.0
  */
 public class HangupReason extends JsonableBaseObject {
+
     private String text, code, sipCode;
 
     /**
@@ -18,7 +19,7 @@ public class HangupReason extends JsonableBaseObject {
      */
     @JsonProperty("text")
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,7 +29,7 @@ public class HangupReason extends JsonableBaseObject {
      */
     @JsonProperty("code")
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,6 +39,6 @@ public class HangupReason extends JsonableBaseObject {
      */
     @JsonProperty("sip_code")
     public String getSipCode() {
-        return sipCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

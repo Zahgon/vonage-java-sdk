@@ -18,7 +18,9 @@ package com.vonage.client.verify;
 import com.vonage.client.VonageClientException;
 
 public class VerifyException extends VonageClientException {
+
     private final VerifyStatus status;
+
     private final String errorText;
 
     public VerifyException(VerifyStatus status, String errorText) {
@@ -28,10 +30,10 @@ public class VerifyException extends VonageClientException {
     }
 
     public VerifyStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,16 +29,12 @@ import java.util.Date;
  * See the <a href="https://developer.vonage.com/messaging/conversion-api/overview">Conversion API documentation</a>.
  */
 public class ConversionClient {
+
     final RestEndpoint<ConversionRequest, Void> conversionEndpoint;
 
     @SuppressWarnings("unchecked")
     public ConversionClient(HttpWrapper wrapper) {
-        conversionEndpoint = DynamicEndpoint.<ConversionRequest, Void> builder(Void.class)
-                .pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getApiBaseUri() +
-                        "/conversions/" + req.getType().name().toLowerCase()
-                )
-                .authMethod(ApiKeyHeaderAuthMethod.class)
-                .requestMethod(HttpMethod.POST).wrapper(wrapper).build();
+        conversionEndpoint = DynamicEndpoint.<ConversionRequest, Void>builder(Void.class).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getApiBaseUri() + "/conversions/" + req.getType().name().toLowerCase()).authMethod(ApiKeyHeaderAuthMethod.class).requestMethod(HttpMethod.POST).wrapper(wrapper).build();
     }
 
     /**
@@ -52,10 +48,7 @@ public class ConversionClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      * @throws VonageResponseParseException if the response from the API could not be parsed.
      */
-    public void submitConversion(Type type,
-                                 String messageId,
-                                 boolean delivered,
-                                 Date timestamp) throws VonageResponseParseException, VonageClientException {
-        conversionEndpoint.execute(new ConversionRequest(type, messageId, delivered, timestamp));
+    public void submitConversion(Type type, String messageId, boolean delivered, Date timestamp) throws VonageResponseParseException, VonageClientException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

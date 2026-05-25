@@ -24,8 +24,11 @@ import com.vonage.client.voice.ncco.Ncco;
  * Represents the destination of a transfer action in {@link TransferCallPayload#getDestination()}.
  */
 class TransferDestination extends JsonableBaseObject {
+
     private final Type type;
+
     private final String[] urls;
+
     private final Ncco ncco;
 
     /**
@@ -55,7 +58,7 @@ class TransferDestination extends JsonableBaseObject {
      */
     public TransferDestination(Type type, String url, Ncco ncco) {
         this.type = type;
-        this.urls = url != null ? new String[]{url} : null;
+        this.urls = url != null ? new String[] { url } : null;
         this.ncco = ncco;
     }
 
@@ -66,7 +69,7 @@ class TransferDestination extends JsonableBaseObject {
      */
     @JsonProperty("type")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +79,7 @@ class TransferDestination extends JsonableBaseObject {
      */
     @JsonProperty("url")
     public String[] getUrl() {
-        return urls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,19 +89,20 @@ class TransferDestination extends JsonableBaseObject {
      */
     @JsonProperty("ncco")
     public Ncco getNcco() {
-        return ncco;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Represents the destination type.
      */
     public enum Type {
+
         NCCO;
 
         @JsonValue
         @Override
         public String toString() {
-            return name().toLowerCase();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

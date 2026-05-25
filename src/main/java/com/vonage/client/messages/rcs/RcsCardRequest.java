@@ -25,52 +25,54 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public final class RcsCardRequest extends RcsRequest {
-	private RcsCard card;
 
-	RcsCardRequest(Builder builder) {
-		super(builder, MessageType.CARD);
-		this.card = Objects.requireNonNull(builder.card, "Card is required.");
-	}
+    private RcsCard card;
 
-	/**
-	 * The card to send.
-	 *
-	 * @return The RCS card object.
-	 */
-	@JsonProperty("card")
-	public RcsCard getCard() {
-		return card;
-	}
+    RcsCardRequest(Builder builder) {
+        super(builder, MessageType.CARD);
+        this.card = Objects.requireNonNull(builder.card, "Card is required.");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * The card to send.
+     *
+     * @return The RCS card object.
+     */
+    @JsonProperty("card")
+    public RcsCard getCard() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends RcsRequest.Builder<RcsCardRequest, Builder> {
-		private RcsCard card;
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends RcsRequest.Builder<RcsCardRequest, Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * The card to send.
-		 *
-		 * @param card The RCS card object.
-		 * @return This builder.
-		 */
-		public Builder card(RcsCard card) {
-			this.card = card;
-			return this;
-		}
+        private RcsCard card;
 
-		@Override
-		public RcsCardRequest build() {
-			return new RcsCardRequest(this);
-		}
-	}
+        Builder() {
+        }
+
+        /**
+         * (REQUIRED)
+         * The card to send.
+         *
+         * @param card The RCS card object.
+         * @return This builder.
+         */
+        public Builder card(RcsCard card) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public RcsCardRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

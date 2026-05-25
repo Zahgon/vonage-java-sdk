@@ -23,13 +23,18 @@ import java.util.List;
  * HAL response returned from {@link ApplicationClient#listApplications(ListApplicationRequest)}.
  */
 public class ApplicationList extends HalPageResponse {
-    @JsonProperty("_embedded") private Embedded embedded;
+
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
     private static class Embedded {
-        @JsonProperty("applications") List<Application> applications;
+
+        @JsonProperty("applications")
+        List<Application> applications;
     }
 
-    ApplicationList() {}
+    ApplicationList() {
+    }
 
     /**
      * Retrieves the embedded resource contents.
@@ -37,6 +42,6 @@ public class ApplicationList extends HalPageResponse {
      * @return The list of applications.
      */
     public List<Application> getApplications() {
-        return embedded != null ? embedded.applications : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

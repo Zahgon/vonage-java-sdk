@@ -23,7 +23,9 @@ import java.util.stream.Collectors;
  * This class encapsulates a request to search for available Vonage Virtual Numbers.
  */
 public class SearchNumbersFilter extends BaseNumbersFilter {
+
     private final Feature[] features;
+
     private final Type type;
 
     private SearchNumbersFilter(Builder builder) {
@@ -38,7 +40,7 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
      * @return The capabilities to search for as an enum array, or {@code null} if unspecified.
      */
     public Feature[] getFeatures() {
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,17 +49,12 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
      * @return The number type as an enum, or {@code null} if unspecified.
      */
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        if (features != null && features.length > 0) {
-            params.put("features", Arrays.stream(features).map(Feature::toString).collect(Collectors.joining(",")));
-        }
-        conditionalAdd("type", type);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +64,7 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,10 +73,13 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public static final class Builder extends BaseNumbersFilter.Builder<SearchNumbersFilter, Builder> {
+
         private Feature[] features;
+
         private Type type;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * Set this parameter to find numbers that have one or more features.
@@ -88,10 +88,7 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
          * @return This builder.
          */
         public Builder features(Feature... features) {
-            if (features != null) {
-                this.features = Arrays.stream(features).distinct().toArray(Feature[]::new);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -101,13 +98,12 @@ public class SearchNumbersFilter extends BaseNumbersFilter {
          * @return This builder.
          */
         public Builder type(Type type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SearchNumbersFilter build() {
-            return new SearchNumbersFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

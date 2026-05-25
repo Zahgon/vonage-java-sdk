@@ -25,96 +25,93 @@ import java.util.Objects;
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, visible = true)
 public class Websocket extends Channel {
-	private URI uri;
-	private ContentType contentType;
-	private Map<String, ?> headers;
 
-	protected Websocket() {}
+    private URI uri;
 
-	public Websocket(String uri) {
-		Objects.requireNonNull(uri, "Websocket URI is required");
-		if (!(uri.startsWith("ws://") || uri.startsWith("wss://"))) {
-			throw new IllegalArgumentException("Invalid websocket URI protocol.");
-		}
-		this.uri = URI.create(uri);
-	}
+    private ContentType contentType;
 
-	public Websocket(String uri, ContentType contentType, Map<String, ?> headers) {
-		this(uri);
-		this.contentType = contentType;
-		this.headers = headers;
-	}
+    private Map<String, ?> headers;
 
-	/**
-	 * Full URI of the websocket.
-	 *
-	 * @return The websocket URI, or {@code null} if not set.
-	 */
-	@JsonProperty("uri")
-	public URI getUri() {
-		return uri;
-	}
+    protected Websocket() {
+    }
 
-	/**
-	 * MIME type of the content sent over the websocket.
-	 *
-	 * @return The media content type as an enum, or {@code null} if unknown.
-	 */
-	@JsonProperty("content-type")
-	public ContentType getContentType() {
-		return contentType;
-	}
+    public Websocket(String uri) {
+        Objects.requireNonNull(uri, "Websocket URI is required");
+        if (!(uri.startsWith("ws://") || uri.startsWith("wss://"))) {
+            throw new IllegalArgumentException("Invalid websocket URI protocol.");
+        }
+        this.uri = URI.create(uri);
+    }
 
-	/**
-	 * Custom properties to add to the header.
-	 *
-	 * @return Header properties as a Map, or {@code null} if not set.
-	 */
-	@JsonProperty("headers")
-	public Map<String, ?> getHeaders() {
-		return headers;
-	}
+    public Websocket(String uri, ContentType contentType, Map<String, ?> headers) {
+        this(uri);
+        this.contentType = contentType;
+        this.headers = headers;
+    }
 
-	/**
-	 * Represents the possible content types for a Websocket.
-	 */
-	public enum ContentType {
-		/**
-		 * audio/l16 with bitrate of 8000.
-		 */
-		AUDIO_L16_8K("audio/l16;rate=8000"),
+    /**
+     * Full URI of the websocket.
+     *
+     * @return The websocket URI, or {@code null} if not set.
+     */
+    @JsonProperty("uri")
+    public URI getUri() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * audio/l16 with bitrate of 16000.
-		 */
-		AUDIO_L16_16K("audio/l16;rate=16000"),
+    /**
+     * MIME type of the content sent over the websocket.
+     *
+     * @return The media content type as an enum, or {@code null} if unknown.
+     */
+    @JsonProperty("content-type")
+    public ContentType getContentType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * audio/l16 with bitrate of 24000.
-		 */
-		AUDIO_L16_24K("audio/l16;rate=24000");
+    /**
+     * Custom properties to add to the header.
+     *
+     * @return Header properties as a Map, or {@code null} if not set.
+     */
+    @JsonProperty("headers")
+    public Map<String, ?> getHeaders() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private final String value;
+    /**
+     * Represents the possible content types for a Websocket.
+     */
+    public enum ContentType {
 
-		ContentType(String ser) {
-			this.value = ser;
-		}
+        /**
+         * audio/l16 with bitrate of 8000.
+         */
+        AUDIO_L16_8K("audio/l16;rate=8000"),
+        /**
+         * audio/l16 with bitrate of 16000.
+         */
+        AUDIO_L16_16K("audio/l16;rate=16000"),
+        /**
+         * audio/l16 with bitrate of 24000.
+         */
+        AUDIO_L16_24K("audio/l16;rate=24000");
 
-		@JsonValue
-		@Override
-		public String toString() {
-			return value;
-		}
+        private final String value;
 
-		@JsonCreator
-		public static ContentType fromString(String value) {
-			if (value == null) return null;
-			switch (value.toLowerCase()) {
-				case ("audio/l16;rate=8000"): return AUDIO_L16_8K;
-				case ("audio/l16;rate=16000"): return AUDIO_L16_16K;
-				case ("audio/l16;rate=24000"): return AUDIO_L16_24K;
-				default: throw new IllegalArgumentException("Unknown content-type: "+value);
-			}
-		}
-	}
+        ContentType(String ser) {
+            this.value = ser;
+        }
+
+        @JsonValue
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @JsonCreator
+        public static ContentType fromString(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

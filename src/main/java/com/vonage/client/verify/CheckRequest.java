@@ -22,6 +22,7 @@ import java.util.Map;
  * Request wrapper used in {@link VerifyClient#check(String, String)}.
  */
 class CheckRequest extends AbstractQueryParamsRequest {
+
     private final String requestId, code;
 
     /**
@@ -40,10 +41,10 @@ class CheckRequest extends AbstractQueryParamsRequest {
             throw new IllegalArgumentException("code is required");
         }
         if (requestId.length() > 32) {
-            throw new IllegalArgumentException("request_id '"+requestId+"' is longer than 32 characters");
+            throw new IllegalArgumentException("request_id '" + requestId + "' is longer than 32 characters");
         }
         if (code.length() < 4 || code.length() > 6) {
-            throw new IllegalArgumentException("code '"+code+"' is not between 4 and 6 characters long");
+            throw new IllegalArgumentException("code '" + code + "' is not between 4 and 6 characters long");
         }
     }
 
@@ -53,7 +54,7 @@ class CheckRequest extends AbstractQueryParamsRequest {
      * @return The Verify request to check.
      */
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,14 +63,11 @@ class CheckRequest extends AbstractQueryParamsRequest {
      * @return The verification code entered by your user.
      */
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("request_id", requestId);
-        conditionalAdd("code", code);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

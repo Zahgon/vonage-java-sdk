@@ -24,7 +24,9 @@ import java.util.Map;
  * Utility methods for hashing strings.
  */
 public final class HashUtil {
-    private HashUtil() {}
+
+    private HashUtil() {
+    }
 
     private static final Map<HashType, AbstractHasher> HASH_TYPES;
 
@@ -49,7 +51,7 @@ public final class HashUtil {
      * @throws InvalidKeyException Only applicable to HMAC encoding types, when a bad key is provided.
      */
     public static String calculate(String input, HashType hashType) throws NoSuchAlgorithmException, InvalidKeyException {
-        return HASH_TYPES.get(hashType).calculate(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,6 +66,6 @@ public final class HashUtil {
      * @throws InvalidKeyException Only applicable to HMAC encoding types, when a bad key is provided.
      */
     public static String calculate(String input, String secretKey, HashType hashType) throws NoSuchAlgorithmException, InvalidKeyException {
-        return HASH_TYPES.get(hashType).calculate(input, secretKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

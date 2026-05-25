@@ -23,22 +23,24 @@ import java.util.UUID;
  * Response returned when verification fails (i.e. returns a non-2xx status code).
  */
 public final class VerifyResponseException extends VonageApiResponseException {
-	UUID requestId;
 
-	VerifyResponseException() {}
+    UUID requestId;
 
-	@Override
-	protected void setStatusCode(int statusCode) {
-		super.setStatusCode(statusCode);
-	}
+    VerifyResponseException() {
+    }
 
-	/**
-	 * The request ID, if the status code is 409 for a failed outbound request.
-	 *
-	 * @return The request ID, or {@code null} if not applicable / available.
-	 */
-	@JsonProperty("request_id")
-	public UUID getRequestId() {
-		return requestId;
-	}
+    @Override
+    protected void setStatusCode(int statusCode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The request ID, if the status code is 409 for a failed outbound request.
+     *
+     * @return The request ID, or {@code null} if not applicable / available.
+     */
+    @JsonProperty("request_id")
+    public UUID getRequestId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

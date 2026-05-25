@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class EphemeralEvent extends GenericEvent {
 
-    private EphemeralEvent() {}
+    private EphemeralEvent() {
+    }
 
     private EphemeralEvent(Builder builder) {
         super(builder);
@@ -32,17 +33,18 @@ public final class EphemeralEvent extends GenericEvent {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends GenericEvent.Builder<EphemeralEvent, Builder> {
+
         Builder() {
             super(EventType.EPHEMERAL);
         }
 
         @Override
         public EphemeralEvent build() {
-            return new EphemeralEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

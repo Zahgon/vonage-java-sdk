@@ -25,6 +25,7 @@ import java.util.Objects;
  * Base request query parameters for the intermediate three-legged OAuth2 check network authentication.
  */
 public abstract class AuthRequest implements QueryParamsRequest {
+
     final Map<String, String> params = new LinkedHashMap<>(8);
 
     /**
@@ -35,13 +36,11 @@ public abstract class AuthRequest implements QueryParamsRequest {
      */
     protected AuthRequest(String msisdn, FraudPreventionDetectionScope scope) {
         params.put("login_hint", "tel:+" + new E164(msisdn));
-        params.put("scope", "openid dpv:FraudPreventionAndDetection#" +
-                Objects.requireNonNull(scope, "Scope is required.")
-        );
+        params.put("scope", "openid dpv:FraudPreventionAndDetection#" + Objects.requireNonNull(scope, "Scope is required."));
     }
 
     @Override
     public final Map<String, String> makeParams() {
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

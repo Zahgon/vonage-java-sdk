@@ -24,17 +24,19 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.2.0
  */
 public final class Profile extends JsonableBaseObject {
-	private String name;
 
-	Profile() {}
+    private String name;
 
-	/**
-	 * The WhatsApp number's displayed profile name.
-	 *
-	 * @return The profile name.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    Profile() {
+    }
+
+    /**
+     * The WhatsApp number's displayed profile name.
+     *
+     * @return The profile name.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

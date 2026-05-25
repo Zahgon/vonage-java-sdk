@@ -24,37 +24,39 @@ import com.vonage.client.JsonableBaseObject;
  * @since 7.2.0
  */
 public final class Reply extends JsonableBaseObject {
-	private String id, title, description;
 
-	Reply() {}
+    private String id, title, description;
 
-	/**
-	 * An identifier to help identify the exact interactive message response.
-	 *
-	 * @return The reply ID.
-	 */
-	@JsonProperty("id")
-	public String getId() {
-		return id;
-	}
+    Reply() {
+    }
 
-	/**
-	 * The title displayed on the interactive option chosen.
-	 *
-	 * @return The chosen option's title.
-	 */
-	@JsonProperty("title")
-	public String getTitle() {
-		return title;
-	}
+    /**
+     * An identifier to help identify the exact interactive message response.
+     *
+     * @return The reply ID.
+     */
+    @JsonProperty("id")
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A description that may be added to the interactive options presented (available only on interactive lists).
-	 *
-	 * @return The description, or {@code null} if not applicable.
-	 */
-	@JsonProperty("description")
-	public String getDescription() {
-		return description;
-	}
+    /**
+     * The title displayed on the interactive option chosen.
+     *
+     * @return The chosen option's title.
+     */
+    @JsonProperty("title")
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * A description that may be added to the interactive options presented (available only on interactive lists).
+     *
+     * @return The description, or {@code null} if not applicable.
+     */
+    @JsonProperty("description")
+    public String getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

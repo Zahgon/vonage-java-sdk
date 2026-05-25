@@ -26,58 +26,66 @@ import java.util.regex.Pattern;
  * @since 8.13.0
  */
 public final class Template extends JsonableBaseObject {
-	private static final Pattern NAME_REGEX = Pattern.compile("^[a-zA-Z0-9_\\-]+$");
-	private boolean isUpdateRequest;
-	@JsonProperty("name") private String name;
-	@JsonProperty("is_default") private Boolean isDefault;
-	@JsonProperty("template_id") UUID id;
 
-	private Template() {}
+    private static final Pattern NAME_REGEX = Pattern.compile("^[a-zA-Z0-9_\\-]+$");
 
-	Template(String name, Boolean isDefault, UUID id) {
-		if ((this.name = name) != null && !NAME_REGEX.matcher(name).matches()) {
-			throw new IllegalArgumentException("Invalid template name. Must match pattern: "+NAME_REGEX.pattern());
-		}
-		if ((this.isDefault = isDefault) == null && name == null) {
-			throw new IllegalArgumentException("Must provide at least one field to update.");
-		}
-		this.id = id;
-		isUpdateRequest = true;
-	}
+    private boolean isUpdateRequest;
 
-	/**
-	 * Reference name for the template.
-	 *
-	 * @return The template name.
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    @JsonProperty("name")
+    private String name;
 
-	/**
-	 * Unique template identifier.
-	 *
-	 * @return The template ID, or {@code null} if this is a request object.
-	 */
-	@JsonProperty("template_id")
-	public UUID getId() {
-		return isUpdateRequest ? null : id;
-	}
+    @JsonProperty("is_default")
+    private Boolean isDefault;
 
-	/**
-	 * Whether this is the default template.
-	 *
-	 * @return {@code true} if this is the default template, or {@code null} if this is a request object.
-	 */
-	@JsonProperty("is_default")
-	public Boolean isDefault() {
-		return isDefault;
-	}
+    @JsonProperty("template_id")
+    UUID id;
 
-	@Override
-	public void updateFromJson(String json) {
-		isUpdateRequest = false;
-		super.updateFromJson(json);
-	}
+    private Template() {
+    }
+
+    Template(String name, Boolean isDefault, UUID id) {
+        if ((this.name = name) != null && !NAME_REGEX.matcher(name).matches()) {
+            throw new IllegalArgumentException("Invalid template name. Must match pattern: " + NAME_REGEX.pattern());
+        }
+        if ((this.isDefault = isDefault) == null && name == null) {
+            throw new IllegalArgumentException("Must provide at least one field to update.");
+        }
+        this.id = id;
+        isUpdateRequest = true;
+    }
+
+    /**
+     * Reference name for the template.
+     *
+     * @return The template name.
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Unique template identifier.
+     *
+     * @return The template ID, or {@code null} if this is a request object.
+     */
+    @JsonProperty("template_id")
+    public UUID getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Whether this is the default template.
+     *
+     * @return {@code true} if this is the default template, or {@code null} if this is a request object.
+     */
+    @JsonProperty("is_default")
+    public Boolean isDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void updateFromJson(String json) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

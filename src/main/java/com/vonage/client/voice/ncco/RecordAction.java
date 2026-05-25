@@ -30,19 +30,28 @@ import java.util.Collections;
  * set a synchronous condition, the Voice API immediately executes the next NCCO without recording.
  */
 public final class RecordAction extends JsonableBaseObject implements Action {
+
     private RecordingFormat format;
+
     private Integer endOnSilence, timeOut, channels;
+
     private Character endOnKey;
+
     private Boolean beepStart;
+
     private Collection<URI> eventUrl;
+
     private EventMethod eventMethod;
+
     private SplitRecording split;
+
     private TranscriptionSettings transcription;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    RecordAction() {}
+    RecordAction() {
+    }
 
     private RecordAction(Builder builder) {
         format = builder.format;
@@ -61,7 +70,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "record";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +80,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("format")
     public RecordingFormat getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +91,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("endOnSilence")
     public Integer getEndOnSilence() {
-        return endOnSilence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +101,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("endOnKey")
     public Character getEndOnKey() {
-        return endOnKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +112,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("timeOut")
     public Integer getTimeOut() {
-        return timeOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +122,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("beepStart")
     public Boolean getBeepStart() {
-        return beepStart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +134,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventUrl")
     public Collection<URI> getEventUrl() {
-        return eventUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +144,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("eventMethod")
     public EventMethod getEventMethod() {
-        return eventMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +154,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("split")
     public SplitRecording getSplit() {
-        return split;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +164,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("channels")
     public Integer getChannels() {
-        return channels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +175,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("transcription")
     public TranscriptionSettings getTranscription() {
-        return transcription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,22 +184,30 @@ public final class RecordAction extends JsonableBaseObject implements Action {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for a RecordAction. All fields are optional.
      */
     public static class Builder {
+
         private RecordingFormat format;
+
         private Character endOnKey;
+
         private Integer timeOut, channels, endOnSilence;
+
         private Boolean beepStart;
+
         private String eventUrl;
+
         private EventMethod eventMethod;
+
         private TranscriptionSettings transcription;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Record the Call in a specific format. The default value is {@link RecordingFormat#MP3}, or
@@ -201,8 +218,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder format(RecordingFormat format) {
-            this.format = format;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -214,8 +230,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder endOnSilence(int endOnSilence) {
-            this.endOnSilence = endOnSilence;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -226,8 +241,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder endOnKey(char endOnKey) {
-            this.endOnKey = endOnKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -239,8 +253,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder timeOut(int timeOut) {
-            this.timeOut = timeOut;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -251,8 +264,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder beepStart(boolean beepStart) {
-            this.beepStart = beepStart;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -265,8 +277,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventUrl(String eventUrl) {
-            this.eventUrl = eventUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -277,8 +288,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder eventMethod(EventMethod eventMethod) {
-            this.eventMethod = eventMethod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -291,8 +301,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder channels(int channels) {
-            this.channels = channels;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -304,8 +313,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @since 8.2.0
          */
         public Builder transcription(TranscriptionSettings transcription) {
-            this.transcription = transcription;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -314,7 +322,7 @@ public final class RecordAction extends JsonableBaseObject implements Action {
          * @return A new RecordAction object from the stored builder options.
          */
         public RecordAction build() {
-            return new RecordAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -25,9 +25,11 @@ import java.util.UUID;
  * @since 8.5.0
  */
 public final class CaptionsResponse extends JsonableBaseObject {
+
     private UUID captionsId;
 
-    CaptionsResponse() {}
+    CaptionsResponse() {
+    }
 
     /**
      * Unique identifier for the audio captioning session.
@@ -36,6 +38,6 @@ public final class CaptionsResponse extends JsonableBaseObject {
      */
     @JsonProperty("captionsId")
     public UUID getCaptionsId() {
-        return captionsId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

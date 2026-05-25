@@ -20,115 +20,119 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public class UpdateSubaccountRequest extends JsonableBaseObject {
-	@JsonIgnore final String subaccountApiKey;
-	private final String name;
-	private final Boolean usePrimaryAccountBalance, suspended;
 
-	UpdateSubaccountRequest(Builder builder) {
-		subaccountApiKey = AbstractTransfer.validateAccountKey(builder.subaccountApiKey, "Subaccount");
-		usePrimaryAccountBalance = builder.usePrimaryAccountBalance;
-		suspended = builder.suspended;
-		if ((name = builder.name) != null && (name.length() > 80 || name.trim().isEmpty())) {
-			throw new IllegalArgumentException("Name must be between 1 and 80 characters long.");
-		}
-		if (name == null && usePrimaryAccountBalance == null && suspended == null) {
-			throw new IllegalStateException("At least one property must be set for updating.");
-		}
-	}
+    @JsonIgnore
+    final String subaccountApiKey;
 
-	/**
-	 * (OPTIONAL) Name of the subaccount.
-	 * 
-	 * @return The updated subaccount name, or {@code null} if not set (the default).
-	 */
-	@JsonProperty("name")
-	public String getName() {
-		return name;
-	}
+    private final String name;
 
-	/**
-	 * (OPTIONAL) Whether to use the primary account's balance.
-	 * 
-	 * @return {@code true} if the balance is shared with the primary account or {@code null} if not set (the default).
-	 */
-	@JsonProperty("use_primary_account_balance")
-	public Boolean getUsePrimaryAccountBalance() {
-		return usePrimaryAccountBalance;
-	}
+    private final Boolean usePrimaryAccountBalance, suspended;
 
-	/**
-	 * (OPTIONAL) Whether to suspend this subaccount.
-	 * 
-	 * @return Whether this subaccount should be suspended, or {@code null} if not set (the default).
-	 */
-	@JsonProperty("suspended")
-	public Boolean getSuspended() {
-		return suspended;
-	}
-	
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @param subaccountApiKey (REQUIRED) The subaccount's API key.
-	 * 
-	 * @return A new Builder.
-	 */
-	public static Builder builder(String subaccountApiKey) {
-		return new Builder(subaccountApiKey);
-	}
-	
-	public static class Builder {
-		private final String subaccountApiKey;
-		private String name;
-		private Boolean usePrimaryAccountBalance, suspended;
-	
-		Builder(String subaccountApiKey) {
-			this.subaccountApiKey = subaccountApiKey;
-		}
+    UpdateSubaccountRequest(Builder builder) {
+        subaccountApiKey = AbstractTransfer.validateAccountKey(builder.subaccountApiKey, "Subaccount");
+        usePrimaryAccountBalance = builder.usePrimaryAccountBalance;
+        suspended = builder.suspended;
+        if ((name = builder.name) != null && (name.length() > 80 || name.trim().isEmpty())) {
+            throw new IllegalArgumentException("Name must be between 1 and 80 characters long.");
+        }
+        if (name == null && usePrimaryAccountBalance == null && suspended == null) {
+            throw new IllegalStateException("At least one property must be set for updating.");
+        }
+    }
 
-		/**
-		 * (OPTIONAL) Name of the subaccount.
-		 *
-		 * @param name The updated subaccount name, or {@code null} if not set (the default).
-		 *
-		 * @return This builder.
-		 */
-		public Builder name(String name) {
-			this.name = name;
-			return this;
-		}
+    /**
+     * (OPTIONAL) Name of the subaccount.
+     *
+     * @return The updated subaccount name, or {@code null} if not set (the default).
+     */
+    @JsonProperty("name")
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Whether to use the primary account's balance.
-		 *
-		 * @param usePrimaryAccountBalance {@code true} if the balance is shared with the primary account or {@code null} if not set (the default).
-		 *
-		 * @return This builder.
-		 */
-		public Builder usePrimaryAccountBalance(boolean usePrimaryAccountBalance) {
-			this.usePrimaryAccountBalance = usePrimaryAccountBalance;
-			return this;
-		}
+    /**
+     * (OPTIONAL) Whether to use the primary account's balance.
+     *
+     * @return {@code true} if the balance is shared with the primary account or {@code null} if not set (the default).
+     */
+    @JsonProperty("use_primary_account_balance")
+    public Boolean getUsePrimaryAccountBalance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL) Whether to suspend this subaccount.
-		 *
-		 * @param suspended Whether this subaccount should be suspended, or {@code null} if not set (the default).
-		 *
-		 * @return This builder.
-		 */
-		public Builder suspended(boolean suspended) {
-			this.suspended = suspended;
-			return this;
-		}
+    /**
+     * (OPTIONAL) Whether to suspend this subaccount.
+     *
+     * @return Whether this subaccount should be suspended, or {@code null} if not set (the default).
+     */
+    @JsonProperty("suspended")
+    public Boolean getSuspended() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Builds the {@linkplain UpdateSubaccountRequest}.
-		 *
-		 * @return An instance of UpdateSubaccountRequest, populated with all fields from this builder.
-		 */
-		public UpdateSubaccountRequest build() {
-			return new UpdateSubaccountRequest(this);
-		}
-	}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @param subaccountApiKey (REQUIRED) The subaccount's API key.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder(String subaccountApiKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static class Builder {
+
+        private final String subaccountApiKey;
+
+        private String name;
+
+        private Boolean usePrimaryAccountBalance, suspended;
+
+        Builder(String subaccountApiKey) {
+            this.subaccountApiKey = subaccountApiKey;
+        }
+
+        /**
+         * (OPTIONAL) Name of the subaccount.
+         *
+         * @param name The updated subaccount name, or {@code null} if not set (the default).
+         *
+         * @return This builder.
+         */
+        public Builder name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Whether to use the primary account's balance.
+         *
+         * @param usePrimaryAccountBalance {@code true} if the balance is shared with the primary account or {@code null} if not set (the default).
+         *
+         * @return This builder.
+         */
+        public Builder usePrimaryAccountBalance(boolean usePrimaryAccountBalance) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL) Whether to suspend this subaccount.
+         *
+         * @param suspended Whether this subaccount should be suspended, or {@code null} if not set (the default).
+         *
+         * @return This builder.
+         */
+        public Builder suspended(boolean suspended) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain UpdateSubaccountRequest}.
+         *
+         * @return An instance of UpdateSubaccountRequest, populated with all fields from this builder.
+         */
+        public UpdateSubaccountRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

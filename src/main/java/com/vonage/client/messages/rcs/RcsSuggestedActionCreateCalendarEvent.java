@@ -27,211 +27,210 @@ import java.util.Objects;
  * @since 9.6.0
  */
 public class RcsSuggestedActionCreateCalendarEvent extends JsonableBaseObject implements RcsSuggestion {
-	private String text, postbackData, title, description;
-	private Instant startTime, endTime;
-	private URI fallbackUrl;
 
-	protected RcsSuggestedActionCreateCalendarEvent() {
-	}
+    private String text, postbackData, title, description;
 
-	private RcsSuggestedActionCreateCalendarEvent(Builder builder) {
-		this.text = Objects.requireNonNull(builder.text, "Text is required.");
-		if (text.length() > 25) {
-			throw new IllegalArgumentException("Text must be 25 characters or less.");
-		}
-		this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
-		this.startTime = Objects.requireNonNull(builder.startTime, "Start time is required.");
-		this.endTime = Objects.requireNonNull(builder.endTime, "End time is required.");
-		this.title = Objects.requireNonNull(builder.title, "Title is required.");
-		this.description = builder.description;
-		this.fallbackUrl = builder.fallbackUrl;
-	}
+    private Instant startTime, endTime;
 
-	@Override
-	@JsonProperty("type")
-	public String getType() {
-		return "create_calendar_event";
-	}
+    private URI fallbackUrl;
 
-	@Override
-	@JsonProperty("text")
-	public String getText() {
-		return text;
-	}
+    protected RcsSuggestedActionCreateCalendarEvent() {
+    }
 
-	@Override
-	@JsonProperty("postback_data")
-	public String getPostbackData() {
-		return postbackData;
-	}
+    private RcsSuggestedActionCreateCalendarEvent(Builder builder) {
+        this.text = Objects.requireNonNull(builder.text, "Text is required.");
+        if (text.length() > 25) {
+            throw new IllegalArgumentException("Text must be 25 characters or less.");
+        }
+        this.postbackData = Objects.requireNonNull(builder.postbackData, "Postback data is required.");
+        this.startTime = Objects.requireNonNull(builder.startTime, "Start time is required.");
+        this.endTime = Objects.requireNonNull(builder.endTime, "End time is required.");
+        this.title = Objects.requireNonNull(builder.title, "Title is required.");
+        this.description = builder.description;
+        this.fallbackUrl = builder.fallbackUrl;
+    }
 
-	/**
-	 * The start time of the calendar event in ISO 8601 format.
-	 *
-	 * @return The start time.
-	 */
-	@JsonProperty("start_time")
-	public Instant getStartTime() {
-		return startTime;
-	}
+    @Override
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The end time of the calendar event in ISO 8601 format.
-	 *
-	 * @return The end time.
-	 */
-	@JsonProperty("end_time")
-	public Instant getEndTime() {
-		return endTime;
-	}
+    @Override
+    @JsonProperty("text")
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The title of the calendar event.
-	 *
-	 * @return The title.
-	 */
-	@JsonProperty("title")
-	public String getTitle() {
-		return title;
-	}
+    @Override
+    @JsonProperty("postback_data")
+    public String getPostbackData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A description of the calendar event.
-	 *
-	 * @return The description, or {@code null} if not set.
-	 */
-	@JsonProperty("description")
-	public String getDescription() {
-		return description;
-	}
+    /**
+     * The start time of the calendar event in ISO 8601 format.
+     *
+     * @return The start time.
+     */
+    @JsonProperty("start_time")
+    public Instant getStartTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * A URL to open if the device is unable to create a calendar event.
-	 *
-	 * @return The fallback URL, or {@code null} if not set.
-	 */
-	@JsonProperty("fallback_url")
-	public URI getFallbackUrl() {
-		return fallbackUrl;
-	}
+    /**
+     * The end time of the calendar event in ISO 8601 format.
+     *
+     * @return The end time.
+     */
+    @JsonProperty("end_time")
+    public Instant getEndTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Entry point for constructing an instance of this class.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
+    /**
+     * The title of the calendar event.
+     *
+     * @return The title.
+     */
+    @JsonProperty("title")
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
-		private String text, postbackData, title, description;
-		private Instant startTime, endTime;
-		private URI fallbackUrl;
+    /**
+     * A description of the calendar event.
+     *
+     * @return The description, or {@code null} if not set.
+     */
+    @JsonProperty("description")
+    public String getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The text to display on the suggestion chip.
-		 *
-		 * @param text The suggestion text (max 25 characters).
-		 * @return This builder.
-		 */
-		public Builder text(String text) {
-			this.text = text;
-			return this;
-		}
+    /**
+     * A URL to open if the device is unable to create a calendar event.
+     *
+     * @return The fallback URL, or {@code null} if not set.
+     */
+    @JsonProperty("fallback_url")
+    public URI getFallbackUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The data that will be sent back in the {@code button.payload} property of a {@code button} message
-		 * via the inbound message webhook when the user taps the suggestion chip.
-		 *
-		 * @param postbackData The postback data string.
-		 * @return This builder.
-		 */
-		public Builder postbackData(String postbackData) {
-			this.postbackData = postbackData;
-			return this;
-		}
+    /**
+     * Entry point for constructing an instance of this class.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * The start time of the calendar event.
-		 *
-		 * @param startTime The start time.
-		 * @return This builder.
-		 */
-		public Builder startTime(Instant startTime) {
-			this.startTime = startTime;
-			return this;
-		}
+    public static class Builder {
 
-		/**
-		 * (REQUIRED)
-		 * The end time of the calendar event.
-		 *
-		 * @param endTime The end time.
-		 * @return This builder.
-		 */
-		public Builder endTime(Instant endTime) {
-			this.endTime = endTime;
-			return this;
-		}
+        private String text, postbackData, title, description;
 
-		/**
-		 * (REQUIRED)
-		 * The title of the calendar event.
-		 *
-		 * @param title The title.
-		 * @return This builder.
-		 */
-		public Builder title(String title) {
-			this.title = title;
-			return this;
-		}
+        private Instant startTime, endTime;
 
-		/**
-		 * (OPTIONAL)
-		 * A description of the calendar event.
-		 *
-		 * @param description The description.
-		 * @return This builder.
-		 */
-		public Builder description(String description) {
-			this.description = description;
-			return this;
-		}
+        private URI fallbackUrl;
 
-		/**
-		 * (OPTIONAL)
-		 * A URL to open if the device is unable to create a calendar event.
-		 *
-		 * @param fallbackUrl The fallback URL as a string.
-		 * @return This builder.
-		 */
-		public Builder fallbackUrl(String fallbackUrl) {
-			return fallbackUrl(URI.create(fallbackUrl));
-		}
+        /**
+         * (REQUIRED)
+         * The text to display on the suggestion chip.
+         *
+         * @param text The suggestion text (max 25 characters).
+         * @return This builder.
+         */
+        public Builder text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * A URL to open if the device is unable to create a calendar event.
-		 *
-		 * @param fallbackUrl The fallback URL.
-		 * @return This builder.
-		 */
-		public Builder fallbackUrl(URI fallbackUrl) {
-			this.fallbackUrl = fallbackUrl;
-			return this;
-		}
+        /**
+         * (REQUIRED)
+         * The data that will be sent back in the {@code button.payload} property of a {@code button} message
+         * via the inbound message webhook when the user taps the suggestion chip.
+         *
+         * @param postbackData The postback data string.
+         * @return This builder.
+         */
+        public Builder postbackData(String postbackData) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Builds the RcsSuggestedActionCreateCalendarEvent object.
-		 *
-		 * @return A new {@linkplain RcsSuggestedActionCreateCalendarEvent}.
-		 */
-		public RcsSuggestedActionCreateCalendarEvent build() {
-			return new RcsSuggestedActionCreateCalendarEvent(this);
-		}
-	}
+        /**
+         * (REQUIRED)
+         * The start time of the calendar event.
+         *
+         * @param startTime The start time.
+         * @return This builder.
+         */
+        public Builder startTime(Instant startTime) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The end time of the calendar event.
+         *
+         * @param endTime The end time.
+         * @return This builder.
+         */
+        public Builder endTime(Instant endTime) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * The title of the calendar event.
+         *
+         * @param title The title.
+         * @return This builder.
+         */
+        public Builder title(String title) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A description of the calendar event.
+         *
+         * @param description The description.
+         * @return This builder.
+         */
+        public Builder description(String description) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A URL to open if the device is unable to create a calendar event.
+         *
+         * @param fallbackUrl The fallback URL as a string.
+         * @return This builder.
+         */
+        public Builder fallbackUrl(String fallbackUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A URL to open if the device is unable to create a calendar event.
+         *
+         * @param fallbackUrl The fallback URL.
+         * @return This builder.
+         */
+        public Builder fallbackUrl(URI fallbackUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the RcsSuggestedActionCreateCalendarEvent object.
+         *
+         * @return A new {@linkplain RcsSuggestedActionCreateCalendarEvent}.
+         */
+        public RcsSuggestedActionCreateCalendarEvent build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

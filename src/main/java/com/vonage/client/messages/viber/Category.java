@@ -23,12 +23,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * targeted message - not promotional. By default, Vonage sends the transaction category to Viber Service Messages.
  */
 public enum Category {
-	TRANSACTION,
-	PROMOTION;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    TRANSACTION, PROMOTION;
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

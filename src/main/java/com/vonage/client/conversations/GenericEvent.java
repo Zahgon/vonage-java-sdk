@@ -19,7 +19,8 @@ import java.util.Map;
 
 public class GenericEvent extends EventWithBody<Map<String, ?>> {
 
-    GenericEvent() {}
+    GenericEvent() {
+    }
 
     GenericEvent(Builder<?, ?> builder) {
         super(builder);
@@ -32,13 +33,11 @@ public class GenericEvent extends EventWithBody<Map<String, ?>> {
      * @return The event's main body as a Map.
      */
     public Map<String, ?> getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    public static abstract class Builder<E extends GenericEvent,
-            B extends Builder<? extends E, ? extends  B>>
-            extends EventWithBody.Builder<GenericEvent, Builder<E, B>> {
+    public static abstract class Builder<E extends GenericEvent, B extends Builder<? extends E, ? extends B>> extends EventWithBody.Builder<GenericEvent, Builder<E, B>> {
 
         private Map<String, ?> body;
 
@@ -58,8 +57,7 @@ public class GenericEvent extends EventWithBody<Map<String, ?>> {
          * @return This builder.
          */
         public B body(Map<String, ?> body) {
-            this.body = body;
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

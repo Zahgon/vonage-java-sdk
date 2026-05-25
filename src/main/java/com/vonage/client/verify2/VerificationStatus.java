@@ -23,51 +23,47 @@ import com.vonage.client.Jsonable;
  * Represents the status of an event or update in {@link VerificationCallback#getStatus()}.
  */
 public enum VerificationStatus {
-	/**
-	 * Completed.
-	 */
-	COMPLETED,
 
-	/**
-	 * Failed.
-	 */
-	FAILED,
+    /**
+     * Completed.
+     */
+    COMPLETED,
+    /**
+     * Failed.
+     */
+    FAILED,
+    /**
+     * Expired.
+     */
+    EXPIRED,
+    /**
+     * User rejected.
+     */
+    USER_REJECTED,
+    /**
+     * Action pending.
+     */
+    ACTION_PENDING,
+    /**
+     * Unused.
+     */
+    UNUSED;
 
-	/**
-	 * Expired.
-	 */
-	EXPIRED,
+    /**
+     * Convert a string to a VerificationStatus enum.
+     *
+     * @param name The string to convert.
+     *
+     * @return The VerificationStatus as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static VerificationStatus fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * User rejected.
-	 */
-	USER_REJECTED,
-
-	/**
-	 * Action pending.
-	 */
-	ACTION_PENDING,
-
-	/**
-	 * Unused.
-	 */
-	UNUSED;
-
-	/**
-	 * Convert a string to a VerificationStatus enum.
-	 *
-	 * @param name The string to convert.
-	 *
-	 * @return The VerificationStatus as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static VerificationStatus fromString(String name) {
-		return Jsonable.fromString(name, VerificationStatus.class);
-	}
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

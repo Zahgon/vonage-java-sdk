@@ -19,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 class CheckSimSwapResponse extends JsonableBaseObject {
+
     private Boolean swapped;
 
     /**
@@ -28,6 +29,6 @@ class CheckSimSwapResponse extends JsonableBaseObject {
      */
     @JsonProperty("swapped")
     public boolean getSwapped() {
-        return swapped != null ? swapped : false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

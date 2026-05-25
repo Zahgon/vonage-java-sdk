@@ -22,10 +22,13 @@ import com.vonage.client.JsonableBaseObject;
  * Represents the response from the first step in an OAuth2 three-legged workflow.
  */
 public final class BackendAuthResponse extends JsonableBaseObject {
+
     private String authReqId;
+
     private Integer expiresIn, interval;
 
-    private BackendAuthResponse() {}
+    private BackendAuthResponse() {
+    }
 
     /**
      * ID of the authentication request.
@@ -34,7 +37,7 @@ public final class BackendAuthResponse extends JsonableBaseObject {
      */
     @JsonProperty("auth_req_id")
     public String getAuthReqId() {
-        return authReqId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +47,7 @@ public final class BackendAuthResponse extends JsonableBaseObject {
      */
     @JsonProperty("expires_in")
     public Integer getExpiresIn() {
-        return expiresIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,6 +57,6 @@ public final class BackendAuthResponse extends JsonableBaseObject {
      */
     @JsonProperty("interval")
     public Integer getInterval() {
-        return interval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

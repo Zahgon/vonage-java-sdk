@@ -20,40 +20,41 @@ import java.util.Map;
 
 public final class WhatsappCustomRequest extends WhatsappRequest {
 
-	WhatsappCustomRequest(Builder builder) {
-		super(builder, MessageType.CUSTOM);
-	}
+    WhatsappCustomRequest(Builder builder) {
+        super(builder, MessageType.CUSTOM);
+    }
 
-	@Override
-	public Map<String, ?> getCustom() {
-		return super.getCustom();
-	}
+    @Override
+    public Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappCustomRequest, Builder> {
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappCustomRequest, Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * A custom payload, which is passed directly to WhatsApp for certain features such as templates and
-		 * interactive messages. The schema of a custom object can vary widely.
-		 * <a href=https://developer.vonage.com/messages/concepts/custom-objects>Read about Custom Objects here</a>.
-		 *
-		 * @param payload A serializable Map.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder custom(Map<String, ?> payload) {
-			return super.custom(payload);
-		}
+        /**
+         * (OPTIONAL)
+         * A custom payload, which is passed directly to WhatsApp for certain features such as templates and
+         * interactive messages. The schema of a custom object can vary widely.
+         * <a href=https://developer.vonage.com/messages/concepts/custom-objects>Read about Custom Objects here</a>.
+         *
+         * @param payload A serializable Map.
+         * @return This builder.
+         */
+        @Override
+        public Builder custom(Map<String, ?> payload) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public WhatsappCustomRequest build() {
-			return new WhatsappCustomRequest(this);
-		}
-	}
+        @Override
+        public WhatsappCustomRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

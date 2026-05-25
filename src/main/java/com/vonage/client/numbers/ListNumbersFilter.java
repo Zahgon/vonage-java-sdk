@@ -22,7 +22,9 @@ import java.util.UUID;
  * Filter criteria used in {@link NumbersClient#listNumbers(ListNumbersFilter)}.
  */
 public class ListNumbersFilter extends BaseNumbersFilter {
+
     private final UUID applicationId;
+
     private final Boolean hasApplication;
 
     private ListNumbersFilter(Builder builder) {
@@ -38,7 +40,7 @@ public class ListNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public UUID getApplicationId() {
-        return applicationId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,15 +53,12 @@ public class ListNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public Boolean getHasApplication() {
-        return hasApplication;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("application_id", applicationId);
-        conditionalAdd("has_application", hasApplication);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +68,7 @@ public class ListNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,10 +77,13 @@ public class ListNumbersFilter extends BaseNumbersFilter {
      * @since 8.10.0
      */
     public static final class Builder extends BaseNumbersFilter.Builder<ListNumbersFilter, Builder> {
+
         private UUID applicationId;
+
         private Boolean hasApplication;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Set this to only return numbers assigned to a specific application.
@@ -90,7 +92,7 @@ public class ListNumbersFilter extends BaseNumbersFilter {
          * @return This builder.
          */
         public Builder applicationId(String applicationId) {
-            return applicationId(UUID.fromString(applicationId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -100,8 +102,7 @@ public class ListNumbersFilter extends BaseNumbersFilter {
          * @return This builder.
          */
         public Builder applicationId(UUID applicationId) {
-            this.applicationId = applicationId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -113,13 +114,12 @@ public class ListNumbersFilter extends BaseNumbersFilter {
          * @return This builder.
          */
         public Builder hasApplication(boolean hasApplication) {
-            this.hasApplication = hasApplication;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ListNumbersFilter build() {
-            return new ListNumbersFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,13 +23,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * for details on what these mean.
  */
 public enum Category {
-	RESPONSE,
-	UPDATE,
-	MESSAGE_TAG;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase().replace('_', '-');
-	}
+    RESPONSE, UPDATE, MESSAGE_TAG;
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

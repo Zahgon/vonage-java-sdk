@@ -21,11 +21,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * Enum for declaring multichannel recordings in {@link RecordAction}.
  */
 public enum SplitRecording {
+
     CONVERSATION;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

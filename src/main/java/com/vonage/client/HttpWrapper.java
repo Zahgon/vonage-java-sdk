@@ -36,20 +36,15 @@ import java.util.UUID;
  * Internal class that holds available authentication methods and a shared HttpClient.
  */
 public class HttpWrapper {
-    private static final int
-            CONNECTION_POOL_MAX = 200,
-            CONNECTION_TTL_SECONDS = 60,
-            VALIDATE_AFTER_INACTIVITY_MS = 2000,
-            EVICT_IDLE_CONNECTIONS_SECONDS = 30;
 
-    private static final String
-            CLIENT_NAME = "vonage-java-sdk",
-            CLIENT_VERSION = "9.10.2",
-            JAVA_VERSION = System.getProperty("java.version"),
-            USER_AGENT = String.format("%s/%s java/%s", CLIENT_NAME, CLIENT_VERSION, JAVA_VERSION);
+    private static final int CONNECTION_POOL_MAX = 200, CONNECTION_TTL_SECONDS = 60, VALIDATE_AFTER_INACTIVITY_MS = 2000, EVICT_IDLE_CONNECTIONS_SECONDS = 30;
+
+    private static final String CLIENT_NAME = "vonage-java-sdk", CLIENT_VERSION = "9.10.2", JAVA_VERSION = System.getProperty("java.version"), USER_AGENT = String.format("%s/%s java/%s", CLIENT_NAME, CLIENT_VERSION, JAVA_VERSION);
 
     private CloseableHttpClient httpClient;
+
     private HttpConfig httpConfig;
+
     private final AuthCollection authCollection;
 
     /**
@@ -64,8 +59,7 @@ public class HttpWrapper {
     public HttpWrapper(HttpConfig httpConfig, AuthCollection authCollection, HttpClient httpClient) {
         this.authCollection = authCollection;
         this.httpConfig = httpConfig;
-        this.httpClient = httpClient instanceof CloseableHttpClient ?
-                (CloseableHttpClient) httpClient : createHttpClient();
+        this.httpClient = httpClient instanceof CloseableHttpClient ? (CloseableHttpClient) httpClient : createHttpClient();
     }
 
     /**
@@ -123,7 +117,7 @@ public class HttpWrapper {
      * @param httpConfig The HTTP configuration settings to use.
      */
     public void setHttpConfig(HttpConfig httpConfig) {
-        this.httpConfig = httpConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +126,7 @@ public class HttpWrapper {
      * @return The Apache HTTP client instance.
      */
     public CloseableHttpClient getHttpClient() {
-        return httpClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,12 +136,7 @@ public class HttpWrapper {
      * @since 8.9.0
      */
     public UUID getApplicationId() {
-        try {
-            return UUID.fromString(getAuthCollection().getAuth(JWTAuthMethod.class).getApplicationId());
-        }
-        catch (RuntimeException ex) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,12 +146,7 @@ public class HttpWrapper {
      * @since 8.9.0
      */
     public String getApiKey() {
-        try {
-            return getAuthCollection().getAuth(ApiKeyAuthMethod.class).getApiKey();
-        }
-        catch (RuntimeException ex) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,40 +155,11 @@ public class HttpWrapper {
      * @return The available authentication methods object.
      */
     public AuthCollection getAuthCollection() {
-        return authCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CloseableHttpClient createHttpClient() {
-        PoolingHttpClientConnectionManager connectionManager =
-                new PoolingHttpClientConnectionManager(CONNECTION_TTL_SECONDS, TimeUnit.SECONDS);
-        connectionManager.setDefaultMaxPerRoute(CONNECTION_POOL_MAX);
-        connectionManager.setMaxTotal(CONNECTION_POOL_MAX);
-        connectionManager.setDefaultConnectionConfig(
-            ConnectionConfig.custom().setCharset(StandardCharsets.UTF_8).build()
-        );
-        connectionManager.setDefaultSocketConfig(SocketConfig.custom().setTcpNoDelay(true).build());
-        connectionManager.setValidateAfterInactivity(VALIDATE_AFTER_INACTIVITY_MS);
-
-        RequestConfig requestConfig = RequestConfig.custom()
-                .setConnectTimeout(httpConfig.getTimeoutMillis())
-                .setConnectionRequestTimeout(httpConfig.getTimeoutMillis())
-                .setSocketTimeout(httpConfig.getTimeoutMillis())
-                .build();
-
-        HttpClientBuilder clientBuilder = HttpClientBuilder.create()
-                .setConnectionManager(connectionManager)
-                .setUserAgent(getUserAgent())
-                .setDefaultRequestConfig(requestConfig)
-                .evictExpiredConnections()
-                .evictIdleConnections(EVICT_IDLE_CONNECTIONS_SECONDS, TimeUnit.SECONDS)
-                .useSystemProperties().disableRedirectHandling();
-
-        URI proxy = httpConfig.getProxy();
-        if (proxy != null) {
-            clientBuilder.setProxy(new HttpHost(proxy.getHost(), proxy.getPort(), proxy.getScheme()));
-        }
-
-        return clientBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +168,7 @@ public class HttpWrapper {
      * @return The request configuration settings object.
      */
     public HttpConfig getHttpConfig() {
-        return httpConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,11 +178,7 @@ public class HttpWrapper {
      * @return The user agent string.
      */
     public String getUserAgent() {
-        String ua = USER_AGENT, custom = httpConfig.getCustomUserAgent();
-        if (custom != null) {
-            ua += " " + httpConfig.getCustomUserAgent();
-        }
-        return ua;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,6 +188,6 @@ public class HttpWrapper {
      * @since 8.11.0
      */
     public String getClientVersion() {
-        return CLIENT_VERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

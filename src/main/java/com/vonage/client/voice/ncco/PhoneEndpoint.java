@@ -26,7 +26,9 @@ import java.util.Objects;
  * for an example.
  */
 public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint {
+
     private final String number, dtmfAnswer;
+
     private final OnAnswer onAnswer;
 
     private PhoneEndpoint(Builder builder) {
@@ -37,7 +39,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
 
     @Override
     public EndpointType getType() {
-        return EndpointType.PHONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +49,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
      */
     @JsonProperty("number")
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +60,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
      */
     @JsonProperty("dtmfAnswer")
     public String getDtmfAnswer() {
-        return dtmfAnswer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +74,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
      */
     @JsonProperty("onAnswer")
     public OnAnswer getOnAnswer() {
-        return onAnswer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,13 +85,14 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
      * @return A new Builder.
      */
     public static Builder builder(String number) {
-        return new Builder(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying properties of a phone endpoint.
      */
     public static class Builder {
+
         private String number, dtmfAnswer, onAnswerUrl, onAnswerRingback;
 
         Builder(String number) {
@@ -104,8 +107,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          * @return This builder.
          */
         public Builder number(String number) {
-            this.number = number;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -117,8 +119,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          * @return This builder.
          */
         public Builder dtmfAnswer(String dtmfAnswer) {
-            this.dtmfAnswer = dtmfAnswer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -130,8 +131,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          * @return This builder.
          */
         public Builder onAnswer(String url) {
-            this.onAnswerUrl = url;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,9 +147,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          * @return This builder.
          */
         public Builder onAnswer(String url, String ringback) {
-            this.onAnswerUrl = url;
-            this.onAnswerRingback = ringback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -158,7 +156,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          * @return A new PhoneEndpoint instance.
          */
         public PhoneEndpoint build() {
-            return new PhoneEndpoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -170,6 +168,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
      * the key ringback is still supported.
      */
     public static class OnAnswer {
+
         private final String url, ringback;
 
         private OnAnswer(String url, String ringback) {
@@ -184,7 +183,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          */
         @JsonProperty("url")
         public String getUrl() {
-            return url;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -194,7 +193,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements ConnectEndpoint
          */
         @JsonProperty("ringback")
         public String getRingback() {
-            return ringback;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

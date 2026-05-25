@@ -25,24 +25,34 @@ import com.vonage.client.Jsonable;
  * @since 8.4.0
  */
 public enum ChannelType {
-	APP, PHONE, SMS, MMS, SIP, VBC, WEBSOCKET, VIBER, MESSENGER, WHATSAPP, WHATSAPP_VOICE;
 
-	/**
-	 * Convert a string value into a {@link ChannelType} object.
-	 *
-	 * @param name The string value to convert.
-	 *
-	 * @return The {@link ChannelType} object for the provided string value, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static ChannelType fromString(String name) {
-		if ("pstn".equalsIgnoreCase(name)) return PHONE;
-		return Jsonable.fromString(name, ChannelType.class);
-	}
+    APP,
+    PHONE,
+    SMS,
+    MMS,
+    SIP,
+    VBC,
+    WEBSOCKET,
+    VIBER,
+    MESSENGER,
+    WHATSAPP,
+    WHATSAPP_VOICE;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase().replace('_', '-');
-	}
+    /**
+     * Convert a string value into a {@link ChannelType} object.
+     *
+     * @param name The string value to convert.
+     *
+     * @return The {@link ChannelType} object for the provided string value, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static ChannelType fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

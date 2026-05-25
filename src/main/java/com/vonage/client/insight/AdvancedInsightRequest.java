@@ -26,28 +26,28 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
     }
 
     /**
-     * This method is the starting point for constructing an Advanced Insight 
+     * This method is the starting point for constructing an Advanced Insight
      *
      * @param number A single phone number that you need insight about in national or international format.
      *
      * @return A new {@link Builder} instance.
      */
     public static Builder builder(String number) {
-        return new Builder(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * This method is the starting point for constructing an Advanced Insight 
+     * This method is the starting point for constructing an Advanced Insight
      * Note that the number field must be set.
      *
      * @return A new {@link Builder} instance.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getCnam() {
-        return cnam;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +58,7 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
      * @return A new AdvancedInsightRequest object.
      */
     public static AdvancedInsightRequest withNumber(String number) {
-        return new Builder(number).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,18 +70,21 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
      * @return A new AdvancedInsightRequest object.
      */
     public static AdvancedInsightRequest withNumberAndCountry(String number, String country) {
-        return new Builder(number).country(country).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder {
+
         private Boolean cnam;
+
         private String number, country;
 
         private Builder(String number) {
             this.number = number;
         }
 
-        private Builder() {}
+        private Builder() {
+        }
 
         /**
          * @param number A single phone number that you need insight about in national or international format.
@@ -89,8 +92,7 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder number(String number) {
-            this.number = number;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -100,8 +102,7 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder country(String country) {
-            this.country = country;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -112,15 +113,14 @@ public final class AdvancedInsightRequest extends BaseInsightRequest {
          * @return This builder.
          */
         public Builder cnam(boolean cnam) {
-            this.cnam = cnam;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return A new {@link AdvancedInsightRequest} object from the stored builder options.
          */
         public AdvancedInsightRequest build() {
-            return new AdvancedInsightRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,52 +24,62 @@ import com.vonage.client.voice.CallDirection;
  * @since 8.20.0
  */
 abstract class AbstractHangupEvent extends AbstractChannelEvent<AbstractHangupEvent.Body> {
-	AbstractHangupEvent() {}
 
-	static class Body extends AbstractChannelEvent.Body {
-		@JsonProperty("direction") CallDirection direction;
-		@JsonProperty("quality") HangupQuality quality;
-		@JsonProperty("bandwidth") HangupBandwidth bandwidth;
-		@JsonProperty("reason") HangupReason reason;
-	}
+    AbstractHangupEvent() {
+    }
 
-	/**
-	 * Gets the direction of the event.
-	 *
-	 * @return The direction as an enum.
-	 */
-	@JsonProperty("direction")
-	public CallDirection getDirection() {
-		return body != null ? body.direction : null;
-	}
+    static class Body extends AbstractChannelEvent.Body {
 
-	/**
-	 * Gets the quality metrics of the event.
-	 *
-	 * @return The quality metrics.
-	 */
-	@JsonProperty("quality")
-	public HangupQuality getQuality() {
-		return body != null ? body.quality : null;
-	}
+        @JsonProperty("direction")
+        CallDirection direction;
 
-	/**
-	 * Gets the bandwidth metrics of the event.
-	 *
-	 * @return The bandwidth metrics.
-	 */
-	@JsonProperty("bandwidth")
-	public HangupBandwidth getBandwidth() {
-		return body != null ? body.bandwidth : null;
-	}
+        @JsonProperty("quality")
+        HangupQuality quality;
 
-	/**
-	 * Gets the reason for the event.
-	 *
-	 * @return The reason.
-	 */
-	@JsonProperty("reason")
-	public HangupReason getReason() {
-		return body != null ? body.reason : null;
-	}
+        @JsonProperty("bandwidth")
+        HangupBandwidth bandwidth;
+
+        @JsonProperty("reason")
+        HangupReason reason;
+    }
+
+    /**
+     * Gets the direction of the event.
+     *
+     * @return The direction as an enum.
+     */
+    @JsonProperty("direction")
+    public CallDirection getDirection() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the quality metrics of the event.
+     *
+     * @return The quality metrics.
+     */
+    @JsonProperty("quality")
+    public HangupQuality getQuality() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the bandwidth metrics of the event.
+     *
+     * @return The bandwidth metrics.
+     */
+    @JsonProperty("bandwidth")
+    public HangupBandwidth getBandwidth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the reason for the event.
+     *
+     * @return The reason.
+     */
+    @JsonProperty("reason")
+    public HangupReason getReason() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

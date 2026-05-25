@@ -24,33 +24,39 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @since 8.19.0
  */
 abstract class AbstractSipMachineEvent extends AbstractChannelEvent<AbstractSipMachineEvent.Body> {
-	AbstractSipMachineEvent() {}
 
-	/**
-	 * The main body container for SIP machine detection events.
-	 */
-	static class Body extends AbstractChannelEvent.Body {
-		@JsonProperty("type") String type;
-		@JsonProperty("confidence") Integer confidence;
-	}
+    AbstractSipMachineEvent() {
+    }
 
-	/**
-	 * The {@code type} field in the body.
-	 *
-	 * @return The machine detection type as a string, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public String getBodyType() {
-		return body != null ? body.type : null;
-	}
+    /**
+     * The main body container for SIP machine detection events.
+     */
+    static class Body extends AbstractChannelEvent.Body {
 
-	/**
-	 * The {@code confidence} field in the body.
-	 *
-	 * @return The machine detection confidence as an integer, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public Integer getConfidence() {
-		return body != null ? body.confidence : null;
-	}
+        @JsonProperty("type")
+        String type;
+
+        @JsonProperty("confidence")
+        Integer confidence;
+    }
+
+    /**
+     * The {@code type} field in the body.
+     *
+     * @return The machine detection type as a string, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public String getBodyType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The {@code confidence} field in the body.
+     *
+     * @return The machine detection confidence as an integer, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public Integer getConfidence() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,15 +23,17 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  * @since 8.20.0
  */
 public final class MemberInvitedEvent extends EventWithBody<MemberInvitedEventBody> {
-	MemberInvitedEvent() {}
 
-	/**
-	 * Get the member that the event is related to.
-	 *
-	 * @return The event body.
-	 */
-	@JsonIgnore
-	public MemberInvitedEventBody getMember() {
-		return body;
-	}
+    MemberInvitedEvent() {
+    }
+
+    /**
+     * Get the member that the event is related to.
+     *
+     * @return The event body.
+     */
+    @JsonIgnore
+    public MemberInvitedEventBody getMember() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

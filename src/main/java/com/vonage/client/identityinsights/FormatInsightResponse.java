@@ -21,105 +21,111 @@ import java.util.List;
 
 /**
  * Response containing format validation and metadata for a phone number.
- * 
+ *
  * @since 9.1.0
  */
 public class FormatInsightResponse extends JsonableBaseObject {
+
     private String countryCode, countryName, countryPrefix, offlineLocation;
+
     private List<String> timeZones;
+
     private String numberInternational, numberNational;
+
     private Boolean isFormatValid;
+
     private InsightStatus status;
-    
-    protected FormatInsightResponse() {}
-    
+
+    protected FormatInsightResponse() {
+    }
+
     /**
      * Gets the two-character country code (ISO 3166-1 alpha-2).
-     * 
+     *
      * @return The country code, or {@code null} if unavailable.
      */
     @JsonProperty("country_code")
     public String getCountryCode() {
-        return countryCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the full name of the country.
-     * 
+     *
      * @return The country name, or {@code null} if unavailable.
      */
     @JsonProperty("country_name")
     public String getCountryName() {
-        return countryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the numeric prefix for the country.
-     * 
+     *
      * @return The country prefix, or {@code null} if unavailable.
      */
     @JsonProperty("country_prefix")
     public String getCountryPrefix() {
-        return countryPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the offline location based on the number's prefix.
-     * 
+     *
      * @return The offline location, or {@code null} if unavailable.
      */
     @JsonProperty("offline_location")
     public String getOfflineLocation() {
-        return offlineLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the time zones for the location.
-     * 
+     *
      * @return List of time zone identifiers, or {@code null} if unavailable.
      */
     @JsonProperty("time_zones")
     public List<String> getTimeZones() {
-        return timeZones;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the phone number in international E.164 format.
-     * 
+     *
      * @return The international number format, or {@code null} if unavailable.
      */
     @JsonProperty("number_international")
     public String getNumberInternational() {
-        return numberInternational;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the phone number in national format.
-     * 
+     *
      * @return The national number format, or {@code null} if unavailable.
      */
     @JsonProperty("number_national")
     public String getNumberNational() {
-        return numberNational;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Indicates if the phone number format is valid.
-     * 
+     *
      * @return {@code true} if format is valid, {@code false} otherwise, or {@code null} if unknown.
      */
     @JsonProperty("is_format_valid")
     public Boolean getIsFormatValid() {
-        return isFormatValid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the status of this insight.
-     * 
+     *
      * @return The insight status.
      */
     @JsonProperty("status")
     public InsightStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,46 +23,43 @@ import com.vonage.client.Jsonable;
  * Represents the verification channel type in a Workflow.
  */
 public enum Channel {
-	/**
-	 * SMS text message.
-	 */
-	SMS,
 
-	/**
-	 * WhatsApp text message.
-	 */
-	WHATSAPP,
+    /**
+     * SMS text message.
+     */
+    SMS,
+    /**
+     * WhatsApp text message.
+     */
+    WHATSAPP,
+    /**
+     * Telephone voice call.
+     */
+    VOICE,
+    /**
+     * E-mail text message.
+     */
+    EMAIL,
+    /**
+     * Network-based authentication (using the device).
+     */
+    SILENT_AUTH;
 
-	/**
-	 * Telephone voice call.
-	 */
-	VOICE,
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * E-mail text message.
-	 */
-	EMAIL,
-
-	/**
-	 * Network-based authentication (using the device).
-	 */
-	SILENT_AUTH;
-
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
-
-	/**
-	 * Convert a string to a Channel enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The Channel as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static Channel fromString(String value) {
-		return Jsonable.fromString(value, Channel.class);
-	}
+    /**
+     * Convert a string to a Channel enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The Channel as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static Channel fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

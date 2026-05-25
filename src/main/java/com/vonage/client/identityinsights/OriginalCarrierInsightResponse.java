@@ -20,63 +20,67 @@ import com.vonage.client.JsonableBaseObject;
 
 /**
  * Response containing information about the original carrier assigned to a phone number.
- * 
+ *
  * @since 9.1.0
  */
 public class OriginalCarrierInsightResponse extends JsonableBaseObject {
+
     private String name, countryCode, networkCode;
+
     private NetworkType networkType;
+
     private InsightStatus status;
-    
-    protected OriginalCarrierInsightResponse() {}
-    
+
+    protected OriginalCarrierInsightResponse() {
+    }
+
     /**
      * Gets the full name of the original carrier.
-     * 
+     *
      * @return The carrier name, or {@code null} if unavailable.
      */
     @JsonProperty("name")
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the type of network.
-     * 
+     *
      * @return The network type, or {@code null} if unavailable.
      */
     @JsonProperty("network_type")
     public NetworkType getNetworkType() {
-        return networkType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the country code (ISO 3166-1 alpha-2).
-     * 
+     *
      * @return The country code, or {@code null} if unavailable.
      */
     @JsonProperty("country_code")
     public String getCountryCode() {
-        return countryCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the network code (MCC + MNC).
-     * 
+     *
      * @return The network code, or {@code null} if unavailable.
      */
     @JsonProperty("network_code")
     public String getNetworkCode() {
-        return networkCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Gets the status of this insight.
-     * 
+     *
      * @return The insight status.
      */
     @JsonProperty("status")
     public InsightStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

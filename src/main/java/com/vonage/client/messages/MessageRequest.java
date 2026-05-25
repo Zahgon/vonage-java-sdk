@@ -35,390 +35,394 @@ import java.util.*;
  * being thrown. The documentation on each parameter should provide clarity on parameter restrictions.
  */
 public abstract class MessageRequest extends JsonableBaseObject {
-	final MessageType messageType;
-	final Channel channel;
-	protected String from, to;
-	final String clientRef;
-	final URI webhookUrl;
-	final MessagesVersion webhookVersion;
-	final List<MessageRequest> failover;
-	protected final Integer ttl;
-	final String text;
-	protected final Map<String, Object> custom;
-	@JsonIgnore protected final MessagePayload media;
 
-	/**
-	 * Constructor where all of this class's fields should be set. This is protected
-	 * to prevent users form explicitly calling it; this should only be called from the
-	 * {@link Builder#build()} method. Subclasses should hide this constructor as well
-	 * to avoid potentially confusing users on how to construct this object.
-	 *
-	 * @param builder The mutable builder object used to assign this MessageRequest's fields from.
-	 * @param channel The service to send the message through.
-	 * @param messageType The type of message to send.
-	 */
-	protected MessageRequest(Builder<?, ?> builder, Channel channel, MessageType messageType) {
-		this.messageType = Objects.requireNonNull(messageType, "Message type cannot be null");
-		this.channel = Objects.requireNonNull(channel, "Channel cannot be null");
-		if (!this.channel.getSupportedOutboundMessageTypes().contains(this.messageType)) {
-			throw new IllegalArgumentException(this.messageType +" cannot be sent via "+ this.channel);
-		}
-		if ((ttl = builder.ttl) != null && ttl < 1) {
-			throw new IllegalArgumentException("TTL must be positive.");
-		}
-		validateSenderAndRecipient(from = builder.from, to = builder.to);
-		clientRef = validateClientReference(builder.clientRef);
-		webhookUrl = builder.webhookUrl;
-		webhookVersion = builder.webhookVersion;
-		failover = builder.failover;
+    final MessageType messageType;
 
-		MessagePayload media = null;
-		Map<String, Object> custom = null;
-		String text = null;
+    final Channel channel;
 
-		switch (messageType) {
-			case TEXT: {
-				text = Objects.requireNonNull(builder.text, "Text message cannot be null.");
-				if (text.isEmpty()) {
-					throw new IllegalArgumentException("Text message cannot be blank.");
-				}
-				if (text.length() > maxTextLength()) {
-					throw new IllegalArgumentException(
-							"Text message cannot be longer than " + maxTextLength() + " characters."
-					);
-				}
-				break;
-			}
-			case CUSTOM: {
-				custom = builder.custom != null ? builder.custom : new LinkedHashMap<>(8);
-				break;
-			}
-			case IMAGE: case AUDIO: case VIDEO: case FILE: case VCARD: {
-				media = new MessagePayload(builder.url, builder.caption, builder.name);
-				break;
-			}
-			default: break;
-		}
-		this.text = text;
-		this.media = media;
-		this.custom = custom;
-	}
+    protected String from, to;
 
-	/**
-	 * Validates and possibly sanitizes the client reference.
-	 *
-	 * @param clientRef The clientRef field passed in from the builder.
-	 * @return The clientRef to use; usually the same as the argument.
-	 */
-	protected String validateClientReference(String clientRef) {
-		int limit = 100;
-		if (clientRef != null && clientRef.length() > limit) {
-			throw new IllegalArgumentException("Client reference cannot be longer than "+limit+" characters.");
-		}
-		return clientRef;
-	}
+    final String clientRef;
 
-	/**
-	 * This method is used to validate the format of sender and recipient fields. By default,
-	 * this method checks that the recipient is an E164-compliant number and that the sender is not blank.
-	 * Subclasses may re-assign the sender and recipient fields to be well-formed / standardised / compliant.
-	 *
-	 * @param from The sender number or ID passed in from the builder.
-	 * @param to The recipient number or ID passed in from the builder.
-	 * @throws IllegalArgumentException If the sender or recipient are invalid / malformed.
-	 */
-	protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
-		if (from == null || from.isEmpty()) {
-			throw new IllegalArgumentException("Sender cannot be empty.");
-		}
-		this.to = new E164(to).toString();
-	}
+    final URI webhookUrl;
 
-	/**
-	 * Sets the maximum text length for text messages.
-	 *
-	 * @return The maximum text message string length.
-	 * @since 8.11.0
-	 */
-	@JsonIgnore
-	protected int maxTextLength() {
-		return 1000;
-	}
+    final MessagesVersion webhookVersion;
 
-	@JsonProperty("message_type")
-	public MessageType getMessageType() {
-		return messageType;
-	}
+    final List<MessageRequest> failover;
 
-	@JsonProperty("channel")
-	public Channel getChannel() {
-		return channel;
-	}
+    protected final Integer ttl;
 
-	@JsonProperty("from")
-	public String getFrom() {
-		return from;
-	}
+    final String text;
 
-	@JsonProperty("to")
-	public String getTo() {
-		return to;
-	}
+    protected final Map<String, Object> custom;
 
-	@JsonProperty("client_ref")
-	public String getClientRef() {
-		return clientRef;
-	}
+    @JsonIgnore
+    protected final MessagePayload media;
 
-	@JsonProperty("webhook_url")
-	public URI getWebhookUrl() {
-		return webhookUrl;
-	}
+    /**
+     * Constructor where all of this class's fields should be set. This is protected
+     * to prevent users form explicitly calling it; this should only be called from the
+     * {@link Builder#build()} method. Subclasses should hide this constructor as well
+     * to avoid potentially confusing users on how to construct this object.
+     *
+     * @param builder The mutable builder object used to assign this MessageRequest's fields from.
+     * @param channel The service to send the message through.
+     * @param messageType The type of message to send.
+     */
+    protected MessageRequest(Builder<?, ?> builder, Channel channel, MessageType messageType) {
+        this.messageType = Objects.requireNonNull(messageType, "Message type cannot be null");
+        this.channel = Objects.requireNonNull(channel, "Channel cannot be null");
+        if (!this.channel.getSupportedOutboundMessageTypes().contains(this.messageType)) {
+            throw new IllegalArgumentException(this.messageType + " cannot be sent via " + this.channel);
+        }
+        if ((ttl = builder.ttl) != null && ttl < 1) {
+            throw new IllegalArgumentException("TTL must be positive.");
+        }
+        validateSenderAndRecipient(from = builder.from, to = builder.to);
+        clientRef = validateClientReference(builder.clientRef);
+        webhookUrl = builder.webhookUrl;
+        webhookVersion = builder.webhookVersion;
+        failover = builder.failover;
+        MessagePayload media = null;
+        Map<String, Object> custom = null;
+        String text = null;
+        switch(messageType) {
+            case TEXT:
+                {
+                    text = Objects.requireNonNull(builder.text, "Text message cannot be null.");
+                    if (text.isEmpty()) {
+                        throw new IllegalArgumentException("Text message cannot be blank.");
+                    }
+                    if (text.length() > maxTextLength()) {
+                        throw new IllegalArgumentException("Text message cannot be longer than " + maxTextLength() + " characters.");
+                    }
+                    break;
+                }
+            case CUSTOM:
+                {
+                    custom = builder.custom != null ? builder.custom : new LinkedHashMap<>(8);
+                    break;
+                }
+            case IMAGE:
+            case AUDIO:
+            case VIDEO:
+            case FILE:
+            case VCARD:
+                {
+                    media = new MessagePayload(builder.url, builder.caption, builder.name);
+                    break;
+                }
+            default:
+                break;
+        }
+        this.text = text;
+        this.media = media;
+        this.custom = custom;
+    }
 
-	@JsonProperty("webhook_version")
-	public MessagesVersion getWebhookVersion() {
-		return webhookVersion;
-	}
+    /**
+     * Validates and possibly sanitizes the client reference.
+     *
+     * @param clientRef The clientRef field passed in from the builder.
+     * @return The clientRef to use; usually the same as the argument.
+     */
+    protected String validateClientReference(String clientRef) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("failover")
-	public List<MessageRequest> getFailover() {
-		return failover;
-	}
+    /**
+     * This method is used to validate the format of sender and recipient fields. By default,
+     * this method checks that the recipient is an E164-compliant number and that the sender is not blank.
+     * Subclasses may re-assign the sender and recipient fields to be well-formed / standardised / compliant.
+     *
+     * @param from The sender number or ID passed in from the builder.
+     * @param to The recipient number or ID passed in from the builder.
+     * @throws IllegalArgumentException If the sender or recipient are invalid / malformed.
+     */
+    protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("ttl")
-	protected Integer getTtl() {
-		return ttl;
-	}
+    /**
+     * Sets the maximum text length for text messages.
+     *
+     * @return The maximum text message string length.
+     * @since 8.11.0
+     */
+    @JsonIgnore
+    protected int maxTextLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("text")
-	protected String getText() {
-		return text;
-	}
+    @JsonProperty("message_type")
+    public MessageType getMessageType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonProperty("custom")
-	protected Map<String, ?> getCustom() {
-		return custom;
-	}
+    @JsonProperty("channel")
+    public Channel getChannel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Mutable Builder class, designed to simulate named parameters to allow for convenient
-	 * construction of MessageRequests. Subclasses should add their own mutable parameters
-	 * and a method for setting them whilst returning the builder, to allow for chaining.
-	 *
-	 * @param <M> The type of MessageRequest that will be constructed when calling the {@link #build()} method.
-	 * @param <B> The type of Builder that will be returned when chaining method calls. This is necessary
-	 *           to enable the methods to be called in any order and still return the most specific
-	 *           concrete subtype of builder, rather than this base class.
-	 */
-	@SuppressWarnings("unchecked")
-	public abstract static class Builder<M extends MessageRequest, B extends Builder<? extends M, ? extends B>> {
-		private String from, to, clientRef, text, url, caption, name;
-		private URI webhookUrl;
-		private MessagesVersion webhookVersion;
-		private List<MessageRequest> failover;
-		private Integer ttl;
-		private Map<String, Object> custom;
+    @JsonProperty("from")
+    public String getFrom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Protected constructor to prevent users from explicitly creating this object.
-		 * This should only be called by the static {@code builder()} method in
-		 * the non-abstract subclasses of this builder's parent (declaring) class.
-		 */
-		protected Builder() {
-		}
+    @JsonProperty("to")
+    public String getTo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the sender number or ID.
-		 *
-		 * @param from The number or ID to send the message from.
-		 * @return This builder.
-		 */
-		public B from(String from) {
-			this.from = from;
-			return (B) this;
-		}
+    @JsonProperty("client_ref")
+    public String getClientRef() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * Custom payload. The schema of a custom object can vary widely according to the channel.
-		 * Please consult the relevant documentation for details.
-		 *
-		 * @param payload The custom payload properties to send as a Map.
-		 * @return This builder.
-		 */
-		protected B custom(Map<String, ?> payload) {
-			this.custom = new LinkedHashMap<>(payload);
-			return (B) this;
-		}
+    @JsonProperty("webhook_url")
+    public URI getWebhookUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the recipient number or ID.
-		 *
-		 * @param to The number or ID to send the message to.
-		 * @return This builder.
-		 */
-		public B to(String to) {
-			this.to = to;
-			return (B) this;
-		}
+    @JsonProperty("webhook_version")
+    public MessagesVersion getWebhookVersion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the client reference, which will be present in every message status.
-		 *
-		 * @param clientRef Client reference of up to 40 characters.
-		 * @return This builder.
-		 */
-		public B clientRef(String clientRef) {
-			this.clientRef = clientRef;
-			return (B) this;
-		}
+    @JsonProperty("failover")
+    public List<MessageRequest> getFailover() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Specifies the URL to which Status Webhook messages will be sent for this particular message.
-		 * Overrides account-level and application-level Status Webhook url settings on a per-message basis.
-		 *
-		 * @param webhookUrl The status webhook URL as a string.
-		 *
-		 * @return This builder.
-		 *
-		 * @since 8.1.0
-		 */
-		public B webhookUrl(String webhookUrl) {
-			return webhookUrl(URI.create(webhookUrl));
-		}
+    @JsonProperty("ttl")
+    protected Integer getTtl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Specifies the URL to which Status Webhook messages will be sent for this particular message.
-		 * Overrides account-level and application-level Status Webhook url settings on a per-message basis.
-		 *
-		 * @param webhookUrl The status webhook URL.
-		 *
-		 * @return This builder.
-		 *
-		 * @since 8.1.0
-		 */
-		private B webhookUrl(URI webhookUrl) {
-			this.webhookUrl = webhookUrl;
-			return (B) this;
-		}
+    @JsonProperty("text")
+    protected String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * Specifies which version of the Messages API will be used to send Status Webhook messages for
-		 * this particular message. For example, if {@linkplain MessagesVersion#V0_1} is set, then the
-		 * JSON body of Status Webhook messages for this message will be sent in Messages v0.1 format.
-		 * Over-rides account-level and application-level API version settings on a per-message basis.
-		 *
-		 * @param webhookVersion The messages API version enum.
-		 *
-		 * @return This builder.
-		 *
-		 * @since 8.1.0
-		 */
-		public B webhookVersion(MessagesVersion webhookVersion) {
-			this.webhookVersion = webhookVersion;
-			return (B) this;
-		}
+    @JsonProperty("custom")
+    protected Map<String, ?> getCustom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * The duration in milliseconds the delivery of a message will be attempted. By default, Vonage attempts
-		 * delivery for 72 hours, however the maximum effective value depends on the operator and is typically
-		 * 24 to 48 hours. We recommend this value should be kept at its default or at least 30 minutes.
-		 *
-		 * @param ttl The time-to-live for this message before abandoning delivery attempts, in milliseconds.
-		 *
-		 * @return This builder.
-		 */
-		protected B ttl(int ttl) {
-			this.ttl = ttl;
-			return (B) this;
-		}
+    /**
+     * Mutable Builder class, designed to simulate named parameters to allow for convenient
+     * construction of MessageRequests. Subclasses should add their own mutable parameters
+     * and a method for setting them whilst returning the builder, to allow for chaining.
+     *
+     * @param <M> The type of MessageRequest that will be constructed when calling the {@link #build()} method.
+     * @param <B> The type of Builder that will be returned when chaining method calls. This is necessary
+     *           to enable the methods to be called in any order and still return the most specific
+     *           concrete subtype of builder, rather than this base class.
+     */
+    @SuppressWarnings("unchecked")
+    public abstract static class Builder<M extends MessageRequest, B extends Builder<? extends M, ? extends B>> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the text field.
-		 *
-		 * @param text The text string.
-		 * @return This builder.
-		 */
-		protected B text(String text) {
-			this.text = text;
-			return (B) this;
-		}
+        private String from, to, clientRef, text, url, caption, name;
 
-		/**
-		 * (REQUIRED)
-		 * Sets the media URL.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		protected B url(String url) {
-			this.url = url;
-			return (B) this;
-		}
+        private URI webhookUrl;
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the media. Must be between 1 and 2000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		protected B caption(String caption) {
-			this.caption = caption;
-			return (B) this;
-		}
+        private MessagesVersion webhookVersion;
 
-		/**
-		 * (OPTIONAL)
-		 * The media name.
-		 *
-		 * @param name The name string.
-		 * @return This builder.
-		 */
-		protected B name(String name) {
-			this.name = name;
-			return (B) this;
-		}
+        private List<MessageRequest> failover;
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the failover messages to be sent if the primary message fails.
-		 *
-		 * @param failover The failover message(s).
-		 * @return This builder.
-		 *
-		 * @since 9.3.0
-		 */
-		public B failover(MessageRequest... failover) {
-			return failover(Arrays.asList(failover));
-		}
+        private Integer ttl;
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the failover messages to be sent if the primary message fails.
-		 *
-		 * @param failover The list of failover messages.
-		 * @return This builder.
-		 *
-		 * @since 9.3.0
-		 */
-		public B failover(List<MessageRequest> failover) {
-			this.failover = failover;
-			return (B) this;
-		}
+        private Map<String, Object> custom;
 
-		/**
-		 * Builds the MessageRequest.
-		 *
-		 * @return A MessageRequest, populated with all fields from this builder.
-		 */
-		public abstract M build();
-	}
+        /**
+         * Protected constructor to prevent users from explicitly creating this object.
+         * This should only be called by the static {@code builder()} method in
+         * the non-abstract subclasses of this builder's parent (declaring) class.
+         */
+        protected Builder() {
+        }
+
+        /**
+         * (REQUIRED)
+         * Sets the sender number or ID.
+         *
+         * @param from The number or ID to send the message from.
+         * @return This builder.
+         */
+        public B from(String from) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * Custom payload. The schema of a custom object can vary widely according to the channel.
+         * Please consult the relevant documentation for details.
+         *
+         * @param payload The custom payload properties to send as a Map.
+         * @return This builder.
+         */
+        protected B custom(Map<String, ?> payload) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * Sets the recipient number or ID.
+         *
+         * @param to The number or ID to send the message to.
+         * @return This builder.
+         */
+        public B to(String to) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the client reference, which will be present in every message status.
+         *
+         * @param clientRef Client reference of up to 40 characters.
+         * @return This builder.
+         */
+        public B clientRef(String clientRef) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Specifies the URL to which Status Webhook messages will be sent for this particular message.
+         * Overrides account-level and application-level Status Webhook url settings on a per-message basis.
+         *
+         * @param webhookUrl The status webhook URL as a string.
+         *
+         * @return This builder.
+         *
+         * @since 8.1.0
+         */
+        public B webhookUrl(String webhookUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Specifies the URL to which Status Webhook messages will be sent for this particular message.
+         * Overrides account-level and application-level Status Webhook url settings on a per-message basis.
+         *
+         * @param webhookUrl The status webhook URL.
+         *
+         * @return This builder.
+         *
+         * @since 8.1.0
+         */
+        private B webhookUrl(URI webhookUrl) {
+            this.webhookUrl = webhookUrl;
+            return (B) this;
+        }
+
+        /**
+         * Specifies which version of the Messages API will be used to send Status Webhook messages for
+         * this particular message. For example, if {@linkplain MessagesVersion#V0_1} is set, then the
+         * JSON body of Status Webhook messages for this message will be sent in Messages v0.1 format.
+         * Over-rides account-level and application-level API version settings on a per-message basis.
+         *
+         * @param webhookVersion The messages API version enum.
+         *
+         * @return This builder.
+         *
+         * @since 8.1.0
+         */
+        public B webhookVersion(MessagesVersion webhookVersion) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The duration in milliseconds the delivery of a message will be attempted. By default, Vonage attempts
+         * delivery for 72 hours, however the maximum effective value depends on the operator and is typically
+         * 24 to 48 hours. We recommend this value should be kept at its default or at least 30 minutes.
+         *
+         * @param ttl The time-to-live for this message before abandoning delivery attempts, in milliseconds.
+         *
+         * @return This builder.
+         */
+        protected B ttl(int ttl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * Sets the text field.
+         *
+         * @param text The text string.
+         * @return This builder.
+         */
+        protected B text(String text) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * Sets the media URL.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        protected B url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the media. Must be between 1 and 2000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        protected B caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * The media name.
+         *
+         * @param name The name string.
+         * @return This builder.
+         */
+        protected B name(String name) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the failover messages to be sent if the primary message fails.
+         *
+         * @param failover The failover message(s).
+         * @return This builder.
+         *
+         * @since 9.3.0
+         */
+        public B failover(MessageRequest... failover) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the failover messages to be sent if the primary message fails.
+         *
+         * @param failover The list of failover messages.
+         * @return This builder.
+         *
+         * @since 9.3.0
+         */
+        public B failover(List<MessageRequest> failover) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the MessageRequest.
+         *
+         * @return A MessageRequest, populated with all fields from this builder.
+         */
+        public abstract M build();
+    }
 }

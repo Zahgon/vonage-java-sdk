@@ -22,21 +22,28 @@ import java.math.BigDecimal;
  * Response object constructed from the JSON payload returned for Standard number insight requests.
  */
 public class StandardInsightResponse extends BasicInsightResponse {
+
     private BigDecimal requestPrice, remainingBalance, refundPrice;
+
     private CarrierDetails originalCarrier, currentCarrier;
+
     private PortedStatus ported;
+
     private CallerIdentity callerIdentity;
+
     private String callerName, firstName, lastName;
+
     private CallerType callerType;
 
-    StandardInsightResponse() {}
+    StandardInsightResponse() {
+    }
 
     /**
      * @return The amount in EUR charged to your account.
      */
     @JsonProperty("request_price")
     public BigDecimal getRequestPrice() {
-        return requestPrice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +51,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("remaining_balance")
     public BigDecimal getRemainingBalance() {
-        return remainingBalance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +59,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("original_carrier")
     public CarrierDetails getOriginalCarrier() {
-        return originalCarrier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +67,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("current_carrier")
     public CarrierDetails getCurrentCarrier() {
-        return currentCarrier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +75,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("ported")
     public PortedStatus getPorted() {
-        return ported;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +83,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("caller_identity")
     public CallerIdentity getCallerIdentity() {
-        return callerIdentity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +93,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("refund_price")
     public BigDecimal getRefundPrice() {
-        return refundPrice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +103,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("caller_name")
     public String getCallerName() {
-        return callerName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +112,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("first_name")
     public String getFirstName() {
-        return firstName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +121,7 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("last_name")
     public String getLastName() {
-        return lastName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,6 +129,6 @@ public class StandardInsightResponse extends BasicInsightResponse {
      */
     @JsonProperty("caller_type")
     public CallerType getCallerType() {
-        return callerType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,12 +26,14 @@ import com.vonage.client.JsonableBaseObject;
  * </p>
  */
 public class WaitAction extends JsonableBaseObject implements Action {
+
     private Double timeout;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    WaitAction() {}
+    WaitAction() {
+    }
 
     private WaitAction(Builder builder) {
         this.timeout = builder.timeout;
@@ -39,7 +41,7 @@ public class WaitAction extends JsonableBaseObject implements Action {
 
     @Override
     public String getAction() {
-        return "wait";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +53,7 @@ public class WaitAction extends JsonableBaseObject implements Action {
      */
     @JsonProperty("timeout")
     public Double getTimeout() {
-        return timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +64,7 @@ public class WaitAction extends JsonableBaseObject implements Action {
      * @return A new Builder with the timeout field initialised.
      */
     public static Builder builder(double timeout) {
-        return builder().timeout(timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,13 +75,14 @@ public class WaitAction extends JsonableBaseObject implements Action {
      * @since 8.17.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for specifying the properties of a WaitAction. All parameters are optional.
      */
     public static class Builder {
+
         private Double timeout;
 
         private Builder() {
@@ -96,8 +99,7 @@ public class WaitAction extends JsonableBaseObject implements Action {
          * @return This builder.
          */
         public Builder timeout(double timeout) {
-            this.timeout = timeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -106,7 +108,7 @@ public class WaitAction extends JsonableBaseObject implements Action {
          * @return A new WaitAction object from the stored builder options.
          */
         public WaitAction build() {
-            return new WaitAction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -25,9 +25,13 @@ import java.util.function.Function;
  * {@link VonageClient#getInsightClient()}.
  */
 public class InsightClient {
+
     final RestEndpoint<BasicInsightRequest, BasicInsightResponse> basic;
+
     final RestEndpoint<StandardInsightRequest, StandardInsightResponse> standard;
+
     final RestEndpoint<AdvancedInsightRequest, AdvancedInsightResponse> advanced;
+
     final RestEndpoint<AdvancedInsightAsyncRequest, AdvancedAsyncInsightResponse> advancedAsync;
 
     /**
@@ -38,18 +42,14 @@ public class InsightClient {
     public InsightClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         final class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(Function<T, String> pathGetter, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .wrapper(wrapper).requestMethod(HttpMethod.POST)
-                        .authMethod(ApiKeyHeaderAuthMethod.class)
-                        .pathGetter((de, req) -> {
-                            String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri();
-                            return base + "/ni/" + pathGetter.apply(req) + "/json";
-                        })
-                );
+                super(DynamicEndpoint.<T, R>builder(type).wrapper(wrapper).requestMethod(HttpMethod.POST).authMethod(ApiKeyHeaderAuthMethod.class).pathGetter((de, req) -> {
+                    String base = de.getHttpWrapper().getHttpConfig().getApiBaseUri();
+                    return base + "/ni/" + pathGetter.apply(req) + "/json";
+                }));
             }
         }
-
         basic = new Endpoint<>(req -> "basic");
         standard = new Endpoint<>(req -> "standard");
         advanced = new Endpoint<>(req -> "advanced");
@@ -67,7 +67,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public BasicInsightResponse getBasicNumberInsight(String number) throws VonageResponseParseException, VonageClientException {
-        return getBasicNumberInsight(BasicInsightRequest.withNumber(number));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +82,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public BasicInsightResponse getBasicNumberInsight(String number, String country) throws VonageResponseParseException, VonageClientException {
-        return getBasicNumberInsight(BasicInsightRequest.withNumberAndCountry(number, country));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +96,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public BasicInsightResponse getBasicNumberInsight(BasicInsightRequest basicInsightRequest) throws VonageResponseParseException, VonageClientException {
-        return basic.execute(basicInsightRequest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +110,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public StandardInsightResponse getStandardNumberInsight(String number) throws VonageResponseParseException, VonageClientException {
-        return getStandardNumberInsight(StandardInsightRequest.withNumber(number));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +125,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public StandardInsightResponse getStandardNumberInsight(String number, String country) throws VonageResponseParseException, VonageClientException {
-        return getStandardNumberInsight(StandardInsightRequest.withNumberAndCountry(number, country));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +139,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public StandardInsightResponse getStandardNumberInsight(StandardInsightRequest standardInsightRequest) throws VonageResponseParseException, VonageClientException {
-        return standard.execute(standardInsightRequest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +153,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public AdvancedInsightResponse getAdvancedNumberInsight(String number) throws VonageResponseParseException, VonageClientException {
-        return getAdvancedNumberInsight(AdvancedInsightRequest.withNumber(number));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +168,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public AdvancedInsightResponse getAdvancedNumberInsight(String number, String country) throws VonageResponseParseException, VonageClientException {
-        return getAdvancedNumberInsight(AdvancedInsightRequest.withNumberAndCountry(number, country));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,7 +182,7 @@ public class InsightClient {
      * @throws VonageClientException        if there was a problem with the Vonage request or response objects.
      */
     public AdvancedInsightResponse getAdvancedNumberInsight(AdvancedInsightRequest request) throws VonageResponseParseException, VonageClientException {
-        return advanced.execute(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,6 +198,6 @@ public class InsightClient {
      * @since 9.0.0
      */
     public AdvancedAsyncInsightResponse getAdvancedAsyncNumberInsight(AdvancedInsightAsyncRequest request) throws VonageResponseParseException, VonageClientException {
-        return advancedAsync.execute(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

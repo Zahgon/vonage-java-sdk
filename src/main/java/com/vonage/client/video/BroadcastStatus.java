@@ -24,31 +24,30 @@ import com.vonage.client.Jsonable;
  */
 public enum BroadcastStatus {
 
-	/**
-	 * The broadcast is live (started).
-	 */
-	STARTED,
+    /**
+     * The broadcast is live (started).
+     */
+    STARTED,
+    /**
+     * The broadcast has ended (stopped).
+     */
+    STOPPED;
 
-	/**
-	 * The broadcast has ended (stopped).
-	 */
-	STOPPED;
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}
-
-	/**
-	 * Convert a string to a BroadcastStatus enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The BroadcastStatus enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static BroadcastStatus fromString(String value) {
-		return Jsonable.fromString(value, BroadcastStatus.class);
-	}
+    /**
+     * Convert a string to a BroadcastStatus enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The BroadcastStatus enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static BroadcastStatus fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

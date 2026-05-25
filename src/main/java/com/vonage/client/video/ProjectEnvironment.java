@@ -23,24 +23,24 @@ import com.vonage.client.Jsonable;
  * Represents the project environment type. Enterprise package partners have access to the enterprise environment.
  */
 public enum ProjectEnvironment {
-	STANDARD,
-	ENTERPRISE;
 
-	/**
-	 * Convert a string to a ProjectEnvironment enum.
-	 *
-	 * @param value The string to convert.
-	 *
-	 * @return The ProjectEnvironment as an enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static ProjectEnvironment fromString(String value) {
-		return Jsonable.fromString(value, ProjectEnvironment.class);
-	}
+    STANDARD, ENTERPRISE;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name().toLowerCase();
-	}	
+    /**
+     * Convert a string to a ProjectEnvironment enum.
+     *
+     * @param value The string to convert.
+     *
+     * @return The ProjectEnvironment as an enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static ProjectEnvironment fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

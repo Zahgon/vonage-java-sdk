@@ -22,50 +22,51 @@ import com.vonage.client.common.MessageType;
 
 public final class ViberImageRequest extends ViberRequest implements MediaMessageRequest {
 
-	ViberImageRequest(Builder builder) {
-		super(builder, MessageType.IMAGE);
-		media.validateUrlExtension("jpg", "jpeg", "png");
-	}
+    ViberImageRequest(Builder builder) {
+        super(builder, MessageType.IMAGE);
+        media.validateUrlExtension("jpg", "jpeg", "png");
+    }
 
-	@JsonProperty("image")
-	public MessagePayload getImage() {
-		return media;
-	}
+    @JsonProperty("image")
+    public MessagePayload getImage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends ViberRequest.Builder<ViberImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends ViberRequest.Builder<ViberImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the image attachment. Supports only {@code .jpg}, {@code .jpeg} and {@code .png}
-		 * file extensions.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the image attachment. Supports only {@code .jpg}, {@code .jpeg} and {@code .png}
+         * file extensions.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Builder actionUrl(String actionUrl) {
-			return super.actionUrl(actionUrl);
-		}
+        @Override
+        public Builder actionUrl(String actionUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Builder actionText(String actionText) {
-			return super.actionText(actionText);
-		}
+        @Override
+        public Builder actionText(String actionText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public ViberImageRequest build() {
-			return new ViberImageRequest(this);
-		}
-	}
+        @Override
+        public ViberImageRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

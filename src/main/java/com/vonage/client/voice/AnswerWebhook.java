@@ -31,17 +31,36 @@ import java.util.Map;
  * @since 8.2.0
  */
 public class AnswerWebhook extends JsonableBaseObject {
-    @JsonProperty("endpoint_type") private EndpointType endpointType;
-    @JsonProperty("from") private String from;
-    @JsonProperty("from_user") private String fromUser;
-    @JsonProperty("to") private String to;
-    @JsonProperty("conversation_uuid") private String conversationUuid;
-    @JsonProperty("uuid") private String uuid;
-    @JsonProperty("region_url") private URI regionUrl;
-    @JsonProperty("custom_data") private Map<String, ?> customData;
-    @JsonProperty("SipHeader_User-to-User") private String sipHeaderUserToUser;
 
-    protected AnswerWebhook() {}
+    @JsonProperty("endpoint_type")
+    private EndpointType endpointType;
+
+    @JsonProperty("from")
+    private String from;
+
+    @JsonProperty("from_user")
+    private String fromUser;
+
+    @JsonProperty("to")
+    private String to;
+
+    @JsonProperty("conversation_uuid")
+    private String conversationUuid;
+
+    @JsonProperty("uuid")
+    private String uuid;
+
+    @JsonProperty("region_url")
+    private URI regionUrl;
+
+    @JsonProperty("custom_data")
+    private Map<String, ?> customData;
+
+    @JsonProperty("SipHeader_User-to-User")
+    private String sipHeaderUserToUser;
+
+    protected AnswerWebhook() {
+    }
 
     /**
      * The type of endpoint that answered the call.
@@ -50,7 +69,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @since 8.12.0
      */
     public EndpointType getEndpointType() {
-        return endpointType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +78,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @return The answering user or number in E.164 format.
      */
     public String getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +89,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      */
     @JsonIgnore
     public String getFrom() {
-        return from != null ? from : fromUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +98,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @return The conversation ID as a string.
      */
     public String getConversationUuid() {
-        return conversationUuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +107,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @return The call ID as a string.
      */
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +117,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @return The configured region URL.
      */
     public URI getRegionUrl() {
-        return regionUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +128,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      * @return The custom data object as a Map, or {@code null} if absent / not applicable.
      */
     public Map<String, ?> getCustomData() {
-        return customData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +145,7 @@ public class AnswerWebhook extends JsonableBaseObject {
      *      User-to-User Header Documentation</a>
      */
     public String getSipHeaderUserToUser() {
-        return sipHeaderUserToUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,6 +157,6 @@ public class AnswerWebhook extends JsonableBaseObject {
      */
     @JsonCreator
     public static AnswerWebhook fromJson(String json) {
-        return Jsonable.fromJson(json);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

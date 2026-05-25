@@ -29,25 +29,23 @@ import java.util.UUID;
  * this class is to use {@link VonageClient#getNumbersClient()}.
  */
 public class NumbersClient {
+
     final RestEndpoint<ListNumbersFilter, ListNumbersResponse> listNumbers;
+
     final RestEndpoint<SearchNumbersFilter, SearchNumbersResponse> searchNumbers;
+
     final RestEndpoint<BuyCancelNumberRequest, Void> buyNumber, cancelNumber;
+
     final RestEndpoint<UpdateNumberRequest, Void> updateNumber;
 
     public NumbersClient(HttpWrapper wrapper) {
         @SuppressWarnings("unchecked")
         final class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             Endpoint(final String path, HttpMethod method, R... type) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .responseExceptionType(NumbersResponseException.class)
-                        .wrapper(wrapper).requestMethod(method)
-                        .authMethod(ApiKeyHeaderAuthMethod.class)
-                        .urlFormEncodedContentType(method == HttpMethod.POST)
-                        .pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getRestBaseUri()+ "/" + path)
-                );
+                super(DynamicEndpoint.<T, R>builder(type).responseExceptionType(NumbersResponseException.class).wrapper(wrapper).requestMethod(method).authMethod(ApiKeyHeaderAuthMethod.class).urlFormEncodedContentType(method == HttpMethod.POST).pathGetter((de, req) -> de.getHttpWrapper().getHttpConfig().getRestBaseUri() + "/" + path));
             }
         }
-
         listNumbers = new Endpoint<>("account/numbers", HttpMethod.GET);
         searchNumbers = new Endpoint<>("number/search", HttpMethod.GET);
         cancelNumber = new Endpoint<>("number/cancel", HttpMethod.POST);
@@ -63,7 +61,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public List<OwnedNumber> listNumbers() throws NumbersResponseException {
-        return listNumbers(ListNumbersFilter.builder().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +74,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public List<OwnedNumber> listNumbers(ListNumbersFilter filter) throws NumbersResponseException {
-        return listNumbers.execute(filter).getNumbers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +87,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public SearchNumbersResponse searchNumbers(String country) throws NumbersResponseException {
-        return searchNumbers(SearchNumbersFilter.builder().country(country).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +99,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public SearchNumbersResponse searchNumbers(SearchNumbersFilter filter) throws NumbersResponseException {
-        return searchNumbers.execute(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +111,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public void buyNumber(String country, String msisdn) throws NumbersResponseException {
-        buyNumber(country, msisdn, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +128,7 @@ public class NumbersClient {
      * @since 8.10.0
      */
     public void buyNumber(String country, String msisdn, String targetApiKey) throws NumbersResponseException {
-        buyNumber.execute(new BuyCancelNumberRequest(country, msisdn, targetApiKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +140,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public void cancelNumber(String country, String msisdn) throws NumbersResponseException {
-        cancelNumber(country, msisdn, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +157,7 @@ public class NumbersClient {
      * @since 8.10.0
      */
     public void cancelNumber(String country, String msisdn, String targetApiKey) throws NumbersResponseException {
-        cancelNumber.execute(new BuyCancelNumberRequest(country, msisdn, targetApiKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +168,7 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public void updateNumber(UpdateNumberRequest request) throws NumbersResponseException {
-        updateNumber.execute(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,8 +181,6 @@ public class NumbersClient {
      * @throws NumbersResponseException If the API call returned an unsuccessful (4xx or 5xx) response.
      */
     public void linkNumber(String msisdn, String country, String appId) throws NumbersResponseException {
-        updateNumber(UpdateNumberRequest.builder(msisdn, country)
-                .applicationId(appId).voiceCallback(CallbackType.APP, UUID.fromString(appId).toString()).build()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

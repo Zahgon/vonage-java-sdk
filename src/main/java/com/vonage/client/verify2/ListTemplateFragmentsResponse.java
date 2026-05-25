@@ -26,19 +26,23 @@ import java.util.List;
  * @since 8.13.0
  */
 public final class ListTemplateFragmentsResponse extends HalPageResponse {
-	@JsonProperty("_embedded") private Embedded embedded;
 
-	private static final class Embedded {
-		@JsonProperty("template_fragments") List<TemplateFragment> fragments;
-	}
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
-	/**
+    private static final class Embedded {
+
+        @JsonProperty("template_fragments")
+        List<TemplateFragment> fragments;
+    }
+
+    /**
      * Gets the embedded collection of template fragments.
-	 *
-	 * @return The list of {@linkplain TemplateFragment} objects in this response, or {@code null} if absent.
-	 */
-	@JsonIgnore
-	public List<TemplateFragment> getTemplateFragments() {
-		return embedded != null ? embedded.fragments : null;
-	}
+     *
+     * @return The list of {@linkplain TemplateFragment} objects in this response, or {@code null} if absent.
+     */
+    @JsonIgnore
+    public List<TemplateFragment> getTemplateFragments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

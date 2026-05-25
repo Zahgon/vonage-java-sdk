@@ -20,6 +20,7 @@ import com.vonage.client.JsonableBaseObject;
 import java.time.Instant;
 
 class SimSwapDateResponse extends JsonableBaseObject {
+
     private Instant latestSimChange;
 
     /**
@@ -29,6 +30,6 @@ class SimSwapDateResponse extends JsonableBaseObject {
      */
     @JsonProperty("latestSimChange")
     public Instant getLatestSimChange() {
-        return latestSimChange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

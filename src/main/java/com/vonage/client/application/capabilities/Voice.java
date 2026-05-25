@@ -21,8 +21,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Voice capability configuration settings.
  */
 public final class Voice extends Capability {
+
     private Region region;
+
     private Boolean signedCallbacks;
+
     private Integer conversationsTtl, legPersistenceTime;
 
     private Voice() {
@@ -50,7 +53,7 @@ public final class Voice extends Capability {
      */
     @JsonProperty("region")
     public Region getRegion() {
-        return region;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +67,7 @@ public final class Voice extends Capability {
      */
     @JsonProperty("signed_callbacks")
     public Boolean getSignedCallbacks() {
-        return signedCallbacks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +79,7 @@ public final class Voice extends Capability {
      */
     @JsonProperty("conversations_ttl")
     public Integer getConversationsTtl() {
-        return conversationsTtl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,12 +91,12 @@ public final class Voice extends Capability {
      */
     @JsonProperty("leg_persistence_time")
     public Integer getLegPersistenceTime() {
-        return legPersistenceTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return Type.VOICE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,12 +105,15 @@ public final class Voice extends Capability {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends Capability.Builder<Voice, Builder> {
+
         private Region region;
+
         private Boolean signedCallbacks;
+
         private Integer conversationsTtl, legPersistenceTime;
 
         /**
@@ -121,8 +127,7 @@ public final class Voice extends Capability {
          * @since 7.7.0
          */
         public Builder region(Region region) {
-            this.region = region;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -136,8 +141,7 @@ public final class Voice extends Capability {
          * @since 7.7.0
          */
         public Builder signedCallbacks(boolean signed) {
-            this.signedCallbacks = signed;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -150,8 +154,7 @@ public final class Voice extends Capability {
          * @since 7.7.0
          */
         public Builder conversationsTtl(int ttl) {
-            this.conversationsTtl = ttl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,8 +166,7 @@ public final class Voice extends Capability {
          * @since 8.12.0
          */
         public Builder legPersistenceTime(int legPersistenceTime) {
-            this.legPersistenceTime = legPersistenceTime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -176,7 +178,7 @@ public final class Voice extends Capability {
          * @since 9.0.0
          */
         public Builder answer(Webhook webhook) {
-            return webhook(Webhook.Type.ANSWER, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -188,7 +190,7 @@ public final class Voice extends Capability {
          * @since 9.0.0
          */
         public Builder fallbackAnswer(Webhook webhook) {
-            return webhook(Webhook.Type.FALLBACK_ANSWER, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -200,7 +202,7 @@ public final class Voice extends Capability {
          * @since 9.0.0
          */
         public Builder event(Webhook webhook) {
-            return webhook(Webhook.Type.EVENT, webhook);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -210,7 +212,7 @@ public final class Voice extends Capability {
          */
         @Override
         public Voice build() {
-            return new Voice(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

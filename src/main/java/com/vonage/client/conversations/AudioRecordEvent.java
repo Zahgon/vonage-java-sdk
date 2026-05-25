@@ -23,7 +23,8 @@ import com.vonage.client.voice.TextToSpeechLanguage;
  */
 public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> {
 
-    AudioRecordEvent() {}
+    AudioRecordEvent() {
+    }
 
     private AudioRecordEvent(Builder builder) {
         super(builder);
@@ -37,7 +38,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public TextToSpeechLanguage getLanguage() {
-        return body != null ? (body.transcription != null ? body.transcription.language : null) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +49,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getSentimentAnalysis() {
-        return body != null ? (body.transcription != null ? body.transcription.sentimentAnalysis : null) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +59,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public String getFormat() {
-        return body != null ? body.format : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +69,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Integer getValidity() {
-        return body != null ? body.validity : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +79,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Integer getChannels() {
-        return body != null ? body.channels : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +89,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getStreamed() {
-        return body != null ? body.streamed : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +99,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getSplit() {
-        return body != null ? body.split : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +109,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getMultitrack() {
-        return body != null ? body.multitrack : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +119,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getDetectSpeech() {
-        return body != null ? body.detectSpeech : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +129,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getBeepStart() {
-        return body != null ? body.beepStart : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +139,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      */
     @JsonIgnore
     public Boolean getBeepStop() {
-        return body != null ? body.beepStop : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,16 +148,20 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for setting the Audio Record event parameters.
      */
     public static final class Builder extends EventWithBody.Builder<AudioRecordEvent, Builder> {
+
         String format;
+
         Integer validity, channels;
+
         Boolean streamed, split, multitrack, detectSpeech, beepStart, beepStop, sentimentAnalysis;
+
         TextToSpeechLanguage language;
 
         Builder() {
@@ -171,8 +176,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder format(String format) {
-            this.format = format;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,8 +187,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder validity(int validity) {
-            this.validity = validity;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,8 +198,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder channels(int channels) {
-            this.channels = channels;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,8 +209,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder streamed(boolean streamed) {
-            this.streamed = streamed;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,8 +220,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder split(boolean split) {
-            this.split = split;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -231,8 +231,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder multitrack(boolean multitrack) {
-            this.multitrack = multitrack;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -243,8 +242,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder detectSpeech(boolean detectSpeech) {
-            this.detectSpeech = detectSpeech;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,8 +253,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder beepStart(boolean beepStart) {
-            this.beepStart = beepStart;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -267,8 +264,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder beepStop(boolean beepStop) {
-            this.beepStop = beepStop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -279,8 +275,7 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder sentimentAnalysis(boolean sentimentAnalysis) {
-            this.sentimentAnalysis = sentimentAnalysis;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -291,13 +286,12 @@ public final class AudioRecordEvent extends EventWithBody<AudioRecordEventBody> 
          * @return This builder.
          */
         public Builder language(TextToSpeechLanguage language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AudioRecordEvent build() {
-            return new AudioRecordEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

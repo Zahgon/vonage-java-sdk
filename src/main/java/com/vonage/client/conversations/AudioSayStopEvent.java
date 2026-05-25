@@ -20,7 +20,8 @@ package com.vonage.client.conversations;
  */
 public final class AudioSayStopEvent extends AudioSayStatusEvent {
 
-    AudioSayStopEvent() {}
+    AudioSayStopEvent() {
+    }
 
     private AudioSayStopEvent(Builder builder) {
         super(builder);
@@ -32,17 +33,18 @@ public final class AudioSayStopEvent extends AudioSayStatusEvent {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Builder extends AudioSayStatusEvent.Builder<AudioSayStopEvent, Builder> {
+
         Builder() {
             super(EventType.AUDIO_SAY_STOP);
         }
 
         @Override
         public AudioSayStopEvent build() {
-            return new AudioSayStopEvent(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

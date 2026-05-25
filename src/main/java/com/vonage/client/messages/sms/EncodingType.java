@@ -25,9 +25,8 @@ import com.vonage.client.Jsonable;
  * @since 8.1.0
  */
 public enum EncodingType {
-    TEXT,
-    UNICODE,
-    AUTO;
+
+    TEXT, UNICODE, AUTO;
 
     /**
      * Convert a string value to an EncodingType enum.
@@ -38,12 +37,12 @@ public enum EncodingType {
      */
     @JsonCreator
     public static EncodingType fromString(String value) {
-        return Jsonable.fromString(value, EncodingType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

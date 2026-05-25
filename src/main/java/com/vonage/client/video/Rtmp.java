@@ -24,8 +24,11 @@ import java.util.Objects;
  * Represents an RTMP stream in a video session.
  */
 public class Rtmp extends JsonableBaseObject {
+
     private String id, streamName;
+
     private URI serverUrl;
+
     private RtmpStatus status;
 
     protected Rtmp() {
@@ -46,7 +49,7 @@ public class Rtmp extends JsonableBaseObject {
      */
     @JsonProperty("id")
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +57,7 @@ public class Rtmp extends JsonableBaseObject {
      */
     @JsonProperty("streamName")
     public String getStreamName() {
-        return streamName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +65,7 @@ public class Rtmp extends JsonableBaseObject {
      */
     @JsonProperty("serverUrl")
     public URI getServerUrl() {
-        return serverUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +75,7 @@ public class Rtmp extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public RtmpStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,13 +84,15 @@ public class Rtmp extends JsonableBaseObject {
      * @return A new Builder instance.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private String id, streamName, serverUrl;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * (OPTIONAL)
@@ -98,8 +103,7 @@ public class Rtmp extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -111,8 +115,7 @@ public class Rtmp extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder streamName(String streamName) {
-            this.streamName = streamName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -124,8 +127,7 @@ public class Rtmp extends JsonableBaseObject {
          * @return This builder.
          */
         public Builder serverUrl(String serverUrl) {
-            this.serverUrl = serverUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -134,8 +136,7 @@ public class Rtmp extends JsonableBaseObject {
          * @return A new Rtmp object.
          */
         public Rtmp build() {
-            return new Rtmp(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

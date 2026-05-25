@@ -24,6 +24,7 @@ import java.security.NoSuchAlgorithmException;
  * Base class for hashers (algorithm-agnostic).
  */
 abstract class AbstractHasher {
+
     static final Charset ENCODING = StandardCharsets.UTF_8;
 
     /**
@@ -48,17 +49,10 @@ abstract class AbstractHasher {
      * @throws InvalidKeyException Only applicable to HMAC encoding types, when a bad key is provided.
      */
     String calculate(String input, String secretKey) throws NoSuchAlgorithmException, InvalidKeyException {
-        return calculate(input + (secretKey == null ? "" : secretKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String buildHexString(byte[] digest) {
-        final StringBuilder hexString = new StringBuilder();
-        for (byte element : digest) {
-            int z = 0xFF & element;
-            if (z < 16)
-                hexString.append("0");
-            hexString.append(Integer.toHexString(z));
-        }
-        return hexString.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

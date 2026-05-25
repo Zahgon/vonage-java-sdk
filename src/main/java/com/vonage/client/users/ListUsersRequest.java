@@ -25,8 +25,11 @@ import java.util.Map;
  * Query parameters for {@link UsersClient#listUsers(ListUsersRequest)}.
  */
 public final class ListUsersRequest extends AbstractQueryParamsRequest {
+
     private final int pageSize;
+
     private final SortOrder order;
+
     private final String name, cursor;
 
     private ListUsersRequest(Builder builder) {
@@ -39,19 +42,12 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
     }
 
     static String parseCursor(URI cursor) {
-        if (cursor == null) return null;
-        String query = cursor.getRawQuery();
-        return query.substring(query.indexOf("cursor=") + 7);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> makeParams() {
-        Map<String, String> params = super.makeParams();
-        conditionalAdd("page_size", pageSize);
-        conditionalAdd("order", order);
-        conditionalAdd("name", name);
-        conditionalAdd("cursor", cursor);
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +56,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
      * @return The number of results to return.
      */
     public int getPageSize() {
-        return pageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +65,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
      * @return The order to return results in as an enum.
      */
     public SortOrder getOrder() {
-        return order;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +74,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
      * @return The username to search for, or {@code null} if not specified.
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +83,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
      * @return The cursor key to search from, or {@code null} if not specified.
      */
     public String getCursor() {
-        return cursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,16 +92,21 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
      * @return A new Builder.
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private int pageSize = 10;
+
         private SortOrder order = SortOrder.ASCENDING;
+
         private String name;
+
         private URI cursor;
 
-        Builder() {}
+        Builder() {
+        }
 
         /**
          * Number of records to return in the response. Maximum is 100, default is 10.
@@ -115,8 +116,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public Builder pageSize(int pageSize) {
-            this.pageSize = pageSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -129,8 +129,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public Builder order(SortOrder order) {
-            this.order = order;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -141,8 +140,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -158,8 +156,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
          * @return This builder.
          */
         public Builder cursor(URI cursor) {
-            this.cursor = cursor;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -168,7 +165,7 @@ public final class ListUsersRequest extends AbstractQueryParamsRequest {
          * @return A new ListUsersRequest with this builder's properties.
          */
         public ListUsersRequest build() {
-            return new ListUsersRequest(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

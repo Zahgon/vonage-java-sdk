@@ -24,19 +24,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @since 9.9.0
  */
 public enum ImageAlignment {
-	/**
-	 * Image aligned to the right.
-	 */
-	RIGHT,
 
-	/**
-	 * Image aligned to the left.
-	 */
-	LEFT;
+    /**
+     * Image aligned to the right.
+     */
+    RIGHT,
+    /**
+     * Image aligned to the left.
+     */
+    LEFT;
 
-	@JsonValue
-	@Override
-	public String toString() {
-		return name();
-	}
+    @JsonValue
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

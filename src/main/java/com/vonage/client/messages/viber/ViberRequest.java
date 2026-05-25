@@ -22,104 +22,93 @@ import com.vonage.client.common.MessageType;
 import com.vonage.client.common.E164;
 
 public abstract class ViberRequest extends MessageRequest {
-	protected final ViberService viberService;
 
-	protected ViberRequest(Builder<?, ?> builder, MessageType messageType) {
-		super(builder, Channel.VIBER, messageType);
-		viberService = ViberService.construct(
-				builder.category, builder.ttl, builder.viberType,
-				Action.construct(builder.actionUrl, builder.actionText),
-				builder.duration, builder.fileSize
-		);
-	}
+    protected final ViberService viberService;
 
-	@Override
-	protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
-		if (from == null || from.isEmpty()) {
-			throw new IllegalArgumentException("Sender ID cannot be empty");
-		}
-		if (from.length() > 50) {
-			throw new IllegalArgumentException("Sender ID cannot be longer than 50 characters");
-		}
-		this.to = new E164(to).toString();
-	}
+    protected ViberRequest(Builder<?, ?> builder, MessageType messageType) {
+        super(builder, Channel.VIBER, messageType);
+        viberService = ViberService.construct(builder.category, builder.ttl, builder.viberType, Action.construct(builder.actionUrl, builder.actionText), builder.duration, builder.fileSize);
+    }
 
-	@JsonProperty("viber_service")
-	public ViberService getViberService() {
-		return viberService;
-	}
+    @Override
+    protected void validateSenderAndRecipient(String from, String to) throws IllegalArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	protected abstract static class Builder<M extends ViberRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
-		protected Category category;
-		protected Integer duration, fileSize, ttl;
-		protected String viberType, actionUrl, actionText;
+    @JsonProperty("viber_service")
+    public ViberService getViberService() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the category tag of the message.
-		 *
-		 * @param category The Viber message category.
-		 * @return This builder.
-		 */
-		public B category(Category category) {
-			this.category = category;
-			return (B) this;
-		}
+    @SuppressWarnings("unchecked")
+    protected abstract static class Builder<M extends ViberRequest, B extends Builder<? extends M, ? extends B>> extends MessageRequest.Builder<M, B> {
 
-		/**
-		 * (OPTIONAL)
-		 * Sets the time-to-live of message to be delivered in seconds. If the message is not
-		 * delivered within this time, it will be deleted. The TTL must be between 30 and
-		 * 259200 seconds (i.e. 3 days), inclusive.
-		 *
-		 * @param ttl The number of seconds the message can live undelivered before being discarded.
-		 * @return This builder.
-		 */
-		@Override
-		public B ttl(int ttl) {
-			this.ttl = ttl;
-			return (B) this;
-		}
+        protected Category category;
 
-		/**
-		 * (OPTIONAL)
-		 * Viber-specific type definition. To use "template", please contact your Vonage Account Manager
-		 * to set up your templates. To find out more please visit the
-		 * <a href=https://www.vonage.com/communications-apis/messages/>product page</a>.
-		 *
-		 * @param type The Viber type.
-		 * @return This builder.
-		 */
-		public B viberType(String type) {
-			this.viberType = type;
-			return (B) this;
-		}
+        protected Integer duration, fileSize, ttl;
 
-		/**
-		 * (OPTIONAL)
-		 * A URL which is requested when the action button is clicked.
-		 *
-		 * @param actionUrl The URL as a string.
-		 * @return This builder.
-		 * @since 7.2.0
-		 */
-		protected B actionUrl(String actionUrl) {
-			this.actionUrl = actionUrl;
-			return (B) this;
-		}
+        protected String viberType, actionUrl, actionText;
 
-		/**
-		 * (OPTIONAL)
-		 * Text which is rendered on the action button.
-		 *
-		 * @param actionText The action button description.
-		 * @return This builder.
-		 * @since 7.2.0
-		 */
-		protected B actionText(String actionText) {
-			this.actionText = actionText;
-			return (B) this;
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Sets the category tag of the message.
+         *
+         * @param category The Viber message category.
+         * @return This builder.
+         */
+        public B category(Category category) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Sets the time-to-live of message to be delivered in seconds. If the message is not
+         * delivered within this time, it will be deleted. The TTL must be between 30 and
+         * 259200 seconds (i.e. 3 days), inclusive.
+         *
+         * @param ttl The number of seconds the message can live undelivered before being discarded.
+         * @return This builder.
+         */
+        @Override
+        public B ttl(int ttl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Viber-specific type definition. To use "template", please contact your Vonage Account Manager
+         * to set up your templates. To find out more please visit the
+         * <a href=https://www.vonage.com/communications-apis/messages/>product page</a>.
+         *
+         * @param type The Viber type.
+         * @return This builder.
+         */
+        public B viberType(String type) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * A URL which is requested when the action button is clicked.
+         *
+         * @param actionUrl The URL as a string.
+         * @return This builder.
+         * @since 7.2.0
+         */
+        protected B actionUrl(String actionUrl) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (OPTIONAL)
+         * Text which is rendered on the action button.
+         *
+         * @param actionText The action button description.
+         * @return This builder.
+         * @since 7.2.0
+         */
+        protected B actionText(String actionText) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

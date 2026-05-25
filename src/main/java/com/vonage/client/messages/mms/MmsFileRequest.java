@@ -27,49 +27,51 @@ import com.vonage.client.messages.internal.MessagePayload;
  */
 public final class MmsFileRequest extends MmsRequest implements CaptionMediaMessageRequest {
 
-	MmsFileRequest(Builder builder) {
-		super(builder, MessageType.FILE);
-	}
+    MmsFileRequest(Builder builder) {
+        super(builder, MessageType.FILE);
+    }
 
-	@JsonProperty("file")
-	public MessagePayload getFile() {
-		return media;
-	}
+    @JsonProperty("file")
+    public MessagePayload getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MmsRequest.Builder<MmsFileRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
-		Builder() {}
+    public static final class Builder extends MmsRequest.Builder<MmsFileRequest, Builder> implements CaptionMediaMessageRequest.Builder<Builder> {
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the file attachment.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        Builder() {
+        }
 
-		/**
-		 * (OPTIONAL)
-		 * Additional text to accompany the file. Must be between 1 and 2000 characters.
-		 *
-		 * @param caption The caption string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder caption(String caption) {
-			return super.caption(caption);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the file attachment.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MmsFileRequest build() {
-			return new MmsFileRequest(this);
-		}
-	}
+        /**
+         * (OPTIONAL)
+         * Additional text to accompany the file. Must be between 1 and 2000 characters.
+         *
+         * @param caption The caption string.
+         * @return This builder.
+         */
+        @Override
+        public Builder caption(String caption) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public MmsFileRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

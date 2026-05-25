@@ -19,12 +19,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vonage.client.JsonableBaseObject;
 
 public class PhoneEndpoint extends JsonableBaseObject implements CallEndpoint {
+
     private String number, dtmfAnswer, shaken;
 
     /**
      * Constructor used reflectively by Jackson for instantiation.
      */
-    PhoneEndpoint() {}
+    PhoneEndpoint() {
+    }
 
     /**
      * Constructor.
@@ -67,12 +69,12 @@ public class PhoneEndpoint extends JsonableBaseObject implements CallEndpoint {
 
     @Override
     public EndpointType getType() {
-        return EndpointType.PHONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toLog() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +84,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("number")
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,7 +95,7 @@ public class PhoneEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("dtmfAnswer")
     public String getDtmfAnswer() {
-        return dtmfAnswer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,6 +111,6 @@ public class PhoneEndpoint extends JsonableBaseObject implements CallEndpoint {
      */
     @JsonProperty("shaken")
     public String getShaken() {
-        return shaken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

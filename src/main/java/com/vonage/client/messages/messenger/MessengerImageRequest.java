@@ -22,41 +22,41 @@ import com.vonage.client.common.MessageType;
 
 public final class MessengerImageRequest extends MessengerRequest implements MediaMessageRequest {
 
-	MessengerImageRequest(Builder builder) {
-		super(builder, MessageType.IMAGE);
-		media.validateUrlExtension("jpg", "jpeg", "png", "gif");
-	}
+    MessengerImageRequest(Builder builder) {
+        super(builder, MessageType.IMAGE);
+        media.validateUrlExtension("jpg", "jpeg", "png", "gif");
+    }
 
-	@JsonProperty("image")
-	public MessagePayload getImage() {
-		return media;
-	}
+    @JsonProperty("image")
+    public MessagePayload getImage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends MessengerRequest.Builder<MessengerImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
+    public static final class Builder extends MessengerRequest.Builder<MessengerImageRequest, Builder> implements MediaMessageRequest.Builder<Builder> {
 
-		Builder() {}
+        Builder() {
+        }
 
-		/**
-		 * (REQUIRED)
-		 * Sets the URL of the image attachment. Supports only {@code .jpg},
-		 * {@code .jpeg}, {@code .png} and {@code .gif} file extensions.
-		 *
-		 * @param url The URL as a string.
-		 * @return This builder.
-		 */
-		@Override
-		public Builder url(String url) {
-			return super.url(url);
-		}
+        /**
+         * (REQUIRED)
+         * Sets the URL of the image attachment. Supports only {@code .jpg},
+         * {@code .jpeg}, {@code .png} and {@code .gif} file extensions.
+         *
+         * @param url The URL as a string.
+         * @return This builder.
+         */
+        @Override
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public MessengerImageRequest build() {
-			return new MessengerImageRequest(this);
-		}
-	}
-
+        @Override
+        public MessengerImageRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

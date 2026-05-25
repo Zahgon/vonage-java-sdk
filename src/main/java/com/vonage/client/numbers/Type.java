@@ -23,14 +23,13 @@ import com.vonage.client.Jsonable;
  * Enumeration representing the type of number.
  */
 public enum Type {
-    LANDLINE,
-    MOBILE_LVN,
-    LANDLINE_TOLL_FREE;
+
+    LANDLINE, MOBILE_LVN, LANDLINE_TOLL_FREE;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase().replace('_', '-');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,6 +41,6 @@ public enum Type {
      */
     @JsonCreator
     public static Type fromString(String type) {
-        return Jsonable.fromString(type, Type.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

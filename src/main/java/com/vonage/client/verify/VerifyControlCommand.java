@@ -26,13 +26,13 @@ import com.vonage.client.Jsonable;
  * before the second event (either TTS or SMS) has taken place.
  */
 public enum VerifyControlCommand {
-    CANCEL,
-    TRIGGER_NEXT_EVENT;
+
+    CANCEL, TRIGGER_NEXT_EVENT;
 
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +44,6 @@ public enum VerifyControlCommand {
      */
     @JsonCreator
     public static VerifyControlCommand fromString(String name) {
-        return Jsonable.fromString(name, VerifyControlCommand.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

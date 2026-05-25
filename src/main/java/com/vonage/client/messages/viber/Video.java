@@ -21,21 +21,21 @@ import java.net.URI;
 import java.util.Objects;
 
 public final class Video extends MessagePayload {
-	final URI thumbUrl;
 
-	Video(String url, String thumbUrl, String caption) {
-		super(url, caption);
-		this.thumbUrl = URI.create(Objects.requireNonNull(thumbUrl, "Thumbnail URL is required."));
-		validateFileExtensions();
-	}
+    final URI thumbUrl;
 
-	@JsonProperty("thumb_url")
-	public URI getThumbUrl() {
-		return thumbUrl;
-	}
+    Video(String url, String thumbUrl, String caption) {
+        super(url, caption);
+        this.thumbUrl = URI.create(Objects.requireNonNull(thumbUrl, "Thumbnail URL is required."));
+        validateFileExtensions();
+    }
 
-	void validateFileExtensions() {
-		validateUrlExtension("mp4", "3gpp");
-		validateExtension(thumbUrl.getPath(), "jpg", "jpeg", "png", "bmp", "gif");
-	}
+    @JsonProperty("thumb_url")
+    public URI getThumbUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void validateFileExtensions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

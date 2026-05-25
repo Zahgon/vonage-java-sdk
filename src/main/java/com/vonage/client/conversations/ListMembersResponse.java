@@ -25,27 +25,30 @@ import java.util.List;
  * HAL response for {@link ConversationsClient#listMembers(String, ListMembersRequest)}.
  */
 public final class ListMembersResponse extends HalPageResponse {
-	@JsonProperty("_embedded") private Embedded _embedded;
 
-	ListMembersResponse() {
-	}
+    @JsonProperty("_embedded")
+    private Embedded _embedded;
 
-	static final class Embedded extends JsonableBaseObject {
-		private List<BaseMember> members;
+    ListMembersResponse() {
+    }
 
-		@JsonProperty("members")
-		public List<BaseMember> getMembers() {
-			return members;
-		}
-	}
+    static final class Embedded extends JsonableBaseObject {
 
-	/**
-	 * Gets the members contained in the {@code _embedded} response.
-	 *
-	 * @return The members for this page.
-	 */
-	@JsonIgnore
-	public List<BaseMember> getMembers() {
-		return _embedded != null ? _embedded.getMembers() : null;
-	}
+        private List<BaseMember> members;
+
+        @JsonProperty("members")
+        public List<BaseMember> getMembers() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    /**
+     * Gets the members contained in the {@code _embedded} response.
+     *
+     * @return The members for this page.
+     */
+    @JsonIgnore
+    public List<BaseMember> getMembers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

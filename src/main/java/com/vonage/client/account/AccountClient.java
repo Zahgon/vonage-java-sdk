@@ -28,14 +28,21 @@ import java.util.function.Supplier;
  * VonageClient#getAccountClient()}.
  */
 public class AccountClient {
+
     final Supplier<String> apiKeyGetter;
 
     final RestEndpoint<Void, BalanceResponse> balance;
+
     final RestEndpoint<TopUpRequest, Void> topUp;
+
     final RestEndpoint<SettingsRequest, SettingsResponse> settings;
+
     final RestEndpoint<String, ListSecretsResponse> listSecrets;
+
     final RestEndpoint<SecretRequest, SecretResponse> getSecret;
+
     final RestEndpoint<CreateSecretRequest, SecretResponse> createSecret;
+
     final RestEndpoint<SecretRequest, Void> revokeSecret;
 
     /**
@@ -46,46 +53,38 @@ public class AccountClient {
     @SuppressWarnings("unchecked")
     public AccountClient(HttpWrapper wrapper) {
         apiKeyGetter = () -> wrapper.getAuthCollection().getAuth(ApiKeyHeaderAuthMethod.class).getApiKey();
-
         class Endpoint<T, R> extends DynamicEndpoint<T, R> {
+
             static final String SECRETS_PATH = "s/%s/secrets";
 
             Endpoint(Function<T, String> pathGetter, R... type) {
                 this(pathGetter, HttpMethod.GET, type);
             }
+
             Endpoint(Function<T, String> pathGetter, HttpMethod method, R... type) {
                 this(pathGetter, method, false, method == HttpMethod.POST, type);
             }
-            Endpoint(Function<T, String> pathGetter, HttpMethod method,
-                     boolean useApiBaseUri, boolean formEncoded, R... type
-            ) {
-                super(DynamicEndpoint.<T, R> builder(type)
-                        .wrapper(wrapper).requestMethod(method)
-                        .authMethod(ApiKeyHeaderAuthMethod.class)
-                        .responseExceptionType(AccountResponseException.class)
-                        .urlFormEncodedContentType(formEncoded).pathGetter((de, req) -> {
-                                HttpConfig config = de.getHttpWrapper().getHttpConfig();
-                                String base = useApiBaseUri ? config.getApiBaseUri() : config.getRestBaseUri();
-                                return base + "/account" + pathGetter.apply(req);
-                        })
-                );
+
+            Endpoint(Function<T, String> pathGetter, HttpMethod method, boolean useApiBaseUri, boolean formEncoded, R... type) {
+                super(DynamicEndpoint.<T, R>builder(type).wrapper(wrapper).requestMethod(method).authMethod(ApiKeyHeaderAuthMethod.class).responseExceptionType(AccountResponseException.class).urlFormEncodedContentType(formEncoded).pathGetter((de, req) -> {
+                    HttpConfig config = de.getHttpWrapper().getHttpConfig();
+                    String base = useApiBaseUri ? config.getApiBaseUri() : config.getRestBaseUri();
+                    return base + "/account" + pathGetter.apply(req);
+                }));
             }
         }
-
         class SecretsEndpoint<T, R> extends Endpoint<T, R> {
+
             SecretsEndpoint(Function<T, String> apiKeyGetter, HttpMethod method, R... type) {
                 super(req -> String.format(SECRETS_PATH, apiKeyGetter.apply(req)), method, true, false, type);
             }
         }
-
         class SecretRequestEndpoint<R> extends Endpoint<SecretRequest, R> {
+
             SecretRequestEndpoint(HttpMethod method, R... type) {
-                super(req -> String.format(SECRETS_PATH, req.apiKey) + "/" + req.secretId,
-                        method, true, false, type
-                );
+                super(req -> String.format(SECRETS_PATH, req.apiKey) + "/" + req.secretId, method, true, false, type);
             }
         }
-
         balance = new Endpoint<>(req -> "/get-balance");
         topUp = new Endpoint<>(req -> "/top-up", HttpMethod.POST);
         settings = new Endpoint<>(req -> "/settings", HttpMethod.POST);
@@ -103,7 +102,7 @@ public class AccountClient {
      * @throws AccountResponseException If the balance could not be retrieved.
      */
     public BalanceResponse getBalance() throws AccountResponseException {
-        return balance.execute(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +114,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public void topUp(String transaction) throws AccountResponseException {
-        topUp.execute(new TopUpRequest(transaction));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +127,7 @@ public class AccountClient {
      * @since 7.9.0
      */
     public List<SecretResponse> listSecrets() throws AccountResponseException {
-        return listSecrets(apiKeyGetter.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,10 +140,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public List<SecretResponse> listSecrets(String apiKey) throws AccountResponseException {
-        if (apiKey == null || apiKey.trim().isEmpty()) {
-            throw new IllegalArgumentException("API key is required.");
-        }
-        return listSecrets.execute(apiKey).getSecrets();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +155,7 @@ public class AccountClient {
      * @since 7.9.0
      */
     public SecretResponse getSecret(String secretId) throws AccountResponseException {
-        return getSecret(apiKeyGetter.get(), secretId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +169,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public SecretResponse getSecret(String apiKey, String secretId) throws AccountResponseException {
-        return getSecret.execute(new SecretRequest(apiKey, secretId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +184,7 @@ public class AccountClient {
      * @since 7.9.0
      */
     public SecretResponse createSecret(String secret) throws AccountResponseException {
-        return createSecret(apiKeyGetter.get(), secret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +198,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public SecretResponse createSecret(String apiKey, String secret) throws AccountResponseException {
-        return createSecret.execute(new CreateSecretRequest(apiKey, secret));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +211,7 @@ public class AccountClient {
      * @since 7.9.0
      */
     public void revokeSecret(String secretId) throws AccountResponseException {
-        revokeSecret(apiKeyGetter.get(), secretId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +223,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public void revokeSecret(String apiKey, String secretId) throws AccountResponseException {
-        revokeSecret.execute(new SecretRequest(apiKey, secretId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,7 +237,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public SettingsResponse updateSmsIncomingUrl(String url) throws AccountResponseException {
-        return updateSettings(new SettingsRequest(url, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,7 +251,7 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public SettingsResponse updateDeliveryReceiptUrl(String url) throws AccountResponseException {
-        return updateSettings(new SettingsRequest(null, url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,6 +264,6 @@ public class AccountClient {
      * @throws AccountResponseException If there was an error making the request or retrieving the response.
      */
     public SettingsResponse updateSettings(SettingsRequest request) throws AccountResponseException {
-        return settings.execute(Objects.requireNonNull(request, "Settings request cannot be null."));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,56 +25,57 @@ import com.vonage.client.common.MessageType;
  * @since 7.2.0
  */
 public final class WhatsappStickerRequest extends WhatsappRequest {
-	final Sticker sticker;
 
-	WhatsappStickerRequest(Builder builder) {
-		super(builder, MessageType.STICKER);
-		sticker = new Sticker(builder.url, builder.id);
-	}
+    final Sticker sticker;
 
-	@JsonProperty("sticker")
-	public Sticker getSticker() {
-		return sticker;
-	}
+    WhatsappStickerRequest(Builder builder) {
+        super(builder, MessageType.STICKER);
+        sticker = new Sticker(builder.url, builder.id);
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    @JsonProperty("sticker")
+    public Sticker getSticker() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static final class Builder extends WhatsappRequest.Builder<WhatsappStickerRequest, Builder> {
-		String url, id;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Builder() {}
+    public static final class Builder extends WhatsappRequest.Builder<WhatsappStickerRequest, Builder> {
 
-		/**
-		 * (REQUIRED if {@link #id(String)} is not specified)
-		 * The publicly accessible URL of the sticker image. Must be in {@code .webp} format.
-		 * You must specify only the ID or the URL, but not both.
-		 *
-		 * @param url The sticker URL as a string.
-		 * @return This builder.
-		 */
-		public Builder url(String url) {
-			this.url = url;
-			return this;
-		}
+        String url, id;
 
-		/**
-		 * (REQUIRED if {@link #url(String)} is not specified)
-		 * The ID of the sticker in relation to a specific WhatsApp deployment.
-		 * You must specify only the ID or the URL, but not both.
-		 *
-		 * @param id The sticker's unique identifier as a string.
-		 * @return This builder.
-		 */
-		public Builder id(String id) {
-			this.id = id;
-			return this;
-		}
+        Builder() {
+        }
 
-		@Override
-		public WhatsappStickerRequest build() {
-			return new WhatsappStickerRequest(this);
-		}
-	}
+        /**
+         * (REQUIRED if {@link #id(String)} is not specified)
+         * The publicly accessible URL of the sticker image. Must be in {@code .webp} format.
+         * You must specify only the ID or the URL, but not both.
+         *
+         * @param url The sticker URL as a string.
+         * @return This builder.
+         */
+        public Builder url(String url) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED if {@link #url(String)} is not specified)
+         * The ID of the sticker in relation to a specific WhatsApp deployment.
+         * You must specify only the ID or the URL, but not both.
+         *
+         * @param id The sticker's unique identifier as a string.
+         * @return This builder.
+         */
+        public Builder id(String id) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public WhatsappStickerRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

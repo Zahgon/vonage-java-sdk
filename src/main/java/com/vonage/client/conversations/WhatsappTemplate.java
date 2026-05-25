@@ -21,9 +21,11 @@ import com.vonage.client.messages.whatsapp.Whatsapp;
 import java.util.List;
 
 public class WhatsappTemplate extends Template {
+
     private Whatsapp whatsapp;
 
-    WhatsappTemplate() {}
+    WhatsappTemplate() {
+    }
 
     WhatsappTemplate(String name, List<String> parameters, Whatsapp whatsapp) {
         super(name, parameters);
@@ -32,6 +34,6 @@ public class WhatsappTemplate extends Template {
 
     @JsonProperty("whatsapp")
     public Whatsapp getWhatsapp() {
-        return whatsapp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

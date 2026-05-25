@@ -20,7 +20,9 @@ import com.vonage.client.JsonableBaseObject;
 import com.vonage.client.VonageResponseParseException;
 
 public class VerifyResponse extends JsonableBaseObject {
+
     private VerifyStatus status;
+
     private String requestId, errorText, network;
 
     private VerifyResponse() {
@@ -36,7 +38,7 @@ public class VerifyResponse extends JsonableBaseObject {
      */
     @JsonProperty("request_id")
     public String getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +46,7 @@ public class VerifyResponse extends JsonableBaseObject {
      */
     @JsonProperty("status")
     public VerifyStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +54,7 @@ public class VerifyResponse extends JsonableBaseObject {
      */
     @JsonProperty("error_text")
     public String getErrorText() {
-        return errorText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,14 +64,11 @@ public class VerifyResponse extends JsonableBaseObject {
      */
     @JsonProperty("network")
     public String getNetwork() {
-        return network;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateFromJson(String json) {
-        super.updateFromJson(json);
-        if (status == null) {
-            throw new VonageResponseParseException("Response status is missing.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

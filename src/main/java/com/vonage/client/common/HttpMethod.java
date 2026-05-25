@@ -22,11 +22,8 @@ import com.vonage.client.Jsonable;
  * Enumeration representing various HTTP request methods used in Vonage APIs.
  */
 public enum HttpMethod {
-    GET,
-    POST,
-    PUT,
-    DELETE,
-    PATCH;
+
+    GET, POST, PUT, DELETE, PATCH;
 
     /**
      * Convert a string to an HttpMethod enum.
@@ -37,6 +34,6 @@ public enum HttpMethod {
      */
     @JsonCreator
     public static HttpMethod fromString(String name) {
-        return Jsonable.fromString(name, HttpMethod.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

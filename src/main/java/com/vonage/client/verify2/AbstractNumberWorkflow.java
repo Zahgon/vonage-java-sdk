@@ -24,27 +24,24 @@ import com.vonage.client.common.E164;
  */
 abstract class AbstractNumberWorkflow extends Workflow {
 
-	protected AbstractNumberWorkflow(Builder<?, ?> builder) {
-		super(builder);
-	}
+    protected AbstractNumberWorkflow(Builder<?, ?> builder) {
+        super(builder);
+    }
 
-	protected AbstractNumberWorkflow(Channel channel, String to) {
-		super(channel, to);
-	}
+    protected AbstractNumberWorkflow(Channel channel, String to) {
+        super(channel, to);
+    }
 
-	@Override
-	protected String validateTo(String to) {
-		return new E164(super.validateTo(to)).toString();
-	}
+    @Override
+    protected String validateTo(String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract static class Builder<
-				N extends AbstractNumberWorkflow,
-				B extends Builder<? extends N, ? extends B>
-			> extends Workflow.Builder<N, B> {
+    protected abstract static class Builder<N extends AbstractNumberWorkflow, B extends Builder<? extends N, ? extends B>> extends Workflow.Builder<N, B> {
 
-		protected Builder(Channel channel, String to) {
-			super(channel);
-			to(to);
-		}
-	}
+        protected Builder(Channel channel, String to) {
+            super(channel);
+            to(to);
+        }
+    }
 }

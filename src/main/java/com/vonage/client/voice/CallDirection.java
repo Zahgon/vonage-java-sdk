@@ -23,11 +23,11 @@ import com.vonage.client.Jsonable;
  * Represents the direction of a call.
  */
 public enum CallDirection {
+
     /**
      * Outgoing call.
      */
     OUTBOUND,
-
     /**
      * Incoming call.
      */
@@ -36,7 +36,7 @@ public enum CallDirection {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,6 +48,6 @@ public enum CallDirection {
      */
     @JsonCreator
     public static CallDirection fromString(String name) {
-        return Jsonable.fromString(name, CallDirection.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

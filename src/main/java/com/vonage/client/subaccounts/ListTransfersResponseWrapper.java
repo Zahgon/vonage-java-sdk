@@ -22,22 +22,28 @@ import java.util.List;
 
 class ListTransfersResponseWrapper implements Jsonable {
 
-	ListTransfersResponseWrapper() {}
+    ListTransfersResponseWrapper() {
+    }
 
-	@JsonProperty("_embedded") private Embedded embedded;
+    @JsonProperty("_embedded")
+    private Embedded embedded;
 
-		private static final class Embedded {
-		@JsonProperty("balance_transfers") private List<MoneyTransfer> balanceTransfers;
-		@JsonProperty("credit_transfers") private List<MoneyTransfer> creditTransfers;
-	}
+    private static final class Embedded {
 
-	@JsonIgnore
-	public List<MoneyTransfer> getBalanceTransfers() {
-		return embedded != null ? embedded.balanceTransfers : null;
-	}
+        @JsonProperty("balance_transfers")
+        private List<MoneyTransfer> balanceTransfers;
 
-	@JsonIgnore
-	public List<MoneyTransfer> getCreditTransfers() {
-		return embedded != null ? embedded.creditTransfers : null;
-	}
+        @JsonProperty("credit_transfers")
+        private List<MoneyTransfer> creditTransfers;
+    }
+
+    @JsonIgnore
+    public List<MoneyTransfer> getBalanceTransfers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonIgnore
+    public List<MoneyTransfer> getCreditTransfers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

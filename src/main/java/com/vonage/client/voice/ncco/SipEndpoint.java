@@ -29,9 +29,13 @@ import java.util.Map;
  * for an example.
  */
 public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
+
     private final URI uri;
+
     private final String domain, user;
+
     private final Map<String, ?> headers;
+
     private final Map<SipHeader, String> standardHeaders;
 
     private SipEndpoint(Builder builder) {
@@ -50,7 +54,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
 
     @Override
     public EndpointType getType() {
-        return EndpointType.SIP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +64,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("uri")
     public URI getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +76,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("domain")
     public String getDomain() {
-        return domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +87,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("user")
     public String getUser() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +98,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("headers")
     public Map<String, ?> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +109,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      */
     @JsonProperty("standardHeaders")
     public Map<SipHeader, String> getStandardHeaders() {
-        return standardHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +120,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      * @return A new Builder.
      */
     public static Builder builder(String uri) {
-        return new Builder().uri(uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +131,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      * @return A new Builder.
      */
     public static Builder builder(URI uri) {
-        return new Builder().uri(uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,19 +142,24 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
      * @since 8.17.0
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for a SIP endpoint.
      */
     public static class Builder {
+
         private URI uri;
+
         private String domain, user;
+
         private Map<String, ?> headers;
+
         private Map<SipHeader, String> standardHeaders;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         private Builder addStandardHeader(SipHeader key, String value) {
             if (standardHeaders == null) {
@@ -171,8 +180,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @since 8.17.0
          */
         public Builder user(String user) {
-            this.user = user;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -186,8 +194,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @since 8.17.0
          */
         public Builder domain(String domain) {
-            this.domain = domain;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,8 +204,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return This builder.
          */
         public Builder uri(URI uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -208,7 +214,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return This builder.
          */
         public Builder uri(String uri) {
-            return uri(URI.create(uri));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -218,8 +224,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return This builder.
          */
         public Builder headers(Map<String, ?> headers) {
-            this.headers = headers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -231,7 +236,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @since 8.9.0
          */
         public Builder userToUserHeader(String value) {
-            return addStandardHeader(SipHeader.USER_TO_USER, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -240,7 +245,7 @@ public class SipEndpoint extends JsonableBaseObject implements ConnectEndpoint {
          * @return A new SipEndpoint with this builder's properties.
          */
         public SipEndpoint build() {
-            return new SipEndpoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

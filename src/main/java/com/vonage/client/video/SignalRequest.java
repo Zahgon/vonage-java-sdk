@@ -21,76 +21,81 @@ import com.vonage.client.JsonableBaseObject;
 import java.util.Objects;
 
 public class SignalRequest extends JsonableBaseObject {
-	private final String type, data;
-	@JsonIgnore String sessionId;
-	@JsonIgnore String connectionId;
 
-	SignalRequest(Builder builder) {
-		this.type = Objects.requireNonNull(builder.type, "Type is required.");
-		this.data = Objects.requireNonNull(builder.data, "Data is required.");
-	}
+    private final String type, data;
 
-	/**
-	 * @return The signal type.
-	 */
-	@JsonProperty("type")
-	public String getType() {
-		return type;
-	}
+    @JsonIgnore
+    String sessionId;
 
-	/**
-	 * @return The signal data.
-	 */
-	@JsonProperty("data")
-	public String getData() {
-		return data;
-	}
+    @JsonIgnore
+    String connectionId;
 
-	/**
-	 * Entry point for constructing an instance of SignalRequest.
-	 *
-	 * @return A new Builder.
-	 */
-	public static Builder builder() {
-		return new Builder();
-	}
-	
-	public static class Builder {
-		private String type, data;
-	
-		Builder() {}
-	
-		/**
-		 * (REQUIRED)
-		 * Type of data that is being sent to the client. This cannot exceed 128 bytes.
-		 *
-		 * @param type The type as a string.
-		 * @return This builder.
-		 */
-		public Builder type(String type) {
-			this.type = type;
-			return this;
-		}
+    SignalRequest(Builder builder) {
+        this.type = Objects.requireNonNull(builder.type, "Type is required.");
+        this.data = Objects.requireNonNull(builder.data, "Data is required.");
+    }
 
-		/**
-		 * (REQUIRED)
-		 * Payload that is being sent to the client. This cannot exceed 8 kilobytes.
-		 *
-		 * @param data The data as a string.
-		 * @return This builder.
-		 */
-		public Builder data(String data) {
-			this.data = data;
-			return this;
-		}
-	
-		/**
-		 * Builds the {@linkplain SignalRequest}.
-		 *
-		 * @return An instance of SignalRequest, populated with all fields from this builder.
-		 */
-		public SignalRequest build() {
-			return new SignalRequest(this);
-		}
-	}
+    /**
+     * @return The signal type.
+     */
+    @JsonProperty("type")
+    public String getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return The signal data.
+     */
+    @JsonProperty("data")
+    public String getData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Entry point for constructing an instance of SignalRequest.
+     *
+     * @return A new Builder.
+     */
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static class Builder {
+
+        private String type, data;
+
+        Builder() {
+        }
+
+        /**
+         * (REQUIRED)
+         * Type of data that is being sent to the client. This cannot exceed 128 bytes.
+         *
+         * @param type The type as a string.
+         * @return This builder.
+         */
+        public Builder type(String type) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * (REQUIRED)
+         * Payload that is being sent to the client. This cannot exceed 8 kilobytes.
+         *
+         * @param data The data as a string.
+         * @return This builder.
+         */
+        public Builder data(String data) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Builds the {@linkplain SignalRequest}.
+         *
+         * @return An instance of SignalRequest, populated with all fields from this builder.
+         */
+        public SignalRequest build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

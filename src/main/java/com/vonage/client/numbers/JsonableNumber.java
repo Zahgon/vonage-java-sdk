@@ -23,17 +23,20 @@ import com.vonage.client.JsonableBaseObject;
  * @since 8.10.0
  */
 class JsonableNumber extends JsonableBaseObject {
+
     private String country, msisdn;
+
     private Type type;
+
     private Feature[] features;
-    
+
     /**
      * Two character country code in ISO 3166-1 alpha-2 format.
      *
      * @return The number's country code.
      */
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +45,7 @@ class JsonableNumber extends JsonableBaseObject {
      * @return The MSISDN as a string.
      */
     public String getMsisdn() {
-        return msisdn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +54,7 @@ class JsonableNumber extends JsonableBaseObject {
      * @return The type of number as an enum.
      */
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,6 +63,6 @@ class JsonableNumber extends JsonableBaseObject {
      * @return The number's capabilities as an enum array.
      */
     public Feature[] getFeatures() {
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

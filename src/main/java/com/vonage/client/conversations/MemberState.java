@@ -23,20 +23,19 @@ import com.vonage.client.Jsonable;
  * Represents the state of a conversation member.
  */
 public enum MemberState {
-	INVITED,
-	JOINED,
-	LEFT,
-	@JsonEnumDefaultValue UNKNOWN;
 
-	/**
-	 * Convert a string to a MemberState enum.
-	 *
-	 * @param name The string to convert.
-	 *
-	 * @return The MemberState enum, or {@code null} if invalid.
-	 */
-	@JsonCreator
-	public static MemberState fromString(String name) {
-		return Jsonable.fromString(name, MemberState.class);
-	}
+    INVITED, JOINED, LEFT, @JsonEnumDefaultValue
+    UNKNOWN;
+
+    /**
+     * Convert a string to a MemberState enum.
+     *
+     * @param name The string to convert.
+     *
+     * @return The MemberState enum, or {@code null} if invalid.
+     */
+    @JsonCreator
+    public static MemberState fromString(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

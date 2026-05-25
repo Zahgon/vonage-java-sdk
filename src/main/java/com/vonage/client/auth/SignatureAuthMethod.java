@@ -19,9 +19,11 @@ import com.vonage.client.auth.hashutils.HashType;
 import java.util.Map;
 
 public class SignatureAuthMethod extends AbstractApiKeyQueryParamsAuthMethod {
+
     private static final int SORT_KEY = 20;
 
     private final String sigSecret;
+
     private final HashType hashType;
 
     public SignatureAuthMethod(String apiKey, String sigSecret) {
@@ -36,14 +38,11 @@ public class SignatureAuthMethod extends AbstractApiKeyQueryParamsAuthMethod {
 
     @Override
     public int getSortKey() {
-        return SORT_KEY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getAuthParams(RequestQueryParams requestParams) {
-        Map<String, String> inParams = requestParams.toMap(), outParams = super.getAuthParams(requestParams);
-        inParams.putAll(outParams);
-        outParams.putAll(RequestSigning.getSignatureForRequestParameters(inParams, sigSecret, hashType));
-        return outParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
